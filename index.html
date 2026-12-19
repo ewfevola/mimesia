@@ -55,7 +55,7 @@ nav a:hover{color:var(--candle)}
 <header><div class="wrap">
   <a class="logo" href="#home" aria-label="MiMesia, home"><img src="img/logo-brain.png" alt="" width="36" height="40"><b>MiMesia</b></a>
   <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu"><i></i><i></i><i></i></button>
-  <nav id="nav"><a href="#home">Home</a><a href="#chi-sono">Chi sono</a><a href="#laboratori">Laboratori</a><a href="#pratiche">Pratiche</a><a href="#studio">Lo studio</a><a href="#contatti">Contatti</a></nav>
+  <nav id="nav"><a href="#home">Home</a><a href="#chi-sono">Chi sono</a><a href="#laboratori">Laboratori</a><a href="#pratiche">Pratiche</a><a href="#diario">Diario</a><a href="#studio">Lo studio</a><a href="#contatti">Contatti</a></nav>
 </div></header>
 
 <main>
@@ -305,6 +305,38 @@ nav a:hover{color:var(--candle)}
   <div id="evs"></div>
 </div></section>
 
+</div>
+
+<!-- ============ DIARIO ============ -->
+<div data-view="diario" hidden>
+<style>
+#diario{background:linear-gradient(180deg,#f6f1f7 0%,#f8efe9 100%)}
+:root[data-theme=dark] #diario{background:linear-gradient(180deg,#221a2c,#2a1f26)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #diario{background:linear-gradient(180deg,#221a2c,#2a1f26)}}
+#diario h1{font-size:clamp(44px,6vw,76px);font-weight:300}
+.dl{columns:2 340px;column-gap:22px;margin-top:34px}
+.de{break-inside:avoid;margin:0 0 22px;background:var(--bg);border-radius:30px 40px 28px 44px / 38px 30px 42px 28px;overflow:hidden;box-shadow:0 10px 30px rgba(74,58,99,.08)}
+.de img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.de .in{padding:26px 28px 28px}
+.de time{font:italic 400 15px "Fraunces",Georgia,serif;color:var(--candle)}
+.de h2{font-size:clamp(26px,3vw,34px);font-weight:350;margin:.2em 0 .5em}
+.de p{margin:0 0 .9em;color:var(--soft);white-space:pre-line}
+.de.q{background:transparent;box-shadow:none;border:1.5px solid var(--lav2)}
+.de.q blockquote{margin:0;font:italic 300 clamp(22px,2.4vw,28px)/1.35 "Fraunces",Georgia,serif;color:var(--ink);white-space:pre-line}
+.de.q blockquote::before{content:"“";display:block;font-size:64px;line-height:.6;color:var(--candle);margin-bottom:8px}
+.de .sig{margin-top:14px;font-weight:600;font-size:15px;color:var(--ink)}
+.de .sig::before{content:"— "}
+.de.first{column-span:all;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.de.first img{height:100%;aspect-ratio:auto;min-height:280px}
+.de.first h2{font-size:clamp(32px,4vw,48px)}
+@media(max-width:760px){.de.first{grid-template-columns:1fr}.de.first img{min-height:0;aspect-ratio:16/9}}
+</style>
+<section class="band" id="diario"><div class="wrap">
+  <p class="hand">pensieri lungo il cammino</p>
+  <h1>Diario</h1>
+  <p class="soft" style="max-width:38em">Riflessioni, stagioni, parole che accompagnano gli incontri. Uno spazio da leggere con calma, magari prima di una pratica.</p>
+  <div class="dl" id="dl"></div>
+</div></section>
 </div>
 
 <!-- ============ STUDIO ============ -->
@@ -901,6 +933,31 @@ const gl=()=>{gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;gc.style.transform=`translate(${gx
 {const hd=document.querySelector('header');let ly=scrollY;
  addEventListener('scroll',()=>{const y=scrollY;if(innerWidth<=860&&!document.getElementById('nav').classList.contains('show')){if(y>ly+4&&y>90)hd.classList.add('hide');else if(y<ly-4||y<90)hd.classList.remove('hide')}else hd.classList.remove('hide');ly=y},{passive:true});
  addEventListener('hashchange',()=>hd.classList.remove('hide'))}
+
+
+/* Diario: letto da un foglio Google pubblicato come CSV (colonne: Data, Titolo, Testo, Firma, Immagine).
+   Se c'è una Firma (es. il nome di un autore) la voce diventa una citazione. */
+{
+const DIARIO_URL='';
+const D0=[
+ {data:'18/12/2026',titolo:'La Danza del Cuore',testo:'La Danza del Cuore è un rituale che ci riconnette al nostro centro interiore, nel flusso naturale della vita, in piena sintonia con l\'Esistenza.\nSeguendo il ritmo del cuore e del respiro, ci accorderemo a vibrazioni di armonia ed equilibrio, per ritrovare un radicamento nuovo e vivo tra corpo, mente e anima.\nUn movimento armonico per salutare il 2026 e accogliere il 2027.',firma:'',immagine:'img/sala-lavanda.jpg'},
+ {data:'07/12/2026',titolo:'La pratica dell\'essenza',testo:'Questa meditazione è un\'ode profonda alla semplicità e al valore della mente ordinaria. Attraverso metafore naturali traccia un percorso di liberazione dalla sofferenza, e ci invita a lasciare ogni bramosia e a metterci alla ricerca dell\'essenziale.\nLa vera libertà non nasce dall\'essere eccezionali, ma dall\'accettare con serenità la propria natura ordinaria. Rimanere nell\'ordinarietà permette al cuore di trovare una calma incondizionata, non scossa dai picchi dell\'ambizione o dagli abissi del fallimento.',firma:'',immagine:''},
+ {data:'28/10/2026',titolo:'L\'autunno ci invita a lasciare andare',testo:'Ogni stagione ha qualcosa di magico, una prospettiva unica. L\'autunno ci invita a lasciare andare.\nNon è semplice farlo, perché si attivano tante paure, come la paura di perdere cose importanti. Ma se lasciamo andare proprio le paure, l\'autocritica, i giudizi, le parole violente, i ruoli ingombranti, le illusioni?\nAllora quel vuoto che finalmente si crea sarà uno spazio sacro, di rinascita.\nMeditare insieme è co-creare spazi e prospettive nuove ed uniche. Insieme è più facile lasciare andare i pesi che ci bloccano.\nLasciati volare… come una foglia trema e poi volteggia, lascia andare…',firma:'',immagine:'img/bosco.jpg'}
+];
+const MF=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=t=>{const m=String(t||'').trim().match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/);if(!m)return null;let y=+m[3];if(y<100)y+=2000;return new Date(y,m[2]-1,+m[1])};
+const safeImg=u=>{u=String(u||'').trim();return /^(img\/[\w.-]+|https:\/\/[^\s"'<>]+)$/i.test(u)?u:''};
+const draw=list=>{const L=list.map(e=>({...e,d:pd(e.data)})).filter(e=>e.titolo||e.testo).sort((a,b)=>(b.d||0)-(a.d||0));
+  document.getElementById('dl').innerHTML=L.map((e,i)=>{const dt=e.d?`<time>${e.d.getDate()} ${MF[e.d.getMonth()]} ${e.d.getFullYear()}</time>`:'';const im=safeImg(e.immagine);
+    if(e.firma)return `<article class="de q"><div class="in">${dt}${e.titolo?`<h2>${esc(e.titolo)}</h2>`:''}<blockquote>${esc(e.testo)}</blockquote><p class="sig">${esc(e.firma)}</p></div></article>`;
+    return `<article class="de${i===0&&im?' first':''}">${im?`<img src="${esc(im)}" alt="" loading="lazy">`:''}<div class="in">${dt}<h2>${esc(e.titolo)}</h2>${String(e.testo).split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join('')}</div></article>`}).join('')};
+draw(D0);
+if(DIARIO_URL){fetch(DIARIO_URL+(DIARIO_URL.includes('?')?'&':'?')+'t='+Date.now()).then(r=>r.ok?r.text():Promise.reject()).then(t=>{
+  const rows=[];let r=[],f='',q=false;for(let k=0;k<t.length;k++){const c=t[k];if(q){if(c=='"'){if(t[k+1]=='"'){f+='"';k++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[k+1]=='\n')k++;r.push(f);rows.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);rows.push(r)}
+  const h=(rows.shift()||[]).map(x=>x.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,''));
+  const l=rows.filter(x=>x.some(y=>y.trim())).map(x=>Object.fromEntries(h.map((k,n)=>[k,(x[n]||'').trim()])));if(l.length)draw(l)}).catch(()=>{})}
+}
 
 /* Promemoria quotidiano nel calendario */
 {
