@@ -104,7 +104,7 @@ nav a:hover{color:var(--candle)}
     <div class="cta"><button class="btn" id="bbtn">Respira con noi</button><a class="btn line" href="#cerca">Da dove vuoi iniziare?</a></div>
     <p style="margin-top:14px"><button id="mute" aria-pressed="false">Musica attiva</button></p>
   </div>
-  <button class="breath" id="breath" aria-label="Tocca per iniziare a respirare, con musica"><i class="r1" id="bring"></i><i class="r2"></i><b id="bword">pronto?</b><span class="hint">tocca il cerchio</span></button>
+  <button class="breath" id="breath" aria-label="Tocca per iniziare a respirare, con musica"><i class="r1" id="bring"></i><i class="r2"></i><b id="bword">pronto?</b><span class="hint">clicca qui</span></button>
 </div></section>
 
 <style>
@@ -700,7 +700,7 @@ const br=document.getElementById('breath'),bw=document.getElementById('bword'),b
 let bt=null,muted=false,labsOn=false;const tm=[];
 const cycle=()=>{bw.textContent='inspira';if(!muted){bell(659.25);vol(.55,4)}
   tm.push(setTimeout(()=>{bw.textContent='trattieni'},4000),setTimeout(()=>{bw.textContent='espira';if(!muted)vol(.22,5)},5000))};
-const stop=()=>{clearInterval(bt);bt=null;tm.forEach(clearTimeout);tm.length=0;br.classList.remove('on');bw.textContent='pronto?';hint.textContent='tocca il cerchio';bb.textContent='Respira con noi';quiet()};
+const stop=()=>{clearInterval(bt);bt=null;tm.forEach(clearTimeout);tm.length=0;br.classList.remove('on');bw.textContent='pronto?';hint.textContent='clicca qui';bb.textContent='Respira con noi';quiet()};
 const toggle=()=>{
   if(bt){stop();return}
   if(labsOn)labsOff();
@@ -816,8 +816,14 @@ document.querySelectorAll('.hours tr').forEach(r=>{if(r.dataset.d.split(',').inc
    Suoni della natura: amb = nome del file in audio/ (es. 'acqua', 'bosco', 'pioggia'). */
 /* Per usare Spotify: incolla qui il link di una playlist o di un brano (open.spotify.com/...). Vuoto = musica dello studio */
 const SPOTIFY={respiro:'',radicamento:'',rilassamento:''};
+/* video caricati interi in memoria: niente blocchi durante la riproduzione */
+const VB={},VP={};
+const vfetch=p=>VP[p]||(VP[p]=fetch(p).then(r=>r.ok?r.blob():Promise.reject()).then(b=>(VB[p]=URL.createObjectURL(b))).catch(()=>{delete VP[p];return p}));
+const vurl=p=>VB[p]||p;
+const cards=()=>[...document.querySelectorAll('.pr video')];
+const prefetch=()=>{['video/respiro.mp4','video/radicamento.mp4','video/bosco.mp4'].reduce((pr,p)=>pr.then(()=>vfetch(p)),Promise.resolve())};
 const P={
- respiro:{t:'Respiro',a:'meditazione',amb:'acqua',vids:['video/respiro.mp4'],dur:300,sub:'Segui il cerchio. Se ti perdi, torna semplicemente al prossimo respiro.'},
+ respiro:{t:'Respiro',a:'respiro',amb:'acqua',vids:['video/respiro.mp4'],dur:300,sub:'Segui il cerchio. Se ti perdi, torna semplicemente al prossimo respiro.'},
  radicamento:{t:'Radicamento',a:'costellazioni',amb:'pioggia',vids:['video/radicamento.mp4'],pos:'62% 50%',noGuide:true,dur:297,steps:[
   ['Siediti comoda, comodo.','Appoggia bene i piedi a terra e lascia che le spalle scendano.'],
   ['Senti il peso del corpo.','La sedia ti sostiene, il pavimento ti sostiene. Puoi lasciarti andare.'],
@@ -877,11 +883,12 @@ const open=k=>{
   audio();route2(pa,'m');route2(pb,'n');
   if(!e)pa.src='audio/'+P[k].a+'.mp3';
   if(P[k].amb){pb.src='audio/'+P[k].amb+'.mp3'}else pb.removeAttribute('src');va.parentElement.style.display=P[k].amb?'':'none';
-  vi=0;pv.style.transform='';pv.style.objectPosition=P[k].pos||'';const V=P[k].vids||[];pl.classList.toggle('vid',V.length>0);vis.style.visibility=(V.length&&P[k].noGuide)?'hidden':'';if(V.length){pv.playbackRate=1;pv.defaultPlaybackRate=1;pv.loop=V.length===1;pv.poster=V[0].replace('video/','img/').replace('.mp4','.jpg');pv.src=V[0]}else pv.removeAttribute('src');vol();
+  vi=0;pv.style.transform='';pv.style.objectPosition=P[k].pos||'';const V=P[k].vids||[];pl.classList.toggle('vid',V.length>0);vis.style.visibility=(V.length&&P[k].noGuide)?'hidden':'';cards().forEach(v=>v.pause());if(V.length){pv.playbackRate=1;pv.defaultPlaybackRate=1;pv.loop=V.length===1;pv.preload='auto';pv.poster=V[0].replace('video/','img/').replace('.mp4','.jpg');pv.src=vurl(V[0]);if(!VB[V[0]]){const want=V[0],kk=k;vfetch(want).then(u=>{if(cur===kk&&pl.classList.contains('show')&&pv.src!==u&&VB[want]){const t=pv.currentTime;pv.src=u;pv.currentTime=t||0;if(run)pv.play().catch(()=>{})}})}}else pv.removeAttribute('src');vol();
   pl.classList.add('show');document.body.classList.add('lock');render();play();pp.focus();
 };
-const close=()=>{pause();pl.classList.remove('show');document.body.classList.remove('lock');sp.innerHTML='';[pa,pb,pv].forEach(x=>{x.removeAttribute('src');x.load()})};
-let vi=0;pv.addEventListener('ended',()=>{const V=P[cur].vids;if(V.length>1){vi=(vi+1)%V.length;pv.src=V[vi];pv.play().catch(()=>{})}});
+const close=()=>{pause();pl.classList.remove('show');document.body.classList.remove('lock');sp.innerHTML='';[pa,pb,pv].forEach(x=>{x.removeAttribute('src');x.load()});cards().forEach(v=>v.play().catch(()=>{}))};
+let vi=0;pv.addEventListener('ended',()=>{const V=P[cur].vids;if(V.length>1){vi=(vi+1)%V.length;pv.src=vurl(V[vi]);pv.play().catch(()=>{})}});
+addEventListener('hashchange',()=>{if(location.hash==='#pratiche')prefetch()});if(location.hash==='#pratiche')prefetch();setTimeout(prefetch,6000);
 vm.addEventListener('input',vol);va.addEventListener('input',vol);
 document.querySelectorAll('.pr').forEach(b=>b.addEventListener('click',()=>open(b.dataset.p)));
 pp.addEventListener('click',()=>run?pause():play());
@@ -967,7 +974,7 @@ const p2=n=>String(n).padStart(2,'0');
 const url=()=>location.href.split('#')[0]+'#home';
 const start=()=>{const[h,m]=tm.split(':').map(Number),d=new Date();d.setHours(h,m,0,0);if(d<=new Date())d.setDate(d.getDate()+1);return d};
 const stamp=d=>`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}T${p2(d.getHours())}${p2(d.getMinutes())}00`;
-const txt='Fermati un momento: apri MiMesia e tocca il cerchio. Prima di tutto, respira.';
+const txt='Fermati un momento: apri MiMesia e clicca qui. Prima di tutto, respira.';
 const gurl=()=>{const a=start(),b=new Date(a.getTime()+5*60000);return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Un respiro per te · MiMesia')+'&dates='+stamp(a)+'/'+stamp(b)+'&ctz=Europe/Rome&recur='+encodeURIComponent('RRULE:FREQ=DAILY')+'&details='+encodeURIComponent(txt+'\n'+url())};
 const sel=t=>{tm=t;tc.value=t;[...tb.querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));gc.href=gurl();ok.textContent=''};
 tb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)sel(b.dataset.t)});
