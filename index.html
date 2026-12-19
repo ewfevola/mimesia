@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiMesia Studio di Psicologia</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta name="claude:search" content="Sito web a più pagine di uno studio di psicologia e psicoterapia a Cinisi, centrato su respiro e laboratori di gruppo. Si apre con una guida al respiro animata, poi un selettore che suggerisce da dove iniziare; pagine Chi sono con storia e formazione, Laboratori con cerchio interattivo e calendario, galleria dello studio e contatti. Toni viola, arancione e verde.">
+<meta name="description" content="MiMesia, Studio di Psicologia e Psicoterapia della Dott.ssa Caterina Vitale a Cinisi (PA). Meditazione, scrittura, Costellazioni Familiari, laboratori esperienziali e psicoterapia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..500,100;1,9..144,300..500,100&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf9fa,#1a1424);--ink:light-dark(#2e2338,#efe9f3);--soft:light-dark(#6a5d75,#bfb3c9);--lav:light-dark(#eee7f2,#2a2135);--lav2:light-dark(#b9a2d2,#8c74a8);--indigo:#4a3a63;--candle:#e07d4a;--sage:light-dark(#6c9479,#8fb89b);--line:light-dark(#e4dce9,#3a3046)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.05;margin:0 0 .45em}
+h2{font-size:clamp(38px,5vw,56px)}h3{font-size:28px}
+p{margin:0 0 1em}a{color:inherit}img{max-width:100%;display:block}
+.hand{font-family:"Fraunces",Georgia,serif;font-size:26px;color:var(--candle);line-height:1.2;margin-bottom:.2em}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.soft{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--candle);color:#2b1842;text-decoration:none;font-weight:700;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.line{background:transparent;color:inherit;border:1.5px solid currentColor}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--candle);outline-offset:3px}
+[data-view][hidden]{display:none}
+@media(max-width:600px){body{font-size:16px}.band{padding-block:48px}h2{font-size:36px}.hand{font-size:23px}.btn{width:100%}.cta .btn,.acts .btn{flex:1 1 100%}.mus .btn{width:auto}}
+*{-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+@media(min-width:861px){header{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px)}}
+header .wrap{display:flex;align-items:center;gap:22px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:36px;height:auto}
+.logo b{font:500 28px/1 "Fraunces",serif}
+nav{display:flex;gap:6px;margin-left:auto}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px}
+nav a[aria-current=page]{background:var(--lav)}
+nav a:hover{color:var(--candle)}
+#menu{display:none;margin-left:auto;width:48px;height:48px;border:0;background:transparent;padding:12px 10px;cursor:pointer;flex-direction:column;justify-content:space-between}
+#menu i{display:block;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s,opacity .3s}
+#menu[aria-expanded=true] i:nth-child(1){transform:translateY(10px) rotate(45deg)}
+#menu[aria-expanded=true] i:nth-child(2){opacity:0}
+#menu[aria-expanded=true] i:nth-child(3){transform:translateY(-10px) rotate(-45deg)}
+@media(max-width:860px){#menu{display:flex}nav{display:none;position:fixed;left:0;right:0;top:var(--hh,64px);bottom:0;flex-direction:column;justify-content:center;align-items:center;gap:8px;background:var(--bg);padding:24px}nav.show{display:flex}nav a{font:500 34px/1.1 "Fraunces",serif;padding:10px 26px;white-space:nowrap}nav a[aria-current=page]{background:none;color:var(--candle)}body.lock{overflow:hidden}}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#home" aria-label="MiMesia, home"><img src="img/logo-brain.png" alt="" width="36" height="40"><b>MiMesia</b></a>
+  <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu"><i></i><i></i><i></i></button>
+  <nav id="nav"><a href="#home">Home</a><a href="#chi-sono">Chi sono</a><a href="#laboratori">Laboratori</a><a href="#pratiche">Pratiche</a><a href="#studio">Lo studio</a><a href="#contatti">Contatti</a></nav>
+</div></header>
+
+<main>
+<!-- ============ HOME ============ -->
+<div data-view="home" class="journey">
+<svg class="thread" id="thread" aria-hidden="true"><defs><linearGradient id="thrG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd3a8"/><stop offset=".5" stop-color="#e9a07a"/><stop offset="1" stop-color="#9cc3a6"/></linearGradient></defs><path id="thrP" fill="none" stroke="url(#thrG)" stroke-width="2" stroke-linecap="round"/><circle id="thrDot" r="5" fill="#ffe2c4"/></svg>
+
+<style>
+.open{color:#fff;position:relative;overflow:hidden;background:radial-gradient(ellipse 55% 60% at 74% 45%,rgba(226,200,255,.55),rgba(226,200,255,0) 70%),radial-gradient(ellipse 70% 60% at 10% 105%,rgba(242,120,43,.16),rgba(242,120,43,0) 65%),radial-gradient(ellipse 60% 50% at 15% 0%,rgba(150,120,230,.35),rgba(150,120,230,0) 70%),linear-gradient(165deg,#7a54b3 0%,#64409a 50%,#4c2b7a 100%)}
+.open .wrap{position:relative;z-index:1}
+.sky{position:absolute;inset:0;pointer-events:none}
+.sky i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(255,255,255,.75);animation:tw var(--t) ease-in-out var(--dl) infinite}
+@keyframes tw{50%{opacity:.2;transform:scale(.6)}}
+.open .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:min(84vh,760px)}
+.open .tag{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.open .tag .lg{width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 0 0 6px rgba(255,255,255,.18),0 0 32px rgba(255,236,250,.6)}
+.open .tag img{width:50px;height:auto}
+.open .tag span{font:italic 500 23px/1.15 "Fraunces",serif;color:#fff;padding-left:14px;border-left:1px solid rgba(255,255,255,.45)}
+.open h1{font-size:clamp(50px,7.5vw,100px);font-weight:400;margin-bottom:.3em;color:#fff}
+.open h1 i{display:block;color:#ffc58f}
+.open p.lead{color:#f4ecfc;max-width:30em;font-size:19px}
+.open .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.open .btn.line{color:#fff}
+.breath{position:relative;width:min(80vw,460px);aspect-ratio:1;justify-self:center;display:grid;place-items:center;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;border-radius:50%}
+.breath:hover .glow{filter:brightness(1.08)}
+.breath:not(.on) .glow{animation:pulse 3.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(.55)}50%{transform:scale(.6)}}
+#mute{background:none;border:0;color:#fff;font:600 15px Figtree,sans-serif;cursor:pointer;min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:4px}
+.breath i{position:absolute;inset:0;border-radius:50%}
+.breath .glow{background:radial-gradient(circle,#ffd29a 0%,#f08a3e 36%,rgba(240,138,62,0) 70%);transform:scale(.55)}
+.breath .r1{border:1px solid rgba(255,255,255,.45)}
+.breath .r2{inset:12%;border:1px dashed rgba(255,255,255,.3)}
+.breath.on .glow{animation:breathe 10s ease-in-out infinite}
+.breath .gx{position:absolute;inset:7%;width:86%;height:86%;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.6),0 0 70px rgba(255,190,130,.45),0 0 140px rgba(190,150,255,.35)}
+.breath b{position:relative;z-index:1;text-shadow:0 0 18px rgba(255,235,200,.9),0 0 4px rgba(255,235,200,.9);font:500 clamp(28px,3vw,38px)/1 "Fraunces",serif;color:#2b1842}
+.breath .hint{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);font:500 22px "Fraunces",Georgia,serif;color:#fff;opacity:.9;white-space:nowrap}
+@keyframes breathe{0%,100%{transform:scale(.55)}40%,50%{transform:scale(1)}}
+@media(max-width:860px){.open .wrap{grid-template-columns:1fr;min-height:0;padding-top:0;gap:28px}.breath{order:-1;width:min(74vw,320px)}.open h1{font-size:clamp(46px,13vw,64px)}.open p.lead{font-size:17px}.open .tag .lg{width:62px;height:62px}.open .tag img{width:42px}.open{background:radial-gradient(ellipse 85% 40% at 50% 22%,rgba(226,200,255,.55),rgba(226,200,255,0) 70%),radial-gradient(ellipse 90% 40% at 0% 100%,rgba(242,120,43,.16),rgba(242,120,43,0) 65%),linear-gradient(170deg,#7a54b3 0%,#64409a 55%,#4c2b7a 100%)}.open .tag span{font-size:19px}}
+</style>
+<section class="open band" id="home"><canvas class="uni" id="uni" aria-hidden="true"></canvas>
+<div class="wrap">
+  <div>
+    <div class="tag"><span class="lg"><img src="img/logo-brain.png" alt="Logo MiMesia" width="50" height="56"></span><span>Studio di Psicologia<br>e Psicoterapia</span></div>
+    <h1>Prima di tutto,<i>respira.</i></h1>
+    <p class="lead">Ogni incontro, qui, comincia dal respiro. Lascia che il cerchio si apra mentre inspiri e si raccolga mentre lasci andare. In quel vuoto che si crea c'è già uno spazio nuovo, di rinascita.</p>
+    <div class="cta"><button class="btn" id="bbtn">Respira con noi</button><a class="btn line" href="#cerca">Da dove vuoi iniziare?</a></div>
+    <p style="margin-top:14px"><button id="mute" aria-pressed="false">Musica attiva</button></p>
+  </div>
+  <button class="breath" id="breath" aria-label="Tocca per iniziare a respirare, con musica"><i class="r1" id="bring"></i><i class="r2"></i><b id="bword">pronto?</b><span class="hint">tocca il cerchio</span></button>
+</div></section>
+
+<style>
+#ogni-mattina{padding-top:clamp(32px,5vw,56px);padding-bottom:0}
+.rem{max-width:980px;margin:0 auto;background:var(--lav);border-radius:28px;padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.rem h2{font-size:clamp(32px,4vw,44px);margin-bottom:.3em}
+.rem p{margin:0;color:var(--soft)}
+.rem p.hand{color:var(--candle);margin-bottom:.2em}
+.times{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.times button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--lav2);background:var(--bg);color:var(--ink);font:600 16px Figtree,sans-serif;cursor:pointer}
+.times button[aria-pressed=true]{background:var(--candle);border-color:var(--candle);color:#2b1842}
+.times input{min-height:44px;border-radius:999px;border:1.5px solid var(--lav2);background:var(--bg);color:var(--ink);font:600 16px Figtree,sans-serif;padding:0 14px}
+.remb{display:flex;flex-wrap:wrap;gap:10px}
+.rem .ok{font-size:15px;margin-top:12px;color:var(--sage);font-weight:700;min-height:1.4em}
+@media(max-width:760px){.rem{grid-template-columns:1fr}.remb .btn{flex:1 1 100%}}
+</style>
+<section class="band" id="ogni-mattina"><div class="rem">
+  <div>
+    <p class="hand">un minuto per te</p>
+    <h2>Un respiro ogni mattina</h2>
+    <p>Scegli quando vuoi ricordartelo: ogni giorno il tuo telefono ti inviterà a fermarti, aprire MiMesia e tornare al cerchio del respiro.</p>
+  </div>
+  <div>
+    <div class="times" id="times" role="group" aria-label="Orario del promemoria">
+      <button data-t="07:00" aria-pressed="false">7:00</button><button data-t="07:30" aria-pressed="true">7:30</button><button data-t="08:00" aria-pressed="false">8:00</button>
+      <label class="sr" for="tcustom" style="position:absolute;left:-9999px">Altro orario</label><input type="time" id="tcustom" value="07:30" aria-label="Altro orario">
+    </div>
+    <div class="remb">
+      <button class="btn" id="ics">Ricordamelo ogni mattina</button>
+      <a class="btn line" id="gcal" href="#" target="_blank" rel="noopener">Google Calendar</a>
+    </div>
+    <p class="ok" id="remok" aria-live="polite"></p>
+  </div>
+</div></section>
+
+<style>
+#cerca .wrap{max-width:980px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:28px 0}
+.chips button{min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Figtree,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--sage);color:#fff;border-color:var(--sage)}
+.answer{background:var(--lav);border-left:0;border-radius:28px;padding:clamp(24px,4vw,44px);text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.answer h3{margin:0 0 6px}.answer p{margin:0;color:var(--soft)}
+@media(max-width:640px){.answer{grid-template-columns:1fr}.chips button{font-size:15px;padding:0 16px;flex:1 1 auto}}
+</style>
+<section class="band" id="cerca"><div class="wrap">
+  <p class="hand">prima tappa del viaggio</p>
+  <h2>Cosa cerchi, oggi?</h2>
+  <p class="soft">Anche la tua. Scegli le parole che oggi senti più vicine: ti indichiamo da dove cominciare.</p>
+  <div class="chips" id="chips" role="group" aria-label="Cosa cerchi"></div>
+  <div class="answer" id="answer" aria-live="polite"></div>
+</div></section>
+
+<section class="il il-alba"><div class="wrap"><blockquote><q>Insieme è più facile lasciare andare i pesi che ci bloccano. E insieme possiamo lasciarci andare alle emozioni del cuore.</q><cite>Dal diario di MiMesia</cite></blockquote></div></section>
+
+<style>
+#scopri{background:var(--lav)}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.door{display:block;text-decoration:none;background:var(--bg);border-radius:200px 200px 24px 24px;overflow:hidden}
+.door img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.door div{padding:18px 22px 22px}
+.door h3{margin:0 0 4px}.door p{margin:0;color:var(--soft);font-size:16px}
+.door:hover h3{color:var(--sage)}
+@media(max-width:860px){.doors{grid-template-columns:1fr}.door img{aspect-ratio:16/10}}
+</style>
+<section class="band" id="scopri"><div class="wrap">
+  <p class="hand">vivere è ospitare</p>
+  <h2>Scopri MiMesia</h2>
+  <div class="doors">
+    <a class="door" href="#chi-sono"><img src="img/studio-libreria.jpg" alt="Lo studio dei colloqui" loading="lazy"><div><h3>Chi sono</h3><p>Una storia, una formazione, un modo di stare accanto.</p></div></a>
+    <a class="door" href="#laboratori"><img src="img/sala-lavanda.jpg" alt="La sala dei laboratori" loading="lazy"><div><h3>I laboratori</h3><p>Respiro, parole, colori, radici: spazi da co-creare insieme.</p></div></a>
+    <a class="door" href="#studio"><img src="img/studio-colori.jpg" alt="Una stanza dello studio" loading="lazy"><div><h3>Lo studio</h3><p>Stanze pensate per accogliere, prima ancora che tu arrivi.</p></div></a>
+  </div>
+</div></section>
+
+</div>
+
+<!-- ============ CHI SONO ============ -->
+<div data-view="chi-sono" hidden>
+
+<style>
+.me{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.me img{border-radius:200px 200px 28px 28px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.me h1{font-size:clamp(44px,6vw,76px);font-weight:400}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tags span{background:var(--lav);padding:6px 14px;border-radius:999px;font-size:15px;font-weight:600}
+@media(max-width:860px){.me{grid-template-columns:1fr}.me img{aspect-ratio:4/3;border-radius:28px}}
+</style>
+<section class="band" id="chi-sono"><div class="wrap me">
+  <img src="img/studio-libreria.jpg" alt="Lo studio dei colloqui, con libreria e poltroncine blu">
+  <div>
+    <p class="hand">benvenuta, benvenuto</p>
+    <h1>Dott.ssa Caterina Vitale</h1>
+    <p style="font-weight:700">Psicologa e Psicoterapeuta</p>
+    <p>MiMesia è un processo di evoluzione: uno spazio dedicato alla cura dell'Anima, dove mente, corpo, cuore e anima possono tornare a essere un tutt'uno. Accompagno persone e gruppi unendo la valutazione psicologica e l'intervento clinico a pratiche integrate per la salute psicofisica.</p>
+    <div class="tags"><span>Psicoterapia della Gestalt</span><span>Approccio integrato</span><span>Individuale e di gruppo</span></div>
+  </div>
+</div></section>
+
+<style>
+#storia{background:var(--lav)}
+#storia .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
+.wait{border:2px dashed var(--lav2);border-radius:24px;padding:28px;color:var(--soft);background:var(--bg)}
+.wait b{display:block;color:var(--candle);margin-bottom:6px}
+@media(max-width:860px){#storia .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band" id="storia"><div class="wrap">
+  <div><p class="hand">da dove vengo</p><h2>La mia storia</h2><p class="soft">Come nasce MiMesia, e perché.</p></div>
+  <div class="wait"><b>Testo in arrivo</b>Qui andrà il racconto della Dott.ssa Vitale: il percorso personale e professionale e la nascita di MiMesia.</div>
+</div></section>
+
+<style>
+#formazione .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:860px){#formazione .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band" id="formazione"><div class="wrap">
+  <div><p class="hand">i miei studi</p><h2>Formazione</h2><p class="soft">Il percorso di studi e di specializzazione.</p></div>
+  <div class="wait"><b>Curriculum in arrivo</b>Qui andranno laurea, specializzazione in psicoterapia, iscrizione all'Albo e formazioni successive, disposti come una linea del tempo.</div>
+</div></section>
+
+<style>
+#percorso{background:var(--indigo);color:#eeecfa}
+#percorso .soft{color:#d9c9ee}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.steps div{border-top:1px solid rgba(195,179,234,.4);padding-top:18px}
+.steps span{font:500 44px/1 "Fraunces",serif;color:#ffc58f}
+.steps h3{font-size:26px;margin:10px 0 4px;color:#fff}.steps p{margin:0;color:#d9c9ee}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="percorso"><div class="wrap">
+  <p class="hand">un passo alla volta</p>
+  <h2>Il percorso individuale</h2>
+  <p class="soft" style="max-width:40em">Colloqui psicologici e psicoterapia a orientamento integrato, con radici nella Gestalt. Un cammino per lasciare andare ciò che pesa, le paure, l'autocritica, i ruoli ingombranti, e ritrovare il proprio centro.</p>
+  <div class="steps">
+    <div><span>i</span><h3>Il primo contatto</h3><p>Una telefonata o un messaggio: il primo passo è già un gesto di cura verso di sé.</p></div>
+    <div><span>ii</span><h3>Il colloquio</h3><p>Uno spazio di ascolto, per dare parola a ciò che stai vivendo e a ciò che desideri.</p></div>
+    <div><span>iii</span><h3>Il cammino</h3><p>Un percorso che si costruisce insieme, passo dopo passo, e che può intrecciarsi ai laboratori di gruppo.</p></div>
+  </div>
+  <a class="btn" href="#contatti" style="margin-top:32px">Fissa un primo colloquio</a>
+</div></section>
+
+</div>
+
+<!-- ============ LABORATORI ============ -->
+<div data-view="laboratori" hidden>
+
+<style>
+#laboratori{background:var(--lav)}
+#laboratori h1{font-size:clamp(44px,6vw,76px);font-weight:400}
+.labs{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:20px}
+.ring{position:relative;aspect-ratio:1;max-width:540px;width:100%;justify-self:center}
+.ring::before{content:"";position:absolute;inset:16%;border:1px dashed var(--lav2);border-radius:50%}
+.core{position:absolute;inset:36%;border-radius:50%;background:radial-gradient(circle,#ffd29a,#f08a3e 55%,#e0742a);display:grid;place-items:center;text-align:center;color:#2b1842;font:500 clamp(16px,2vw,22px)/1.1 "Fraunces",serif;box-shadow:0 0 60px rgba(240,138,62,.45)}
+.node{position:absolute;left:50%;top:50%;--s:clamp(88px,23%,128px);width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;border:0;background:var(--bg);color:var(--ink);font:600 clamp(12px,1.4vw,14px)/1.2 Figtree,sans-serif;padding:8px;cursor:pointer;box-shadow:0 6px 20px rgba(61,29,99,.12);transition:transform .4s,background .3s}
+.node[aria-pressed=true]{background:var(--indigo);color:#fff}
+.panel{background:var(--bg);border-radius:28px;padding:clamp(24px,3.5vw,44px)}
+.panel .k{font-weight:700;font-size:14px;color:var(--sage);margin-bottom:4px}
+.panel ul{padding-left:1.1em;margin:0 0 1.2em}.panel li{margin-bottom:4px}
+.panel .who{font-size:15px;color:var(--soft)}
+.mus{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+.mus .btn{gap:10px}
+.credit{font-size:13px;color:var(--soft);margin:8px 0 0}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:16px}.eq b{width:3px;height:6px;background:currentColor;border-radius:2px}
+.playing .eq b{animation:eq 1s ease-in-out infinite}.playing .eq b:nth-child(2){animation-delay:.2s}.playing .eq b:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:16px}}
+.mus button[aria-pressed=true]{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+@media(max-width:860px){.labs{grid-template-columns:1fr}.ring{max-width:400px}}
+@media(max-width:600px){.node{font-size:12px;padding:6px}.core{font-size:15px}}
+</style>
+<section class="band" id="laboratori"><div class="wrap">
+  <p class="hand">il cuore di MiMesia</p>
+  <h1>I laboratori</h1>
+  <p class="soft" style="max-width:38em">Il cerchio è il luogo dell'incontro: ci si siede insieme, si respira, ci si ascolta. Insieme è più facile lasciare andare i pesi che ci bloccano. Ogni laboratorio è una porta diversa verso lo stesso centro. Tocca un cerchio per scoprirlo.</p>
+  <div class="mus"><button class="btn line" id="m-handpan" aria-pressed="true"><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i><span id="m-lab">Musica</span></button></div>
+  <audio id="a-handpan" loop preload="none" playsinline></audio>
+  <p class="credit" id="credit"></p>
+  <div class="labs">
+    <div class="ring" id="ring"><div class="core">ogni<br>percorso<br>ha un centro</div></div>
+    <article class="panel" id="panel" aria-live="polite"></article>
+  </div>
+</div></section>
+
+<section class="il il-terra"><div class="wrap"><blockquote><q>Ogni stagione ha qualcosa di magico, una prospettiva unica.</q><cite>Dal diario di MiMesia</cite></blockquote></div></section>
+
+<style>
+#incontri .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px)}
+.ev{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center;border-bottom:1px solid var(--line);padding:16px 0}
+.ev .d{text-align:center;font-weight:700;color:var(--candle);font-size:14px}
+.ev .d b{display:block;font:500 46px/1 "Fraunces",serif;color:var(--ink)}
+.ev h3{font-size:25px;margin:0 0 2px}.ev p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:860px){#incontri .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band" id="incontri"><div class="wrap">
+  <div>
+    <h2>I prossimi incontri</h2>
+    <p class="soft">Gli incontri si tengono in studio, in serata. Si partecipa previa iscrizione: i posti sono pochi, per custodire l'intimità del cerchio.</p>
+    <a class="btn" href="https://wa.me/393394245626">Prenota su WhatsApp</a>
+  </div>
+  <div id="evs"></div>
+</div></section>
+
+</div>
+
+<!-- ============ STUDIO ============ -->
+<div data-view="studio" hidden>
+<style>
+#studio{background:#4f9a68;color:#fff}
+:root[data-theme=dark] #studio{background:#2f6343}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #studio{background:#2f6343}}
+#studio h1{font-size:clamp(44px,6vw,76px);font-weight:400}
+#studio .hand{color:inherit;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.grid figure{margin:0}
+.grid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 24px 24px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="studio"><div class="wrap">
+  <p class="hand">vivere è ospitare</p>
+  <h1>Lo studio</h1>
+  <p style="max-width:36em">Ogni stanza è stata pensata per ospitare: luce, piante, colori caldi, e il tempo di sentirsi a casa.</p>
+  <div class="grid" id="gal"></div>
+</div></section>
+</div>
+
+<!-- ============ PRATICHE ============ -->
+<div data-view="pratiche" hidden>
+<style>
+#pratiche{background:var(--lav)}
+#pratiche h1{font-size:clamp(44px,6vw,76px);font-weight:400}
+.prs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.pr{background:var(--bg);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:6px;border:0;text-align:left;color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 8px 26px rgba(61,29,99,.08)}
+.pr svg{width:100%;height:auto;aspect-ratio:1.4;border-radius:20px;background:linear-gradient(160deg,#7a54b3,#4c2b7a);margin-bottom:10px}
+.pr video{width:100%;aspect-ratio:1.4;object-fit:cover;border-radius:20px;margin-bottom:10px;display:block;background:#2f6343}
+.pr h3{margin:0}.pr p{margin:0;color:var(--soft);font-size:16px}
+.pr .dur{font-weight:700;font-size:14px;color:var(--sage)}
+.pr:hover h3{color:var(--candle)}
+@media(max-width:860px){.prs{grid-template-columns:1fr}}
+</style>
+<section class="band" id="pratiche"><div class="wrap">
+  <p class="hand">cinque minuti per tornare a te</p>
+  <h1>Pratiche guidate</h1>
+  <p class="soft" style="max-width:38em">Piccoli rituali da portare nella giornata. Trova un posto tranquillo, metti le cuffie se puoi, e lasciati accompagnare dalle immagini, dalle parole e dalla musica.</p>
+  <div class="prs">
+    <button class="pr" data-p="respiro"><video src="video/respiro.mp4" poster="img/respiro.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="dur">5 minuti</span><h3>Respiro</h3><p>Inspira, trattieni, lascia andare: il ritmo lento che riporta al centro.</p></button>
+    <button class="pr" data-p="radicamento"><video src="video/radicamento.mp4" poster="img/radicamento.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="dur">5 minuti</span><h3>Radicamento</h3><p>Sentire i piedi, il peso, la terra: tornare nel corpo e nel qui e ora.</p></button>
+    <button class="pr" data-p="rilassamento"><video src="video/bosco.mp4" poster="img/bosco.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="dur">5 minuti</span><h3>Rilassamento</h3><p>Un viaggio lento nel corpo, dalla testa ai piedi, per sciogliere ciò che è teso.</p></button>
+  </div>
+</div></section>
+</div>
+
+<!-- ============ CONTATTI ============ -->
+<div data-view="contatti" hidden>
+<style>
+#contatti h1{font-size:clamp(44px,6vw,76px);font-weight:400}
+.contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.rows{display:grid;gap:4px;margin:20px 0 28px}
+.rows a{display:block;text-decoration:none;font:500 clamp(24px,3vw,32px)/1.25 "Fraunces",serif;padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.rows small{display:block;font:700 13px Figtree,sans-serif;color:var(--candle)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.hours{background:var(--lav);border-radius:28px;padding:clamp(24px,3.5vw,40px);align-self:start}
+.hours table{width:100%;border-collapse:collapse}
+.hours td{padding:12px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:700}
+.hours tr:last-child td{border:0}
+.hours tr.now td{color:var(--candle)}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+</style>
+<section class="band" id="contatti"><div class="wrap contact">
+  <div>
+    <p class="hand">quando vuoi</p>
+    <h1>Vieni a trovarci</h1>
+    <p class="soft">Quando senti che è il momento, chiama o scrivi: per un primo colloquio o per entrare in uno dei cerchi. Lo studio riceve su appuntamento.</p>
+    <div class="rows">
+      <a href="https://www.google.com/maps/search/?api=1&query=Via+Roma+230+90045+Cinisi+PA"><small>Indirizzo</small>Via Roma 230, 90045 Cinisi (PA)</a>
+      <a href="tel:+393394245626"><small>Telefono e WhatsApp</small>339 424 5626</a>
+      <a href="mailto:caterinavitale@hotmail.it"><small>Email</small>caterinavitale@hotmail.it</a>
+    </div>
+    <div class="acts">
+      <a class="btn" href="https://wa.me/393394245626">Scrivi su WhatsApp</a>
+      <a class="btn line" href="tel:+393394245626">Chiama</a>
+      <a class="btn line" href="https://www.google.com/maps/search/?api=1&query=Via+Roma+230+90045+Cinisi+PA">Indicazioni</a>
+    </div>
+  </div>
+  <div class="hours">
+    <h3>Orari</h3>
+    <table><tr data-d="1,2,3,4,5"><td>Lunedì – Venerdì</td><td>9:00 – 20:00</td></tr><tr data-d="6"><td>Sabato</td><td>15:00 – 18:00</td></tr><tr data-d="0"><td>Domenica</td><td>Chiuso</td></tr></table>
+    <p style="margin:16px 0 0;font-size:15px" class="soft">Solo su appuntamento.</p>
+  </div>
+</div></section>
+</div>
+</main>
+<canvas id="fireflies" aria-hidden="true"></canvas><div id="glowc" aria-hidden="true"></div>
+
+<style>
+#player{position:fixed;inset:0;z-index:50;color:#fff;display:none;flex-direction:column;background:radial-gradient(ellipse 70% 55% at 50% 40%,rgba(226,200,255,.5),rgba(226,200,255,0) 70%),linear-gradient(165deg,#7a54b3 0%,#64409a 50%,#4c2b7a 100%);padding:max(16px,env(safe-area-inset-top)) max(16px,5vw) max(16px,env(safe-area-inset-bottom))}
+#player.show{display:flex}
+#player>*:not(#pbg){position:relative;z-index:1}
+#pbg{position:absolute;inset:0;z-index:0;display:none}
+#player.vid #pbg{display:block}
+#pvid{width:100%;height:100%;object-fit:cover;transition:opacity 1.2s}
+#pbg .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,24,66,.45) 0%,rgba(43,24,66,.05) 30%,rgba(43,24,66,.15) 55%,rgba(43,24,66,.75) 100%)}
+#player.vid #pvis svg{width:min(56vw,38vh,320px);opacity:.92}
+#player #pstep,#player #psub{text-shadow:0 1px 12px rgba(30,10,50,.6)}
+.mix{display:flex;justify-content:center;gap:18px 28px;flex-wrap:wrap;margin-top:12px;font-size:14px;font-weight:700}
+.mix label{display:flex;align-items:center;gap:10px}
+.mix input{width:min(36vw,160px);accent-color:#f2782b;height:28px}
+#player .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#player .top b{font:italic 500 24px "Fraunces",serif}
+#player .x{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-size:22px;cursor:pointer}
+#pvis{flex:1;display:grid;place-items:center;min-height:0}
+#pvis svg{width:min(78vw,52vh,420px);height:auto;overflow:visible}
+#pvis .gxp{width:min(78vw,50vh,420px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.55),0 0 70px rgba(255,190,130,.45),0 0 140px rgba(190,150,255,.35)}
+#player.vid #pvis .gxp{width:min(60vw,40vh,340px)}
+#pstep{font:500 clamp(26px,4.5vw,40px)/1.15 "Fraunces",serif;text-align:center;max-width:22em;margin:0 auto 6px;min-height:2.3em}
+#psub{text-align:center;color:#f1e6fc;margin:0 auto 14px;max-width:32em;min-height:1.6em}
+.pbar{height:4px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden;max-width:620px;width:100%;margin:0 auto}
+.pbar i{display:block;height:100%;width:0;background:#f2782b;transition:width 1s linear}
+.pctl{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.pctl .btn{width:auto}
+.pctl span{font-variant-numeric:tabular-nums;min-width:4.5em;text-align:center}
+#pspot{max-width:620px;width:100%;margin:12px auto 0;display:none}
+#pspot iframe{width:100%;height:80px;border:0;border-radius:12px}
+.bc{transition:transform var(--d,4s) ease-in-out;transform-origin:150px 150px}
+.root{transition:stroke-dashoffset 3s ease-out}
+.part{transition:fill .8s,opacity .8s;fill:rgba(255,255,255,.35)}
+.part.on{fill:#f2782b;opacity:1;filter:drop-shadow(0 0 10px rgba(255,190,120,.9))}
+</style>
+<div id="player" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+  <div id="pbg" aria-hidden="true"><video id="pvid" muted playsinline preload="auto"></video><div class="veil"></div></div>
+  <div class="top"><b id="ptitle">Pratica</b><button class="x" id="pclose" aria-label="Chiudi la pratica">&#10005;</button></div>
+  <div id="pvis"></div>
+  <p id="pstep"></p><p id="psub"></p>
+  <div class="pbar"><i id="pbar"></i></div>
+  <div class="pctl"><button class="btn" id="pplay">Pausa</button><span id="ptime">5:00</span></div>
+  <div class="mix"><label>Musica<input type="range" id="vmus" min="0" max="100" value="70"></label><label>Natura<input type="range" id="vamb" min="0" max="100" value="45"></label></div>
+  <div id="pspot"></div>
+  <audio id="paud" loop preload="none" playsinline></audio><audio id="pamb" loop preload="none" playsinline></audio>
+</div>
+<style>
+footer{background:var(--indigo);color:#d9c9ee;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between}
+footer b{font:500 30px/1 "Fraunces",serif;color:#fff}
+footer .badge{width:128px;height:128px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+footer .badge img{width:96px}
+footer .id{display:flex;gap:20px;align-items:center}
+footer p{margin:4px 0}
+.todo{color:#ffb27a}
+</style>
+<footer class="band" style="padding-block:40px"><div class="wrap">
+  <div class="id"><span class="badge"><img src="img/logo.png" alt="Logo MiMesia"></span><div><b>MiMesia</b><p>Studio di Psicologia e Psicoterapia</p><p>Via Roma 230, 90045 Cinisi (PA) · 339 424 5626</p></div></div>
+  <div>
+    <p>Dott.ssa Caterina Vitale · Psicologa Psicoterapeuta</p>
+    <p class="todo">Iscrizione all'Ordine degli Psicologi della Regione Siciliana n. ____ (da inserire)</p>
+    <p class="todo">P.IVA ____ (da inserire) · Privacy e Cookie policy</p>
+  </div>
+</div></footer>
+
+<style id="raffinamento">
+/* caratteri: serif morbido e artigianale + sans elegante */
+body{font:16.5px/1.72 Figtree,system-ui,sans-serif;letter-spacing:.005em}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:350;font-variation-settings:"SOFT" 100;letter-spacing:-.01em}
+h1 i,h2 i{font-weight:300}
+.hand{font:italic 400 19px/1.3 "Fraunces",Georgia,serif;color:var(--candle);letter-spacing:.01em;margin-bottom:.5em}
+.btn{font-weight:600;letter-spacing:.01em;box-shadow:none}
+/* grana leggera, come carta */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .55 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+/* angoli leggermente irregolari, come ritagliati a mano */
+.door,.rem,.answer,.panel,.hours,.pr,.wait{border-radius:30px 40px 28px 44px / 38px 30px 42px 28px}
+.door{border-radius:200px 200px 30px 40px / 200px 200px 40px 28px}
+/* apertura: cielo al crepuscolo, sfumato e polveroso */
+.open{background:radial-gradient(ellipse 55% 50% at 72% 44%,rgba(255,206,170,.42),rgba(255,206,170,0) 70%),radial-gradient(ellipse 90% 55% at 18% -5%,rgba(226,210,240,.6),rgba(226,210,240,0) 70%),radial-gradient(ellipse 70% 50% at 0% 100%,rgba(224,125,74,.14),rgba(224,125,74,0) 70%),linear-gradient(178deg,#a08cbf 0%,#8270a5 34%,#62507f 70%,#43365c 100%)!important}
+@media(max-width:860px){.open{background:radial-gradient(ellipse 90% 34% at 50% 20%,rgba(255,206,170,.42),rgba(255,206,170,0) 70%),radial-gradient(ellipse 100% 40% at 50% -5%,rgba(226,210,240,.6),rgba(226,210,240,0) 70%),linear-gradient(178deg,#a08cbf 0%,#8270a5 34%,#62507f 70%,#43365c 100%)!important}}
+.open h1{font-weight:300}
+.open h1 i{color:#ffd3b0}
+.open .tag span{font-weight:300}
+.sky i{box-shadow:0 0 4px 1px rgba(255,240,225,.6)!important;background:#fff6ee!important}
+.breath .hint{font:italic 300 17px "Fraunces",Georgia,serif!important;opacity:.85}
+.breath b{font-weight:300!important}
+/* sezioni */
+#studio{background:#62876d!important}
+#percorso .steps span,.ev .d b{font-weight:300}
+#player{background:radial-gradient(ellipse 70% 55% at 50% 40%,rgba(255,206,170,.3),rgba(255,206,170,0) 70%),linear-gradient(178deg,#a08cbf 0%,#8270a5 34%,#62507f 70%,#43365c 100%)!important}
+</style>
+<style id="wow">
+.open{min-height:calc(100svh - 64px)}
+.open .uni{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.open .wrap{position:relative;z-index:1}
+.breath{background:none!important}
+.breath .r1{border:1px solid rgba(255,240,225,.55)!important;transition:none}
+.breath .r2{position:absolute;inset:-8%;border-radius:50%;border:1px solid rgba(255,240,225,.14)}
+.breath b{color:#fff!important;font:italic 300 clamp(30px,3.4vw,44px)/1 "Fraunces",Georgia,serif!important;text-shadow:0 0 24px rgba(255,200,150,.9),0 0 6px rgba(40,20,60,.5)!important}
+.breath .hint{bottom:-10%!important}
+.open .tag,.open h1,.open .lead,.open .cta,.open .cta+p{animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
+.open h1{animation-delay:.5s}.open .lead{animation-delay:.9s}.open .cta{animation-delay:1.2s}.open .cta+p{animation-delay:1.4s}
+@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+[data-view]:not([hidden]){animation:viewin .7s ease both}
+@keyframes viewin{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.open .tag,.open h1,.open .lead,.open .cta,.open .cta+p,[data-view]{animation:none!important}}
+</style>
+<style id="viaggio">
+.journey{position:relative}
+.journey>section{position:relative;z-index:1}
+.thread{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:0;overflow:visible;filter:drop-shadow(0 0 6px rgba(255,200,150,.7))}
+#thrDot{filter:drop-shadow(0 0 8px #ffd3a8)}
+.il{position:relative;overflow:hidden;padding-block:clamp(72px,12vw,160px);padding-inline:max(5vw,16px);text-align:center}
+.il-alba{background:radial-gradient(ellipse 70% 80% at 50% 110%,rgba(255,190,150,.55),rgba(255,190,150,0) 70%),linear-gradient(180deg,#efe7f3 0%,#f6e3dc 55%,#f9d9c6 100%)}
+.il-terra{background:radial-gradient(ellipse 70% 80% at 50% -10%,rgba(255,214,170,.5),rgba(255,214,170,0) 70%),linear-gradient(180deg,#e9efe6 0%,#d9e6d8 60%,#c8dccb 100%)}
+.il blockquote{margin:0 auto;max-width:900px;will-change:transform}
+.il q{display:block;font:italic 300 clamp(30px,4.6vw,56px)/1.18 "Fraunces",Georgia,serif;color:#3a2c48;quotes:"“" "”";letter-spacing:-.01em}
+.il q::before{content:open-quote;color:var(--candle)}.il q::after{content:close-quote;color:var(--candle)}
+.il cite{display:block;margin-top:22px;font:italic 400 17px "Fraunces",Georgia,serif;color:#8a6a5a}
+:root[data-theme=dark] .il-alba{background:linear-gradient(180deg,#2a2135,#3a2a3a 60%,#4a3030)}:root[data-theme=dark] .il-terra{background:linear-gradient(180deg,#1f2a24,#243328)}
+:root[data-theme=dark] .il q{color:#f3e9f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .il-alba{background:linear-gradient(180deg,#2a2135,#3a2a3a 60%,#4a3030)}:root:not([data-theme=light]) .il-terra{background:linear-gradient(180deg,#1f2a24,#243328)}:root:not([data-theme=light]) .il q{color:#f3e9f5}}
+#fireflies{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+#glowc{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:41;background:radial-gradient(circle,rgba(255,220,185,.16),rgba(255,220,185,0) 65%);mix-blend-mode:screen;opacity:0;transition:opacity .6s}
+@media (hover:hover) and (pointer:fine){#glowc.on{opacity:1}}
+/* laboratori come pianeti */
+.node{color:#fff!important;background:radial-gradient(circle at 32% 28%,var(--c1),var(--c2) 62%,var(--c3))!important;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 0 26px var(--gl),0 10px 24px rgba(40,20,60,.25)!important;text-shadow:0 1px 6px rgba(30,15,45,.55);transition:box-shadow .4s,filter .4s}
+.node[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 40px var(--gl),0 0 80px var(--gl)!important;filter:saturate(1.15) brightness(1.05)}
+.ring::before{border-color:rgba(160,130,200,.45)!important}
+.core{box-shadow:0 0 60px rgba(240,150,80,.55),0 0 120px rgba(240,150,80,.3)!important}
+@media (prefers-reduced-motion:reduce){#fireflies,#glowc{display:none}}
+</style>
+<script>
+{
+/* Pagine */
+const views=[...document.querySelectorAll('[data-view]')],links=[...document.querySelectorAll('nav a')],nav=document.getElementById('nav'),menu=document.getElementById('menu');
+const route=()=>{
+  const id=decodeURIComponent(location.hash.slice(1))||'home';
+  const el=document.getElementById(id);
+  const v=(el&&el.closest('[data-view]'))||views[0];
+  views.forEach(x=>x.hidden=x!==v);
+  if(v.dataset.view!=='home'&&bt)stop();
+  if(v.dataset.view!=='laboratori'&&labsOn)labsOff();
+  links.forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v.dataset.view)&&a.setAttribute('aria-current','page'));
+  nav.classList.remove("show");menu.setAttribute('aria-expanded','false');document.body.classList.remove('lock');
+  if(el&&el.id!==v.dataset.view&&el!==v.firstElementChild)el.scrollIntoView();else window.scrollTo(0,0);
+  if(v.dataset.view==='laboratori'){place();labSound()}
+};
+menu.addEventListener('click',()=>{const o=nav.classList.toggle("show");menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Chiudi il menu':'Apri il menu');document.body.classList.toggle('lock',o);document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')});
+
+/* Motore audio */
+let unlock=null,ac=null,master=null;const oscs=[];
+const silentWav=()=>{const n=8000,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))};
+const CH={breath:[110,164.81,220,277.18,329.63],med:[110,164.81,220,277.18,329.63],scr:[146.83,220,293.66,369.99,440],cos:[87.31,130.81,174.61,220,261.63],col:[196,293.66,392,493.88,587.33],mind:[82.41,123.47,164.81,207.65,246.94],cre:[130.81,196,261.63,329.63,392]};
+const audio=()=>{
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  try{if(!unlock){unlock=new Audio(silentWav());unlock.loop=true;unlock.setAttribute('playsinline','')}unlock.play().catch(()=>{})}catch(e){}
+  if(ac){ac.resume().catch(()=>{});return}
+  try{
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+    const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.connect(master);
+    const pad=ac.createGain();pad.gain.value=.25;pad.connect(lp);
+    CH.breath.forEach((f,i)=>{
+      const o=ac.createOscillator(),g=ac.createGain();
+      o.type=i<2?'sine':'triangle';o.frequency.value=f;o.detune.value=(i%2?4:-4);
+      g.gain.value=[.5,.35,.22,.12,.08][i];
+      const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=.05+i*.03;lg.gain.value=g.gain.value*.4;l.connect(lg);lg.connect(g.gain);l.start();
+      o.connect(g);g.connect(pad);o.start();oscs.push(o);
+    });
+    if(ac.state!=='running')ac.resume().catch(()=>{});
+  }catch(e){ac=null}
+};
+const chord=(k,sec)=>{if(!ac)return;const t=ac.currentTime;oscs.forEach((o,i)=>{o.frequency.cancelScheduledValues(t);o.frequency.setValueAtTime(o.frequency.value,t);o.frequency.exponentialRampToValueAtTime(CH[k][i],t+sec)})};
+const bell=f=>{if(!ac)return;const t=ac.currentTime;[1,2.76].forEach((m,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(i?.03:.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+(i?2:4.5));o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+4.7)})};
+const vol=(v,sec)=>{if(!ac)return;const t=ac.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(v,t+sec)};
+const quiet=()=>{vol(0,1.5);setTimeout(()=>{if(!bt&&!labsOn)try{unlock&&unlock.pause()}catch(e){}},1600)};
+
+/* Stelline */
+
+/* Galassia del respiro */
+let hb0=0,GXP=()=>{};
+const GXe=x=>(1-Math.cos(Math.PI*Math.min(1,Math.max(0,x))))/2;
+const GX=(()=>{
+  const TAU=Math.PI*2,lerp=(a,b,t)=>a+(b-a)*t,mix=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)];
+  const BLUE=[70,135,255],VIOLA=[165,90,240],ORANGE=[255,130,40],GOLD=[255,205,130];
+  const tint=(u,b)=>{const c=u<.5?mix(ORANGE,VIOLA,u*2):mix(VIOLA,BLUE,(u-.5)*2);return mix(c,ORANGE,b*.35*(1-u*.5))};
+  const rgba=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const R_=Math.random,stars=[],glow=[];
+  for(let k=0;k<2000;k++){const arm=k%2,u=Math.pow(R_(),.7);stars.push({u,th:arm*Math.PI+u*3.4*Math.PI,sc:(.012+.045*u)*(R_()+R_()-1)*2,ds:(R_()-.5)*.12,z:R_()*1.6+.6,a:R_()*.45+.5,tw:R_()*TAU})}
+  for(let k=0;k<260;k++)stars.push({u:Math.pow(R_(),2)*.18,th:R_()*TAU,sc:0,ds:0,z:R_()*1.7+.6,a:R_()*.4+.6,tw:R_()*TAU});
+  for(let k=0;k<90;k++){const arm=k%2,u=.06+R_()*.94;glow.push({u,th:arm*Math.PI+u*3.4*Math.PI,sc:(R_()-.5)*.05})}
+  const cache=new Map();
+  const bg=S=>{if(cache.has(S))return cache.get(S);const o=document.createElement('canvas');o.width=o.height=S;const g=o.getContext('2d');
+    const gr=g.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);gr.addColorStop(0,'#2c4c8e');gr.addColorStop(.6,'#1c3366');gr.addColorStop(1,'#101e44');g.fillStyle=gr;g.fillRect(0,0,S,S);
+    const id=g.getImageData(0,0,S,S),d=id.data;for(let k=0;k<d.length;k+=4){const n=(Math.random()-.5)*14;d[k]+=n;d[k+1]+=n;d[k+2]+=n}g.putImageData(id,0,0);
+    g.globalCompositeOperation='lighter';for(let k=0;k<70;k++){g.fillStyle=`rgba(200,220,255,${Math.random()*.5})`;g.beginPath();g.arc(Math.random()*S,Math.random()*S,Math.random()*1.1*S/400+.3,0,TAU);g.fill()}
+    cache.set(S,o);return o};
+  return (cv,b,now)=>{
+    const pr=Math.min(2,devicePixelRatio||1),S=Math.round(cv.clientWidth*pr);if(!S)return;if(cv.width!==S){cv.width=cv.height=S}
+    const g=cv.getContext('2d'),R=S*.46,c=S/2,rot=still?0:now*.00006,lim=.3+.7*b;
+    g.globalCompositeOperation='source-over';g.save();g.beginPath();g.arc(c,c,c,0,TAU);g.clip();g.drawImage(bg(S),0,0);
+    g.globalCompositeOperation='lighter';
+    for(const p of glow){if(p.u>lim)continue;const f=Math.min(1,(lim-p.u)/.15),r=R*(p.u*(.62+.38*b)+p.sc),a=p.th+rot,x=c+Math.cos(a)*r,y=c+Math.sin(a)*r,rad=R*(.07+.06*(1-p.u))*(1+.3*b);
+      const gr=g.createRadialGradient(x,y,0,x,y,rad);gr.addColorStop(0,rgba(tint(p.u,b),(.13+.09*b)*f));gr.addColorStop(1,rgba(tint(p.u,b),0));g.fillStyle=gr;g.fillRect(x-rad,y-rad,rad*2,rad*2)}
+    const core=g.createRadialGradient(c,c,0,c,c,R*(.24+.3*b));core.addColorStop(0,rgba(GOLD,1));core.addColorStop(.28,rgba(ORANGE,.6+.2*b));core.addColorStop(.65,rgba(VIOLA,.2));core.addColorStop(1,rgba(VIOLA,0));g.fillStyle=core;g.fillRect(0,0,S,S);
+    for(const s of stars){if(s.u>lim)continue;const f=Math.min(1,(lim-s.u)/.12),r=R*(s.u*(.62+.38*b)+s.sc*.9),a=s.th+rot+s.ds*(1-s.u),x=c+Math.cos(a)*r,y=c+Math.sin(a)*r,tw=.75+.25*Math.sin(now*.003+s.tw);
+      g.fillStyle=rgba(tint(s.u,b),s.a*f*tw);const z=s.z*S/400*(1+.3*b);g.fillRect(x-z/2,y-z/2,z,z)}
+    const hot=g.createRadialGradient(c,c,0,c,c,R*(.07+.04*b));hot.addColorStop(0,'rgba(255,250,235,.95)');hot.addColorStop(1,'rgba(255,220,170,0)');g.fillStyle=hot;g.fillRect(0,0,S,S);
+    g.globalCompositeOperation='source-over';const v=g.createRadialGradient(c,c,S*.38,c,c,c);v.addColorStop(0,'rgba(10,20,50,0)');v.addColorStop(1,'rgba(10,20,50,.5)');g.fillStyle=v;g.fillRect(0,0,S,S);g.restore()};
+})();
+/* Universo a tutto schermo nell'apertura */
+const GXF=(()=>{
+  const TAU=Math.PI*2,lerp=(a,b,t)=>a+(b-a)*t,mix=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)];
+  const BLUE=[90,145,255],VIOLA=[175,105,240],ORANGE=[255,140,60],GOLD=[255,210,150];
+  const tint=(u,b)=>{const c=u<.5?mix(ORANGE,VIOLA,u*2):mix(VIOLA,BLUE,(u-.5)*2);return mix(c,ORANGE,b*.35*(1-u*.5))};
+  const rgba=(c,a)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const Rn=Math.random,stars=[],glow=[],far=[];
+  for(let k=0;k<2200;k++){const arm=k%2,u=Math.pow(Rn(),.7);stars.push({u,th:arm*Math.PI+u*3.4*Math.PI,sc:(.012+.05*u)*(Rn()+Rn()-1)*2,ds:(Rn()-.5)*.12,z:Rn()*1.6+.6,a:Rn()*.45+.5,tw:Rn()*TAU})}
+  for(let k=0;k<300;k++)stars.push({u:Math.pow(Rn(),2)*.18,th:Rn()*TAU,sc:0,ds:0,z:Rn()*1.7+.6,a:Rn()*.4+.6,tw:Rn()*TAU});
+  for(let k=0;k<100;k++){const arm=k%2,u=.05+Rn()*.95;glow.push({u,th:arm*Math.PI+u*3.4*Math.PI,sc:(Rn()-.5)*.06})}
+  for(let k=0;k<260;k++)far.push({x:Rn(),y:Rn(),d:Rn()*.9+.1,z:Rn()*1.3+.4,tw:Rn()*TAU});
+  let px=0,py=0,tx=0,ty=0,shoot=null,nextShoot=4000;
+  addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5)},{passive:true});
+  return (cv,b,now,cx,cy,R,grow)=>{
+    const pr=Math.min(1.6,devicePixelRatio||1),W=Math.round(cv.clientWidth*pr),H=Math.round(cv.clientHeight*pr);if(!W||!H)return;
+    if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+    const g=cv.getContext('2d');cx*=pr;cy*=pr;R*=pr;
+    px+=(tx-px)*.04;py+=(ty-py)*.04;const ox=still?0:-px*R*.18,oy=still?0:-py*R*.18;
+    g.clearRect(0,0,W,H);g.globalCompositeOperation='source-over';
+    /* sacca di notte che sfuma nel cielo */
+    const nr=R*(2.1+.25*b),ng=g.createRadialGradient(cx+ox*.3,cy+oy*.3,0,cx+ox*.3,cy+oy*.3,nr);
+    ng.addColorStop(0,'rgba(18,26,64,.95)');ng.addColorStop(.35,'rgba(26,34,82,.82)');ng.addColorStop(.62,'rgba(52,44,100,.45)');ng.addColorStop(1,'rgba(70,55,110,0)');g.fillStyle=ng;g.fillRect(0,0,W,H);
+    g.globalCompositeOperation='lighter';
+    /* stelle lontane con parallasse */
+    for(const f of far){const x=(f.x*W+ox*f.d*.6+W)%W,y=(f.y*H+oy*f.d*.6+H)%H,dd=Math.hypot(x-cx,y-cy)/nr,a=(.25+.55*Math.max(0,1-dd))*(.6+.4*Math.sin(now*.0015+f.tw));
+      g.fillStyle=`rgba(255,246,236,${a.toFixed(3)})`;const z=f.z*pr;g.fillRect(x,y,z,z)}
+    /* galassia */
+    const lim=(.3+.7*b)*grow,rot=still?0:now*.00005,gx=cx+ox,gy=cy+oy;
+    for(const p of glow){if(p.u>lim)continue;const f=Math.min(1,(lim-p.u)/.15),r=R*(p.u*(.62+.38*b)+p.sc),a=p.th+rot,x=gx+Math.cos(a)*r,y=gy+Math.sin(a)*r,rad=R*(.08+.07*(1-p.u))*(1+.3*b);
+      const gr=g.createRadialGradient(x,y,0,x,y,rad);gr.addColorStop(0,rgba(tint(p.u,b),(.12+.09*b)*f));gr.addColorStop(1,rgba(tint(p.u,b),0));g.fillStyle=gr;g.fillRect(x-rad,y-rad,rad*2,rad*2)}
+    const core=g.createRadialGradient(gx,gy,0,gx,gy,R*(.26+.32*b)*Math.max(.2,grow));core.addColorStop(0,rgba(GOLD,1));core.addColorStop(.28,rgba(ORANGE,.55+.2*b));core.addColorStop(.65,rgba(VIOLA,.18));core.addColorStop(1,rgba(VIOLA,0));g.fillStyle=core;g.fillRect(0,0,W,H);
+    for(const s of stars){if(s.u>lim)continue;const f=Math.min(1,(lim-s.u)/.12),r=R*(s.u*(.62+.38*b)+s.sc*.9),a=s.th+rot+s.ds*(1-s.u),x=gx+Math.cos(a)*r,y=gy+Math.sin(a)*r,tw=.75+.25*Math.sin(now*.003+s.tw);
+      g.fillStyle=rgba(tint(s.u,b),s.a*f*tw);const z=s.z*pr*(1+.3*b);g.fillRect(x-z/2,y-z/2,z,z)}
+    const hot=g.createRadialGradient(gx,gy,0,gx,gy,R*(.08+.04*b));hot.addColorStop(0,'rgba(255,250,236,.95)');hot.addColorStop(1,'rgba(255,220,170,0)');g.fillStyle=hot;g.fillRect(0,0,W,H);
+    /* stella cadente */
+    if(!still){if(!shoot&&now>nextShoot){shoot={t0:now,x:Math.random()*W*.7+W*.15,y:Math.random()*H*.35,ang:.35+Math.random()*.4};nextShoot=now+9000+Math.random()*8000}
+      if(shoot){const k=(now-shoot.t0)/1300;if(k>1)shoot=null;else{const L=R*1.1,hx=shoot.x+Math.cos(shoot.ang)*L*k*1.6,hy=shoot.y+Math.sin(shoot.ang)*L*k*1.6,lg=g.createLinearGradient(hx,hy,hx-Math.cos(shoot.ang)*L*.5,hy-Math.sin(shoot.ang)*L*.5);
+        const al=Math.sin(k*Math.PI);lg.addColorStop(0,`rgba(255,240,220,${.9*al})`);lg.addColorStop(1,'rgba(255,240,220,0)');g.strokeStyle=lg;g.lineWidth=1.6*pr;g.beginPath();g.moveTo(hx,hy);g.lineTo(hx-Math.cos(shoot.ang)*L*.5,hy-Math.sin(shoot.ang)*L*.5);g.stroke()}}}
+    g.globalCompositeOperation='source-over'};
+})();
+{const uv=document.getElementById('uni'),hero=document.getElementById('home'),home=document.querySelector('[data-view=home]'),hring=document.getElementById('bring'),t0=performance.now();
+ const loop=now=>{if(!home.hidden){const hr=hero.getBoundingClientRect();if(hr.bottom>0&&hr.top<innerHeight){let b;if(bt){const t=((now-hb0)/1000)%10;b=t<4?GXe(t/4):t<5?1:1-GXe((t-5)/5)}else b=.55+.05*Math.sin(now/1100);
+   const br_=br.getBoundingClientRect(),cx=br_.left-hr.left+br_.width/2,cy=br_.top-hr.top+br_.height/2,R=Math.max(br_.width*.6,Math.min(hr.width,hr.height)*.34),grow=GXe((now-t0)/3200);
+   GXF(uv,b,now,cx,cy,R,grow);hring.style.transform=`scale(${(.78+.26*b).toFixed(3)})`;hring.style.opacity=(.35+.4*b).toFixed(2)}}GXP(now);requestAnimationFrame(loop)};
+ requestAnimationFrame(loop)}
+
+/* Respiro */
+const br=document.getElementById('breath'),bw=document.getElementById('bword'),bb=document.getElementById('bbtn'),mu=document.getElementById('mute'),hint=br.querySelector('.hint');
+let bt=null,muted=false,labsOn=false;const tm=[];
+const cycle=()=>{bw.textContent='inspira';if(!muted){bell(659.25);vol(.55,4)}
+  tm.push(setTimeout(()=>{bw.textContent='trattieni'},4000),setTimeout(()=>{bw.textContent='espira';if(!muted)vol(.22,5)},5000))};
+const stop=()=>{clearInterval(bt);bt=null;tm.forEach(clearTimeout);tm.length=0;br.classList.remove('on');bw.textContent='pronto?';hint.textContent='tocca il cerchio';bb.textContent='Respira con noi';quiet()};
+const toggle=()=>{
+  if(bt){stop();return}
+  if(labsOn)labsOff();
+  if(!muted){audio();chord('breath',.5)}
+  br.classList.add('on');hint.textContent='tocca per fermarti';hb0=performance.now();cycle();bt=setInterval(cycle,10000);bb.textContent='Fermati';
+};
+br.addEventListener('click',toggle);bb.addEventListener('click',toggle);
+mu.addEventListener('click',()=>{muted=!muted;mu.setAttribute('aria-pressed',muted);mu.textContent=muted?'Musica spenta':'Musica attiva';if(bt){if(muted)vol(0,1);else{audio();chord('breath',.5);vol(.35,1)}}});
+
+/* Laboratori */
+const L=[
+ {id:'med',n:'Meditazione',k:'Respiro e presenza',d:'Meditare insieme è co-creare spazi e prospettive nuove ed uniche. Seguendo il ritmo del cuore e del respiro, ci si accorda all\'armonia e si lascia andare ciò che pesa. Ogni incontro ha un tema diverso, spesso legato alla stagione.',l:['Imparo ad Ospitare · Vivere è ospitare','Mi sfoglio, mi slego · Tornare al respiro','Un tempo senza fine · Il respiro circolare','Verso una semplice Presenza · Pratica dell\'essenza','4 direzioni, un solo centro · La Danza del Cuore']},
+ {id:'scr',n:'Scrittura',k:'Laboratorio di scrittura',d:'Mettersi in ascolto delle parole prima ancora di usarle. Scrivere con consapevolezza per scoprire da dove nascono le storie, a cominciare dalla propria. Non serve esperienza, solo il desiderio di ascoltarsi.',l:['Da dove nascono le Storie · Scrivere con consapevolezza','A Parole tue · L\'ascolto delle parole, e del silenzio'],w:'Conducono Fabrizia Sala, Vanessa Leone e Caterina Vitale'},
+ {id:'cos',n:'Costellazioni Familiari',k:'Radici e legami',d:'Guardare i legami della propria famiglia da una prospettiva nuova, per ritrovare il proprio posto e un radicamento vivo tra ciò che siamo stati e ciò che siamo.',w:'Con Giovanni Limonta e M. Gabriella Crisci'},
+ {id:'col',n:'Colore',k:'Laboratori espressivi',d:'A volte le parole non bastano: restano solo colori e tanto movimento. Il colore diventa un modo per sentire, e per ritrovare un\'appartenenza interiore, là dove ti vogliono così come sei.'},
+ {id:'mind',n:'Mindfulness',k:'Consapevolezza',d:'Una pratica della consapevolezza dell\'essenziale. La vera libertà non nasce dall\'essere eccezionali, ma dall\'accettare con serenità la propria natura ordinaria: lì il cuore trova una calma che non dipende dai picchi né dagli abissi.'},
+ {id:'cre',n:'Crescita personale',k:'Laboratori esperienziali',d:'Esperienze di gruppo in cui mente, corpo, cuore e anima tornano a dialogare. Un processo di evoluzione da attraversare insieme, ciascuno con i propri tempi.'}
+];
+const ring=document.getElementById('ring'),panel=document.getElementById('panel');
+ring.insertAdjacentHTML('beforeend',L.map((x,i)=>`<button class="node" data-i="${i}" aria-pressed="false">${x.n}</button>`).join(''));
+const nodes=[...ring.querySelectorAll('.node')];
+let ang0=0;
+function place(){const r=ring.clientWidth*.38;nodes.forEach((b,i)=>{const a=i/L.length*2*Math.PI-Math.PI/2+ang0;b.style.transform=`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px)${b.getAttribute('aria-pressed')==='true'?' scale(1.08)':''}`})}
+{const PL=[['#ffd9b0','#e58a52','#9c4d2c','rgba(240,140,80,.6)'],['#e9d6ff','#a77ee0','#5b3a8f','rgba(170,120,230,.6)'],['#d6f0dd','#6fa883','#355e46','rgba(110,170,130,.6)'],['#ffe3a6','#e0a43c','#94611a','rgba(230,170,70,.6)'],['#d4e6ff','#6f9be0','#2f4f8f','rgba(110,150,230,.6)'],['#ffd0dc','#d47a96','#7f3a56','rgba(220,120,150,.6)']];
+ nodes.forEach((b,i)=>{const c=PL[i%PL.length];b.style.setProperty('--c1',c[0]);b.style.setProperty('--c2',c[1]);b.style.setProperty('--c3',c[2]);b.style.setProperty('--gl',c[3])});
+ let hov=false,lt0=0;ring.addEventListener('pointerenter',()=>hov=true);ring.addEventListener('pointerleave',()=>hov=false);ring.addEventListener('focusin',()=>hov=true);ring.addEventListener('focusout',()=>hov=false);
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches,lv=document.querySelector('[data-view=laboratori]');
+ const orb=t=>{const dt=lt0?t-lt0:0;lt0=t;if(!still&&!hov&&!lv.hidden){ang0+=dt*.00004;place()}requestAnimationFrame(orb)};requestAnimationFrame(orb)}
+const show=i=>{const x=L[i];nodes.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));place();
+ panel.innerHTML=`<p class="k">${x.k}</p><h3>${x.n}</h3><p>${x.d}</p>${x.l?'<ul>'+x.l.map(t=>`<li>${t}</li>`).join('')+'</ul>':''}${x.w?`<p class="who">${x.w}</p>`:''}<a class="btn" href="#incontri">Vedi le prossime date</a>`};
+let cur=0;
+const ta=document.getElementById('a-handpan'),mb=document.getElementById('m-handpan'),ml=document.getElementById('m-lab');
+let wantLabs=true;
+const TR={med:['meditazione','Siarhei Korbut'],scr:['scrittura','Rentisound'],cos:['costellazioni','Patrizio Yoga · Olistik Sound Project'],col:['colore','Ribhav Agrawal'],mind:['mindfulness','PsyAI'],cre:['crescita','JumpingBunny']};
+const cr=document.getElementById('credit');
+const load=()=>{const[f,a]=TR[L[cur].id],src='audio/'+f+'.mp3';if(!ta.src.endsWith(src)){ta.src=src}cr.textContent=a?'Musica: '+a+', via Pixabay':''};
+const inLabs=()=>!document.querySelector('[data-view=laboratori]').hidden;
+const labSound=()=>{if(!wantLabs)return;if(labsOn){const was=ta.src;load();if(ta.src!==was)ta.play().catch(()=>{labsOn=false;paint()})}else if(inLabs())startLabs()};
+const paint=()=>{mb.setAttribute('aria-pressed',wantLabs);mb.classList.toggle('playing',labsOn);ml.textContent=!wantLabs?'Musica spenta':labsOn?'Musica':'Musica'};
+function startLabs(){
+  if(!wantLabs||labsOn)return;
+  if(bt)stop();
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  load();labsOn=true;paint();
+  ta.play().then(paint).catch(()=>{labsOn=false;paint()});
+}
+function labsOff(){labsOn=false;ta.pause();paint();if(!bt)try{unlock&&unlock.pause()}catch(e){}}
+mb.addEventListener('click',e=>{e.stopPropagation();wantLabs=!(wantLabs&&labsOn);if(wantLabs)startLabs();else labsOff();paint()});
+/* musica attiva di default: parte al tocco che porta ai laboratori, o al primo tocco nella pagina */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#laboratori"],a[href="#incontri"],[data-li]');if(a){if(a.dataset.li)cur=+a.dataset.li;startLabs()}},true);
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#m-handpan,.node'))labSound()},true);
+load();paint();
+nodes.forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.i;show(cur);labSound(cur)}));
+const ro=new ResizeObserver(place);ro.observe(ring);
+show(0);
+
+/* Cosa cerchi */
+const Q=[
+ ['Voglio rallentare','med','Comincia dal respiro. Le serate di meditazione sono il modo più dolce per entrare nel cerchio e lasciare andare.'],
+ ['Ho bisogno di essere ascoltata/o','ind','Un primo colloquio individuale è uno spazio tutto tuo, per raccontarti con i tuoi tempi.'],
+ ['Voglio esprimermi','scr','Mettiti in ascolto delle tue parole, o lascia parlare i colori: la scrittura e il colore ti aspettano.'],
+ ['Voglio capire le mie radici','cos','Le Costellazioni Familiari aprono una prospettiva nuova sui legami da cui veniamo.'],
+ ['Voglio stare in gruppo','cre','Insieme è più facile lasciare andare i pesi che ci bloccano. I laboratori esperienziali sono fatti per questo.'],
+ ['Sono solo curiosa/o','mind','La curiosità è già un inizio. Scrivici: ti raccontiamo i prossimi cerchi.']
+];
+const chips=document.getElementById('chips'),ans=document.getElementById('answer');
+chips.innerHTML=Q.map((q,i)=>`<button data-i="${i}" aria-pressed="false">${q[0]}</button>`).join('');
+const pick=i=>{const[t,id,txt]=Q[i];[...chips.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ const li=L.findIndex(x=>x.id===id);
+ ans.innerHTML=id==='ind'?`<div><h3>Il percorso individuale</h3><p>${txt}</p></div><a class="btn" href="#percorso">Scopri come funziona</a>`:`<div><h3>${L[li].n}</h3><p>${txt}</p></div><a class="btn" href="#laboratori" data-li="${li}">Scopri il laboratorio</a>`};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+ans.addEventListener('click',e=>{const a=e.target.closest('[data-li]');if(a){cur=+a.dataset.li;show(cur)}});
+pick(0);
+
+/* Incontri: letti dal foglio Google pubblicato come CSV.
+   Per collegarlo: incolla qui il link "Pubblica sul web" (formato CSV). */
+const SHEET_URL='';
+/* Incontri di riserva, mostrati se il foglio non è collegato o non risponde */
+const E0=[
+ {data:'16/12/2026',ora:'19:00',titolo:'Verso una semplice “Presenza”',tipo:'Meditazione · Pratica dell\'essenza',descrizione:'Un\'ode alla semplicità e al valore della mente ordinaria.',iscrizione:'14/12/2026'},
+ {data:'30/12/2026',ora:'19:30',titolo:'La Danza del Cuore',tipo:'Meditazione di fine anno · 4 direzioni, un solo centro',descrizione:'Un movimento armonico per salutare il 2026 e accogliere il 2027.',iscrizione:'28/12/2026'}
+];
+const M=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const MF=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=t=>{t=String(t||'').trim();let m=t.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/);if(m){let y=+m[3];if(y<100)y+=2000;return new Date(y,m[2]-1,+m[1])}m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const csv=txt=>{const rows=[];let r=[],f='',q=false;for(let k=0;k<txt.length;k++){const c=txt[k];
+  if(q){if(c=='"'){if(txt[k+1]=='"'){f+='"';k++}else q=false}else f+=c}
+  else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&txt[k+1]=='\n')k++;r.push(f);rows.push(r);r=[];f=''}else f+=c}
+  if(f||r.length){r.push(f);rows.push(r)}
+  const h=(rows.shift()||[]).map(x=>x.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,''));
+  const key=x=>x.startsWith('iscri')?'iscrizione':x.startsWith('descr')?'descrizione':x;
+  return rows.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(h.map((x,n)=>[key(x),(r[n]||'').trim()])))};
+const drawEvs=list=>{
+  const today=new Date();today.setHours(0,0,0,0);
+  const up=list.map(e=>({...e,d:pd(e.data),i:pd(e.iscrizione)})).filter(e=>e.d&&e.d>=today&&e.titolo).sort((a,b)=>a.d-b.d);
+  document.getElementById('evs').innerHTML=up.length?up.map(e=>`<div class="ev"><div class="d"><b>${e.d.getDate()}</b>${M[e.d.getMonth()]}${e.ora?' · '+esc(e.ora):''}</div><div><h3>${esc(e.titolo)}</h3>${e.tipo?`<p>${esc(e.tipo)}</p>`:''}${e.descrizione?`<p style="color:var(--ink);margin-top:6px">${esc(e.descrizione)}</p>`:''}${e.i&&e.i>=today?`<p>Iscrizioni entro il ${e.i.getDate()} ${MF[e.i.getMonth()]}</p>`:''}</div></div>`).join(''):'<p>Nuove date in arrivo: scrivici per conoscerle.</p>';
+};
+drawEvs(E0);
+if(SHEET_URL){fetch(SHEET_URL+(SHEET_URL.includes('?')?'&':'?')+'t='+Date.now()).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const l=csv(t);if(l.length)drawEvs(l)}).catch(()=>{})}
+
+/* Galleria */
+const G=[["sala-lavanda","la sala del cerchio"],["studio-libreria","lo studio dei colloqui"],["studio-colori","colori caldi per parlare"],["sala-gruppo","dove si medita"],["attesa","un'attesa morbida"],["ingresso","benvenuti"]];
+document.getElementById('gal').innerHTML=G.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c}" loading="lazy"></figure>`).join('');
+
+/* Orario di oggi */
+const wd=String(new Date().getDay());
+document.querySelectorAll('.hours tr').forEach(r=>{if(r.dataset.d.split(',').includes(wd))r.classList.add('now')});
+
+/* Pratiche guidate */
+{
+/* Video di sfondo: metti i file nella cartella video/ e scrivi i nomi in vids, es. vids:['video/bosco.mp4','video/ruscello.mp4'] (scorrono uno dopo l'altro).
+   Suoni della natura: amb = nome del file in audio/ (es. 'acqua', 'bosco', 'pioggia'). */
+/* Per usare Spotify: incolla qui il link di una playlist o di un brano (open.spotify.com/...). Vuoto = musica dello studio */
+const SPOTIFY={respiro:'',radicamento:'',rilassamento:''};
+const P={
+ respiro:{t:'Respiro',a:'meditazione',amb:'acqua',vids:['video/respiro.mp4'],dur:300,sub:'Segui il cerchio. Se ti perdi, torna semplicemente al prossimo respiro.'},
+ radicamento:{t:'Radicamento',a:'costellazioni',amb:'pioggia',vids:['video/radicamento.mp4'],pos:'62% 50%',noGuide:true,dur:297,steps:[
+  ['Siediti comoda, comodo.','Appoggia bene i piedi a terra e lascia che le spalle scendano.'],
+  ['Senti il peso del corpo.','La sedia ti sostiene, il pavimento ti sostiene. Puoi lasciarti andare.'],
+  ['Porta l\'attenzione ai piedi.','Il contatto con la terra, il calore, la pressione delle piante.'],
+  ['Immagina delle radici.','Scendono dai piedi, lente, sempre più in profondità nella terra.'],
+  ['Guarda intorno a te.','Nomina cinque cose che vedi.'],
+  ['Senti con le mani.','Nomina quattro cose che puoi toccare.'],
+  ['Ascolta.','Nomina tre suoni, vicini o lontani.'],
+  ['Respira l\'aria.','Nomina due profumi, anche lievi.'],
+  ['Un ultimo respiro lento.','Sei qui. Radicata, radicato. Porta con te questa presenza.']]},
+ rilassamento:{t:'Rilassamento',a:'mindfulness',amb:'acqua',vids:['video/bosco.mp4'],dur:300,steps:[
+  ['Chiudi gli occhi, se vuoi.','Fai tre respiri lenti e lascia che il corpo diventi pesante.','all'],
+  ['Il viso.','Scioglie la fronte, gli occhi, la mascella. Lascia la lingua morbida.','testa'],
+  ['Il collo e le spalle.','Lascia scendere le spalle, lontano dalle orecchie.','spalle'],
+  ['Le braccia.','Pesanti, morbide, fino alla punta delle dita.','braccia'],
+  ['Il petto.','Osserva il respiro che lo solleva e lo lascia andare.','petto'],
+  ['La pancia.','Lascia che si gonfi e si sgonfi, senza trattenere.','pancia'],
+  ['Il bacino.','Senti il peso che si appoggia, il sostegno sotto di te.','bacino'],
+  ['Le gambe.','Le cosce, le ginocchia, i polpacci si sciolgono.','gambe'],
+  ['I piedi.','Caldi, pesanti, in contatto con la terra.','piedi'],
+  ['Tutto il corpo.','Intero, morbido, presente. Resta qui ancora un momento.','all']]}
+};
+const pl=document.getElementById('player'),vis=document.getElementById('pvis'),st=document.getElementById('pstep'),sb=document.getElementById('psub'),bar=document.getElementById('pbar'),tt=document.getElementById('ptime'),pp=document.getElementById('pplay'),pa=document.getElementById('paud'),pb=document.getElementById('pamb'),pv=document.getElementById('pvid'),vm=document.getElementById('vmus'),va=document.getElementById('vamb'),sp=document.getElementById('pspot'),ti=document.getElementById('ptitle');
+let cur=null,el=0,run=false,tk=null,musicOn=true;
+const fmt=n=>{n=Math.max(0,Math.ceil(n));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
+const svgs={
+ respiro:`<canvas class="gxp" id="gxp" aria-hidden="true"></canvas>`,
+ radicamento:`<svg viewBox="0 0 300 300"><path d="M10 170H290" stroke="rgba(255,255,255,.55)" stroke-width="2"/><ellipse cx="150" cy="235" rx="150" ry="68" fill="rgba(43,24,66,.22)"/><path d="M150 170V80" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M150 120c-18-8-30-22-34-38M150 105c16-6 28-18 32-34" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#77c48f"><circle cx="150" cy="62" r="30"/><circle cx="118" cy="80" r="20"/><circle cx="184" cy="72" r="22"/></g>${['M150 170c-6 22-30 34-60 60s-40 40-60 50','M150 170c6 22 30 34 60 60s40 40 60 50','M150 170v120','M150 176c-24 8-50 10-90 24','M150 176c24 8 50 10 90 24','M150 172c-12 30-20 60-36 110','M150 172c12 30 20 60 36 110'].map(d=>`<path class="root" d="${d}" pathLength="1" stroke="#f2782b" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/>`).join('')}<circle cx="150" cy="170" r="7" fill="#ffc58f"/></svg>`,
+ rilassamento:`<svg viewBox="0 0 300 300"><circle class="part" data-k="testa" cx="150" cy="40" r="24"/><rect class="part" data-k="spalle" x="104" y="70" width="92" height="22" rx="11"/><rect class="part" data-k="braccia" x="80" y="78" width="20" height="96" rx="10"/><rect class="part" data-k="braccia" x="200" y="78" width="20" height="96" rx="10"/><rect class="part" data-k="petto" x="114" y="94" width="72" height="40" rx="14"/><rect class="part" data-k="pancia" x="118" y="136" width="64" height="34" rx="14"/><rect class="part" data-k="bacino" x="114" y="172" width="72" height="26" rx="12"/><rect class="part" data-k="gambe" x="118" y="200" width="28" height="76" rx="13"/><rect class="part" data-k="gambe" x="154" y="200" width="28" height="76" rx="13"/><ellipse class="part" data-k="piedi" cx="128" cy="286" rx="18" ry="8"/><ellipse class="part" data-k="piedi" cx="172" cy="286" rx="18" ry="8"/></svg>`
+};
+const embed=u=>{const m=String(u).match(/open\.spotify\.com\/(?:intl-\w+\/)?(playlist|track|album|episode|show)\/([A-Za-z0-9]+)/);return m?`https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator`:''};
+let lastStep=-1,breathT=null;
+const breathe=()=>{const c=el%12;st.textContent=c<4?'Inspira':c<6?'Trattieni':'Espira';if(run&&el>3){if(c===0)say('Inspira');else if(c===6)say('Espira')}};
+let pT0=0;
+GXP=now=>{if(!pl.classList.contains('show')||cur!=='respiro')return;const c=document.getElementById('gxp');if(!c)return;const t=(run?(now-pT0)/1000:el)%12;const b=t<4?GXe(t/4):t<6?1:1-GXe((t-6)/6);GX(c,b,now);if(pl.classList.contains('vid')){const r=c.getBoundingClientRect(),H=pl.clientHeight,off=(r.top+r.height/2)-H/2,k=1+2*Math.abs(off)/H;pv.style.transform=`translateY(${off.toFixed(1)}px) scale(${(k*(1+.07*b)).toFixed(3)})`}};
+const render=()=>{
+  const p=P[cur];bar.style.width=(el/p.dur*100)+'%';tt.textContent=fmt(p.dur-el);
+  if(cur==='respiro'){breathe();if(!sb.textContent)sb.textContent=p.sub}
+  else{const n=p.steps.length,k=Math.min(n-1,Math.floor(el/(p.dur/n)));
+    if(k!==lastStep){lastStep=k;st.textContent=p.steps[k][0];sb.textContent=p.steps[k][1];if(run)say(p.steps[k][0]+' ... '+p.steps[k][1],k);
+      if(cur==='radicamento'){const r=[...vis.querySelectorAll('.root')],show=Math.max(0,k-2);r.forEach((x,i)=>x.style.strokeDashoffset=i<Math.round(show/(n-3)*r.length)?0:1)}
+      else{const key=p.steps[k][2];vis.querySelectorAll('.part').forEach(x=>x.classList.toggle('on',key==='all'||x.dataset.k===key))}}}
+};
+const G={};
+const route2=()=>{};
+const vol=()=>{const m=vm.value/100,n=va.value/100;try{pa.volume=m;pb.volume=n*.9}catch(e){}pa.muted=m===0;pb.muted=n===0};
+const say=()=>{},hush=()=>{};
+const music=on=>{musicOn=on;vol();if(on&&run){if(!SPOTIFY[cur])pa.play().catch(()=>{});if(pb.src)pb.play().catch(()=>{});if(pv.src)pv.play().catch(()=>{})}else{pa.pause();pb.pause();pv.pause()}};
+const tick=()=>{if(!run)return;el++;render();if(el>=P[cur].dur){run=false;clearInterval(tk);st.textContent='Grazie per questo tempo dedicato a te.';sb.textContent='Quando vuoi, apri gli occhi e torna piano alla tua giornata.';say('Grazie per questo tempo dedicato a te ... Quando vuoi, apri gli occhi, e torna piano alla tua giornata.');pp.textContent='Ricomincia';pa.pause();pb.pause()}};
+const play=()=>{if(el>=P[cur].dur){el=0;lastStep=-1;sb.textContent='';render()}run=true;pp.textContent='Pausa';clearInterval(tk);tk=setInterval(tick,1000);pT0=performance.now()-el*1000;if(cur==='respiro'){if(el<2)say(P.respiro.sub)}else if(lastStep>=0){const q=P[cur].steps[lastStep];say(q[0]+' ... '+q[1],lastStep)}music(musicOn)};
+const pause=()=>{run=false;clearInterval(tk);pp.textContent='Riprendi';pa.pause();pb.pause();pv.pause();hush()};
+const open=k=>{
+  if(labsOn)labsOff();if(bt)stop();
+  cur=k;el=0;lastStep=-1;ti.textContent=P[k].t;vis.innerHTML=svgs[k];st.textContent='';sb.textContent='';
+  const e=embed(SPOTIFY[k]);sp.innerHTML=e?`<iframe src="${e}" title="Musica da Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`:'';sp.style.display=e?'block':'none';vm.parentElement.style.display=e?'none':'';
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(x){}
+  audio();route2(pa,'m');route2(pb,'n');
+  if(!e)pa.src='audio/'+P[k].a+'.mp3';
+  if(P[k].amb){pb.src='audio/'+P[k].amb+'.mp3'}else pb.removeAttribute('src');va.parentElement.style.display=P[k].amb?'':'none';
+  vi=0;pv.style.transform='';pv.style.objectPosition=P[k].pos||'';const V=P[k].vids||[];pl.classList.toggle('vid',V.length>0);vis.style.visibility=(V.length&&P[k].noGuide)?'hidden':'';if(V.length){pv.loop=V.length===1;pv.poster=V[0].replace('video/','img/').replace('.mp4','.jpg');pv.src=V[0]}else pv.removeAttribute('src');vol();
+  pl.classList.add('show');document.body.classList.add('lock');render();play();pp.focus();
+};
+const close=()=>{pause();pl.classList.remove('show');document.body.classList.remove('lock');sp.innerHTML='';[pa,pb,pv].forEach(x=>{x.removeAttribute('src');x.load()})};
+let vi=0;pv.addEventListener('ended',()=>{const V=P[cur].vids;if(V.length>1){vi=(vi+1)%V.length;pv.src=V[vi];pv.play().catch(()=>{})}});
+vm.addEventListener('input',vol);va.addEventListener('input',vol);
+document.querySelectorAll('.pr').forEach(b=>b.addEventListener('click',()=>open(b.dataset.p)));
+pp.addEventListener('click',()=>run?pause():play());
+document.getElementById('pclose').addEventListener('click',close);
+addEventListener('keydown',e=>{if(pl.classList.contains('show')){if(e.key==='Escape')close();if(e.key===' '&&e.target===document.body){e.preventDefault();run?pause():play()}}});
+addEventListener('hashchange',()=>{if(pl.classList.contains('show'))close()});
+}
+addEventListener('hashchange',route);route();
+}
+
+
+
+/* Viaggio: filo di luce, lucciole, luce del cursore, parallasse */
+{
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const home=document.querySelector('[data-view=home]'),svg=document.getElementById('thread'),P_=document.getElementById('thrP'),dot=document.getElementById('thrDot'),hero=document.getElementById('home'),uv=document.getElementById('uni');
+let len=0,startY=0;
+const build=()=>{if(home.hidden)return;const H=home.offsetHeight,W=home.offsetWidth;svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';
+  const secs=[...home.querySelectorAll(':scope > section')].slice(1);const mob=W<700,m=mob?7:Math.max(28,W*.05),mR=mob?15:W-m;
+  startY=hero.offsetHeight-20;let x=mob?11:W/2,y=startY,d=`M${x} ${y}`,side=1;
+  secs.forEach((sc,i)=>{const yt=sc.offsetTop+sc.offsetHeight*.5,nx=side>0?mR:m;d+=` C${x} ${y+(yt-y)*.55} ${nx} ${yt-(yt-y)*.45} ${nx} ${yt}`;x=nx;y=yt;side=-side});
+  d+=mob?` C${x} ${y+80} 11 ${H-60} 11 ${H-10}`:` C${x} ${y+80} ${W/2} ${H-60} ${W/2} ${H-10}`;P_.setAttribute('d',d);len=P_.getTotalLength();P_.style.strokeDasharray=len;upd()};
+const upd=()=>{if(home.hidden||!len)return;const r=home.getBoundingClientRect(),vis=innerHeight*.72-(r.top+startY),tot=home.offsetHeight-startY;let p=Math.min(1,Math.max(0,vis/tot));if(still)p=1;
+  P_.style.strokeDashoffset=len*(1-p);const pt=P_.getPointAtLength(len*p);dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);dot.style.opacity=p>0&&p<1?1:0;
+  const hr=hero.getBoundingClientRect(),q=Math.min(1,Math.max(0,-hr.top/hr.height));if(!still){uv.style.transform=`scale(${(1+q*.45).toFixed(3)})`;uv.style.opacity=(1-q*.55).toFixed(3)}
+  document.querySelectorAll('.il blockquote').forEach(b=>{const br_=b.getBoundingClientRect(),c=(br_.top+br_.height/2-innerHeight/2);if(!still)b.style.transform=`translateY(${(c*-.08).toFixed(1)}px)`})};
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',()=>requestAnimationFrame(build));addEventListener('hashchange',()=>setTimeout(build,60));
+const ro2=new ResizeObserver(()=>build());ro2.observe(home);setTimeout(build,300);
+document.querySelectorAll('.il blockquote').forEach(()=>{});
+/* lucciole */
+const fc=document.getElementById('fireflies'),fx=fc.getContext('2d'),F=[];
+for(let k=0;k<34;k++)F.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+1,sp:Math.random()*.00003+.00001,ph:Math.random()*6.28,w:Math.random()*.6+.2});
+const fly=t=>{const pr=Math.min(1.5,devicePixelRatio||1),W=innerWidth,H=innerHeight;if(fc.width!==Math.round(W*pr)||fc.height!==Math.round(H*pr)){fc.width=Math.round(W*pr);fc.height=Math.round(H*pr)}
+  fx.setTransform(pr,0,0,pr,0,0);fx.clearRect(0,0,W,H);
+  if(!document.hidden&&!document.getElementById('player').classList.contains('show')){for(const f of F){f.y-=f.sp*16;if(f.y<-.05){f.y=1.05;f.x=Math.random()}const x=(f.x+Math.sin(t*.0004+f.ph)*.03)*W,y=f.y*H,a=(.35+.35*Math.sin(t*.002+f.ph))*f.w,R=f.r*5;
+    const g=fx.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,`rgba(255,226,180,${a})`);g.addColorStop(.35,`rgba(255,190,130,${a*.45})`);g.addColorStop(1,'rgba(255,190,130,0)');fx.fillStyle=g;fx.fillRect(x-R,y-R,R*2,R*2)}}
+  requestAnimationFrame(fly)};
+if(!still)requestAnimationFrame(fly);
+/* luce che segue il mouse */
+const gc=document.getElementById('glowc');let gx=innerWidth/2,gy=innerHeight/2,tx=gx,ty=gy;
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;gc.classList.add('on')},{passive:true});
+document.addEventListener('pointerleave',()=>gc.classList.remove('on'));
+const gl=()=>{gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;gc.style.transform=`translate(${gx.toFixed(1)}px,${gy.toFixed(1)}px)`;requestAnimationFrame(gl)};if(!still)requestAnimationFrame(gl);
+}
+
+/* Promemoria quotidiano nel calendario */
+{
+const tb=document.getElementById('times'),tc=document.getElementById('tcustom'),ics=document.getElementById('ics'),gc=document.getElementById('gcal'),ok=document.getElementById('remok');
+let tm='07:30';
+const p2=n=>String(n).padStart(2,'0');
+const url=()=>location.href.split('#')[0]+'#home';
+const start=()=>{const[h,m]=tm.split(':').map(Number),d=new Date();d.setHours(h,m,0,0);if(d<=new Date())d.setDate(d.getDate()+1);return d};
+const stamp=d=>`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}T${p2(d.getHours())}${p2(d.getMinutes())}00`;
+const txt='Fermati un momento: apri MiMesia e tocca il cerchio. Prima di tutto, respira.';
+const gurl=()=>{const a=start(),b=new Date(a.getTime()+5*60000);return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Un respiro per te · MiMesia')+'&dates='+stamp(a)+'/'+stamp(b)+'&ctz=Europe/Rome&recur='+encodeURIComponent('RRULE:FREQ=DAILY')+'&details='+encodeURIComponent(txt+'\n'+url())};
+const sel=t=>{tm=t;tc.value=t;[...tb.querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));gc.href=gurl();ok.textContent=''};
+tb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)sel(b.dataset.t)});
+tc.addEventListener('change',()=>{if(tc.value)sel(tc.value)});
+gc.addEventListener('click',()=>{gc.href=gurl()});
+ics.addEventListener('click',()=>{
+  const now=new Date(),u=url();
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MiMesia//Respiro//IT','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
+   'UID:respiro-'+now.getTime()+'@mimesia','DTSTAMP:'+now.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+stamp(start()),'DURATION:PT5M','RRULE:FREQ=DAILY',
+   'SUMMARY:Un respiro per te · MiMesia','DESCRIPTION:'+txt+'\\n'+u,'URL:'+u,
+   'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Prima di tutto\\, respira.','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'];
+  const data=L.join('\r\n');
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  try{
+    if(ios){location.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(data)}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));a.download='MiMesia respiro.ics';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+    ok.textContent='Apri il file e conferma "Aggiungi al calendario": ci vediamo domattina alle '+tm.replace(/^0/,'')+'.';
+  }catch(e){ok.textContent='Il tuo browser non ha aperto il calendario: prova con Google Calendar.'}
+});
+sel('07:30');
+}
+
+</script>
+</body>
+</html>
