@@ -1,0 +1,37 @@
+media:
+  input: img
+  output: img
+content:
+  - name: diario
+    label: Diario
+    type: file
+    path: data/diario.json
+    format: json
+    fields:
+      - name: voci
+        label: Voci del diario
+        type: object
+        list: true
+        fields:
+          - { name: data, label: Data, type: date }
+          - { name: titolo, label: Titolo, type: string }
+          - { name: testo, label: Testo, type: text }
+          - { name: firma, label: "Firma (solo per le citazioni, es. il nome dell'autore)", type: string }
+          - { name: immagine, label: Immagine (facoltativa), type: image }
+  - name: incontri
+    label: Incontri
+    type: file
+    path: data/incontri.json
+    format: json
+    fields:
+      - name: incontri
+        label: Prossimi incontri
+        type: object
+        list: true
+        fields:
+          - { name: data, label: Data, type: date }
+          - { name: ora, label: "Ora (es. 19:30)", type: string }
+          - { name: titolo, label: Titolo, type: string }
+          - { name: tipo, label: "Tipo (es. Meditazione)", type: string }
+          - { name: descrizione, label: Descrizione, type: text }
+          - { name: iscrizione, label: Iscrizioni entro il, type: date }
