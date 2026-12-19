@@ -1,0 +1,20 @@
+{
+  "incontri": [
+    {
+      "data": "2026-12-16",
+      "ora": "19:00",
+      "titolo": "Verso una semplice “Presenza”",
+      "tipo": "Meditazione · Pratica dell'essenza",
+      "descrizione": "Un'ode alla semplicità e al valore della mente ordinaria.",
+      "iscrizione": "2026-12-14"
+    },
+    {
+      "data": "2026-12-30",
+      "ora": "19:30",
+      "titolo": "La Danza del Cuore",
+      "tipo": "Meditazione di fine anno · 4 direzioni, un solo centro",
+      "descrizione": "Un movimento armonico per salutare il 2026 e accogliere il 2027.",
+      "iscrizione": "2026-12-28"
+    }
+  ]
+}

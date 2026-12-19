@@ -800,7 +800,7 @@ const drawEvs=list=>{
   document.getElementById('evs').innerHTML=up.length?up.map(e=>`<div class="ev"><div class="d"><b>${e.d.getDate()}</b>${M[e.d.getMonth()]}${e.ora?' · '+esc(e.ora):''}</div><div><h3>${esc(e.titolo)}</h3>${e.tipo?`<p>${esc(e.tipo)}</p>`:''}${e.descrizione?`<p style="color:var(--ink);margin-top:6px">${esc(e.descrizione)}</p>`:''}${e.i&&e.i>=today?`<p>Iscrizioni entro il ${e.i.getDate()} ${MF[e.i.getMonth()]}</p>`:''}</div></div>`).join(''):'<p>Nuove date in arrivo: scrivici per conoscerle.</p>';
 };
 drawEvs(E0);
-if(SHEET_URL){fetch(SHEET_URL+(SHEET_URL.includes('?')?'&':'?')+'t='+Date.now()).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const l=csv(t);if(l.length)drawEvs(l)}).catch(()=>{})}
+fetch('data/incontri.json?t='+Date.now()).then(r=>r.ok?r.json():Promise.reject()).then(j=>{const l=(j&&j.incontri)||[];if(Array.isArray(l))drawEvs(l)}).catch(()=>{if(SHEET_URL){fetch(SHEET_URL+(SHEET_URL.includes('?')?'&':'?')+'t='+Date.now()).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const l=csv(t);if(l.length)drawEvs(l)}).catch(()=>{})}});
 
 /* Galleria */
 const G=[["sala-lavanda","la sala del cerchio"],["studio-libreria","lo studio dei colloqui"],["studio-colori","colori caldi per parlare"],["sala-gruppo","dove si medita"],["attesa","un'attesa morbida"],["ingresso","benvenuti"]];
@@ -942,7 +942,7 @@ const gl=()=>{gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;gc.style.transform=`translate(${gx
  addEventListener('hashchange',()=>hd.classList.remove('hide'))}
 
 
-/* Diario: letto da un foglio Google pubblicato come CSV (colonne: Data, Titolo, Testo, Firma, Immagine).
+/* Diario: letto da data/diario.json (modificabile da /admin con Pages CMS).
    Se c'è una Firma (es. il nome di un autore) la voce diventa una citazione. */
 {
 const DIARIO_URL='';
@@ -953,13 +953,14 @@ const D0=[
 ];
 const MF=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pd=t=>{const m=String(t||'').trim().match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/);if(!m)return null;let y=+m[3];if(y<100)y+=2000;return new Date(y,m[2]-1,+m[1])};
-const safeImg=u=>{u=String(u||'').trim();return /^(img\/[\w.-]+|https:\/\/[^\s"'<>]+)$/i.test(u)?u:''};
+const pd=t=>{t=String(t||'').trim();let m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return new Date(+m[1],m[2]-1,+m[3]);m=t.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/);if(!m)return null;let y=+m[3];if(y<100)y+=2000;return new Date(y,m[2]-1,+m[1])};
+const safeImg=u=>{u=String(u||'').trim().replace(/^\/(?=img\/)/,'');return /^(img\/[\w.-]+|https:\/\/[^\s"'<>]+)$/i.test(u)?u:''};
 const draw=list=>{const L=list.map(e=>({...e,d:pd(e.data)})).filter(e=>e.titolo||e.testo).sort((a,b)=>(b.d||0)-(a.d||0));
   document.getElementById('dl').innerHTML=L.map((e,i)=>{const dt=e.d?`<time>${e.d.getDate()} ${MF[e.d.getMonth()]} ${e.d.getFullYear()}</time>`:'';const im=safeImg(e.immagine);
     if(e.firma)return `<article class="de q"><div class="in">${dt}${e.titolo?`<h2>${esc(e.titolo)}</h2>`:''}<blockquote>${esc(e.testo)}</blockquote><p class="sig">${esc(e.firma)}</p></div></article>`;
     return `<article class="de${i===0&&im?' first':''}">${im?`<img src="${esc(im)}" alt="" loading="lazy">`:''}<div class="in">${dt}<h2>${esc(e.titolo)}</h2>${String(e.testo).split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join('')}</div></article>`}).join('')};
 draw(D0);
+fetch('data/diario.json?t='+Date.now()).then(r=>r.ok?r.json():Promise.reject()).then(j=>{const l=(j&&j.voci)||[];if(Array.isArray(l)&&l.length)draw(l)}).catch(()=>{});
 if(DIARIO_URL){fetch(DIARIO_URL+(DIARIO_URL.includes('?')?'&':'?')+'t='+Date.now()).then(r=>r.ok?r.text():Promise.reject()).then(t=>{
   const rows=[];let r=[],f='',q=false;for(let k=0;k<t.length;k++){const c=t[k];if(q){if(c=='"'){if(t[k+1]=='"'){f+='"';k++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[k+1]=='\n')k++;r.push(f);rows.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);rows.push(r)}
   const h=(rows.shift()||[]).map(x=>x.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,''));
