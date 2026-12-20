@@ -390,6 +390,43 @@ nav a:hover{color:var(--candle)}
 </div></section>
 </div>
 
+<!-- ============ PRIVACY ============ -->
+<div data-view="privacy" hidden>
+<section class="band legal" id="privacy"><div class="wrap">
+  <p class="hand">note legali</p>
+  <h1>Privacy policy</h1>
+  <p class="soft">Informativa ai sensi del Regolamento UE 2016/679 (GDPR) · ultimo aggiornamento: dicembre 2026</p>
+  <h2>Titolare del trattamento</h2>
+  <p>Dott.ssa Caterina Vitale, Studio MiMesia, Via Roma 230, 90045 Cinisi (PA). Email: caterinavitale@hotmail.it · Telefono: 339 424 5626.</p>
+  <h2>Quali dati raccogliamo</h2>
+  <p>Questo sito non ha moduli di iscrizione, aree riservate per i visitatori o sistemi di statistica. Non raccoglie nome, email o altri dati personali mentre lo navighi.</p>
+  <p>Se contatti lo studio per telefono, WhatsApp o email, i dati che scegli di comunicare (per esempio nome, numero di telefono, contenuto del messaggio) sono usati solo per risponderti e, se lo desideri, per fissare un appuntamento o l'iscrizione a un incontro. Non vengono ceduti a terzi né usati per finalità commerciali.</p>
+  <h2>Dati di navigazione</h2>
+  <p>Come ogni sito, quando lo visiti il servizio che lo ospita riceve alcuni dati tecnici (per esempio l'indirizzo IP e il tipo di browser), necessari a mostrarti le pagine e a garantirne la sicurezza. I caratteri tipografici sono forniti da Google Fonts: per caricarli il tuo browser contatta i server di Google.</p>
+  <h2>Promemoria e pratiche</h2>
+  <p>Il promemoria «Un respiro ogni mattina» viene creato direttamente sul tuo dispositivo e aggiunto al tuo calendario: nessun dato viene inviato allo studio. Le pratiche guidate funzionano interamente nel tuo browser.</p>
+  <h2>Base giuridica e conservazione</h2>
+  <p>I dati forniti contattando lo studio sono trattati per rispondere alle tue richieste (art. 6.1.b GDPR) e conservati solo per il tempo necessario. Se diventi paziente, il trattamento dei dati sanitari segue le regole del segreto professionale e del Codice Deontologico degli Psicologi italiani, e ti viene fornita un'informativa specifica in studio.</p>
+  <h2>I tuoi diritti</h2>
+  <p>Puoi chiedere in ogni momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne il trattamento od opporti (artt. 15–22 GDPR), scrivendo a caterinavitale@hotmail.it. Hai anche il diritto di presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
+</div></section>
+</div>
+
+<!-- ============ COOKIE ============ -->
+<div data-view="cookie" hidden>
+<section class="band legal" id="cookie"><div class="wrap">
+  <p class="hand">note legali</p>
+  <h1>Cookie policy</h1>
+  <p class="soft">Ultimo aggiornamento: dicembre 2026</p>
+  <h2>Questo sito usa cookie?</h2>
+  <p>No. Il sito dello Studio MiMesia non installa cookie di profilazione, di marketing o di statistica, e non usa strumenti di tracciamento. Per questo non ti chiediamo alcun consenso all'ingresso.</p>
+  <h2>Servizi esterni</h2>
+  <p>I caratteri tipografici sono caricati da Google Fonts: il servizio non installa cookie, ma il tuo browser contatta i server di Google per scaricarli. I pulsanti verso WhatsApp, Google Maps e Google Calendar ti portano sui rispettivi servizi, che applicano le proprie regole sui cookie una volta che li apri.</p>
+  <h2>Come gestire i cookie</h2>
+  <p>Puoi sempre controllare o cancellare i cookie dalle impostazioni del tuo browser. Per qualsiasi domanda puoi scrivere a caterinavitale@hotmail.it.</p>
+</div></section>
+</div>
+
 <!-- ============ CONTATTI ============ -->
 <div data-view="contatti" hidden>
 <style>
@@ -493,9 +530,11 @@ footer p{margin:4px 0}
   <div>
     <p>Dott.ssa Caterina Vitale · Psicologa Psicoterapeuta</p>
     <p class="todo">Iscrizione all'Ordine degli Psicologi della Regione Siciliana n. ____ (da inserire)</p>
-    <p class="todo">P.IVA ____ (da inserire) · Privacy e Cookie policy</p>
+    <p class="todo">P.IVA ____ (da inserire)</p>
   </div>
-</div></footer>
+</div>
+<div class="wrap fbar"><p>© <span id="anno">2026</span> Studio MiMesia · Dott.ssa Caterina Vitale</p><div class="flinks"><a href="#privacy">Privacy policy</a><a href="#cookie">Cookie policy</a></div></div>
+</footer>
 
 <style id="raffinamento">
 /* caratteri: serif morbido e artigianale + sans elegante */
@@ -573,6 +612,17 @@ body.lock::before,body.lock #glowc,body.lock #fireflies{display:none!important}
 .breath .hint{position:absolute!important;left:50%!important;right:auto!important;top:calc(50% + clamp(26px,2.6vw,34px))!important;bottom:auto!important;transform:translateX(-50%)!important;font:italic 400 15px/1 "Fraunces",Georgia,serif!important;letter-spacing:.04em;color:#fff!important;opacity:.95!important;text-shadow:0 0 10px rgba(60,30,80,.7),0 0 3px rgba(60,30,80,.6);white-space:nowrap;z-index:1}
 .open .tag span:not(.lg){font:400 clamp(25px,2.8vw,32px)/1.12 "Fraunces",Georgia,serif!important;color:#fff!important;letter-spacing:-.005em;padding-left:16px;text-shadow:0 2px 18px rgba(40,20,60,.35)}
 @media(max-width:860px){.open .tag span:not(.lg){font-size:24px!important}}
+</style>
+<style id="legal">
+.legal{background:var(--bg)}
+.legal .wrap{max-width:760px}
+.legal h1{font-size:clamp(40px,5.5vw,64px);font-weight:300}
+.legal h2{font-size:26px;font-weight:400;margin:1.6em 0 .4em}
+.legal p{color:var(--ink)}
+.fbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:14px}
+.fbar p{margin:0}
+.fbar .flinks{display:flex;gap:18px}
+.fbar a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 </style>
 <script>
 {
@@ -990,6 +1040,7 @@ if(DIARIO_URL){fetch(DIARIO_URL+(DIARIO_URL.includes('?')?'&':'?')+'t='+Date.now
   const l=rows.filter(x=>x.some(y=>y.trim())).map(x=>Object.fromEntries(h.map((k,n)=>[k,(x[n]||'').trim()])));if(l.length)draw(l)}).catch(()=>{})}
 }
 
+{const y=document.getElementById('anno');if(y)y.textContent=new Date().getFullYear()}
 /* Promemoria quotidiano nel calendario */
 {
 const tb=document.getElementById('times'),tc=document.getElementById('tcustom'),ics=document.getElementById('ics'),gc=document.getElementById('gcal'),ok=document.getElementById('remok');
