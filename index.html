@@ -896,6 +896,9 @@ document.getElementById('pclose').addEventListener('click',close);
 addEventListener('keydown',e=>{if(pl.classList.contains('show')){if(e.key==='Escape')close();if(e.key===' '&&e.target===document.body){e.preventDefault();run?pause():play()}}});
 addEventListener('hashchange',()=>{if(pl.classList.contains('show'))close()});
 }
+try{history.scrollRestoration='manual'}catch(e){}
+if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+scrollTo(0,0);
 addEventListener('hashchange',route);route();
 }
 
@@ -937,9 +940,15 @@ const gl=()=>{gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;gc.style.transform=`translate(${gx
 
 
 /* Barra in alto: sparisce scorrendo verso il basso, ricompare verso l'alto (cellulare) */
-{const hd=document.querySelector('header');let ly=scrollY;
- addEventListener('scroll',()=>{const y=scrollY;if(innerWidth<=860&&!document.getElementById('nav').classList.contains('show')){if(y>ly+4&&y>90)hd.classList.add('hide');else if(y<ly-4||y<90)hd.classList.remove('hide')}else hd.classList.remove('hide');ly=y},{passive:true});
- addEventListener('hashchange',()=>hd.classList.remove('hide'))}
+{const hd=document.querySelector('header'),nv=document.getElementById('nav');let ly=Math.max(0,scrollY),acc=0,lock=0,tick=false;
+ const set=h=>{if(hd.classList.contains('hide')!==h)hd.classList.toggle('hide',h)};
+ const run=()=>{tick=false;const max=document.documentElement.scrollHeight-innerHeight,y=Math.min(Math.max(0,scrollY),Math.max(0,max)),d=y-ly;ly=y;
+   if(innerWidth>860||nv.classList.contains('show')||y<120||performance.now()<lock){acc=0;set(false);return}
+   if(Math.sign(d)!==Math.sign(acc))acc=0;acc+=d;
+   if(acc>48)set(true);else if(acc<-36)set(false)};
+ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});
+ addEventListener('hashchange',()=>{lock=performance.now()+700;acc=0;set(false)});
+ addEventListener('resize',()=>{acc=0})}
 
 
 /* Diario: letto da data/diario.json (modificabile da /admin con Pages CMS).
