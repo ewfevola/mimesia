@@ -567,6 +567,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;
 body.lock::before,body.lock #glowc,body.lock #fireflies{display:none!important}
 #pvid{transform:translateZ(0);will-change:transform}
 </style>
+<style id="fix-hint">
+.breath .hint{position:absolute!important;left:50%!important;right:auto!important;top:calc(50% + clamp(26px,2.6vw,34px))!important;bottom:auto!important;transform:translateX(-50%)!important;font:italic 400 15px/1 "Fraunces",Georgia,serif!important;letter-spacing:.04em;color:#fff!important;opacity:.95!important;text-shadow:0 0 10px rgba(60,30,80,.7),0 0 3px rgba(60,30,80,.6);white-space:nowrap;z-index:1}
+.open .tag span:not(.lg){font:400 clamp(25px,2.8vw,32px)/1.12 "Fraunces",Georgia,serif!important;color:#fff!important;letter-spacing:-.005em;padding-left:16px;text-shadow:0 2px 18px rgba(40,20,60,.35)}
+@media(max-width:860px){.open .tag span:not(.lg){font-size:24px!important}}
+</style>
 <script>
 {
 /* Pagine */
