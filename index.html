@@ -893,9 +893,15 @@ vm.addEventListener('input',vol);va.addEventListener('input',vol);
 document.querySelectorAll('.pr').forEach(b=>b.addEventListener('click',()=>open(b.dataset.p)));
 pp.addEventListener('click',()=>run?pause():play());
 document.getElementById('pclose').addEventListener('click',close);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&pl.classList.contains('show')&&run)pause()});
+addEventListener('pagehide',()=>{if(run)pause()});
 addEventListener('keydown',e=>{if(pl.classList.contains('show')){if(e.key==='Escape')close();if(e.key===' '&&e.target===document.body){e.preventDefault();run?pause():play()}}});
 addEventListener('hashchange',()=>{if(pl.classList.contains('show'))close()});
 }
+/* telefono bloccato o pagina nascosta: tutto l'audio si ferma */
+const silenceAll=()=>{try{if(bt)stop();if(labsOn)labsOff();try{unlock&&unlock.pause()}catch(e){}if(ac&&ac.state==='running')ac.suspend().catch(()=>{})}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)silenceAll()});
+addEventListener('pagehide',silenceAll);
 try{history.scrollRestoration='manual'}catch(e){}
 if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 scrollTo(0,0);
