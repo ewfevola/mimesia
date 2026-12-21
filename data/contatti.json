@@ -5,6 +5,7 @@
   "indirizzo": "Via Roma 230, 90045 Cinisi (PA)",
   "telefono": "339 424 5626",
   "email": "caterinavitale@hotmail.it",
+  "facebook": "https://www.facebook.com/CinisiPsicoterapia/?locale=it_IT",
   "orari": [
     {
       "giorni": "Lunedì – Venerdì",
@@ -20,7 +21,5 @@
     }
   ],
   "nota_orari": "Solo su appuntamento.",
-  "professione": "Dott.ssa Caterina Vitale · Psicologa Psicoterapeuta",
-  "albo": "",
-  "piva": ""
+  "professione": "Dott.ssa Caterina Vitale · Psicologa Psicoterapeuta"
 }
