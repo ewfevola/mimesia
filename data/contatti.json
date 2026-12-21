@@ -1,0 +1,26 @@
+{
+  "etichetta": "quando vuoi",
+  "titolo": "Vieni a trovarci",
+  "testo": "Quando senti che è il momento, chiama o scrivi: per un primo colloquio o per entrare in uno dei cerchi. Lo studio riceve su appuntamento.",
+  "indirizzo": "Via Roma 230, 90045 Cinisi (PA)",
+  "telefono": "339 424 5626",
+  "email": "caterinavitale@hotmail.it",
+  "orari": [
+    {
+      "giorni": "Lunedì – Venerdì",
+      "orario": "9:00 – 20:00"
+    },
+    {
+      "giorni": "Sabato",
+      "orario": "15:00 – 18:00"
+    },
+    {
+      "giorni": "Domenica",
+      "orario": "Chiuso"
+    }
+  ],
+  "nota_orari": "Solo su appuntamento.",
+  "professione": "Dott.ssa Caterina Vitale · Psicologa Psicoterapeuta",
+  "albo": "",
+  "piva": ""
+}

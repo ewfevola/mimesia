@@ -1,0 +1,31 @@
+{
+  "etichetta": "vivere è ospitare",
+  "titolo": "Lo studio",
+  "testo": "Ogni stanza è stata pensata per ospitare: luce, piante, colori caldi, e il tempo di sentirsi a casa.",
+  "foto": [
+    {
+      "immagine": "img/sala-lavanda.jpg",
+      "descrizione": "la sala del cerchio"
+    },
+    {
+      "immagine": "img/studio-libreria.jpg",
+      "descrizione": "lo studio dei colloqui"
+    },
+    {
+      "immagine": "img/studio-colori.jpg",
+      "descrizione": "colori caldi per parlare"
+    },
+    {
+      "immagine": "img/sala-gruppo.jpg",
+      "descrizione": "dove si medita"
+    },
+    {
+      "immagine": "img/attesa.jpg",
+      "descrizione": "un'attesa morbida"
+    },
+    {
+      "immagine": "img/ingresso.jpg",
+      "descrizione": "benvenuti"
+    }
+  ]
+}

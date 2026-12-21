@@ -1,0 +1,75 @@
+{
+  "studio": "Studio di Psicologia\ne Psicoterapia",
+  "titolo": "Prima di tutto,",
+  "titolo_corsivo": "respira.",
+  "testo": "Ogni incontro, qui, comincia dal respiro. Lascia che il cerchio si apra mentre inspiri e si raccolga mentre lasci andare. In quel vuoto che si crea c'è già uno spazio nuovo, di rinascita.",
+  "pulsante": "Da dove vuoi iniziare?",
+  "mattina": {
+    "etichetta": "un minuto per te",
+    "titolo": "Un respiro ogni mattina",
+    "testo": "Scegli quando vuoi ricordartelo: ogni giorno il tuo telefono ti inviterà a fermarti, aprire MiMesia e tornare al cerchio del respiro.",
+    "nota": "Funziona con il calendario dell'iPhone, Google, Outlook, Samsung e gli altri calendari."
+  },
+  "cerca": {
+    "etichetta": "prima tappa del viaggio",
+    "titolo": "Cosa cerchi, oggi?",
+    "testo": "Anche la tua. Scegli le parole che oggi senti più vicine: ti indichiamo da dove cominciare.",
+    "frasi": [
+      {
+        "frase": "Voglio rallentare",
+        "porta_a": "Meditazione",
+        "risposta": "Comincia dal respiro. Le serate di meditazione sono il modo più dolce per entrare nel cerchio e lasciare andare."
+      },
+      {
+        "frase": "Ho bisogno di essere ascoltata/o",
+        "porta_a": "Percorso individuale",
+        "risposta": "Un primo colloquio individuale è uno spazio tutto tuo, per raccontarti con i tuoi tempi."
+      },
+      {
+        "frase": "Voglio esprimermi",
+        "porta_a": "Scrittura",
+        "risposta": "Mettiti in ascolto delle tue parole, o lascia parlare i colori: la scrittura e il colore ti aspettano."
+      },
+      {
+        "frase": "Voglio capire le mie radici",
+        "porta_a": "Costellazioni Familiari",
+        "risposta": "Le Costellazioni Familiari aprono una prospettiva nuova sui legami da cui veniamo."
+      },
+      {
+        "frase": "Voglio stare in gruppo",
+        "porta_a": "Crescita personale",
+        "risposta": "Insieme è più facile lasciare andare i pesi che ci bloccano. I laboratori esperienziali sono fatti per questo."
+      },
+      {
+        "frase": "Sono solo curiosa/o",
+        "porta_a": "Mindfulness",
+        "risposta": "La curiosità è già un inizio. Scrivici: ti raccontiamo i prossimi cerchi."
+      }
+    ]
+  },
+  "intermezzo": {
+    "frase": "Insieme è più facile lasciare andare i pesi che ci bloccano. E insieme possiamo lasciarci andare alle emozioni del cuore.",
+    "firma": "Dal diario di MiMesia"
+  },
+  "scopri": {
+    "etichetta": "vivere è ospitare",
+    "titolo": "Scopri MiMesia",
+    "porte": [
+      {
+        "titolo": "Chi sono",
+        "testo": "Una storia, una formazione, un modo di stare accanto.",
+        "immagine": "img/studio-libreria.jpg"
+      },
+      {
+        "titolo": "I laboratori",
+        "testo": "Respiro, parole, colori, radici: spazi da co-creare insieme.",
+        "immagine": "img/sala-lavanda.jpg"
+      },
+      {
+        "titolo": "Lo studio",
+        "testo": "Stanze pensate per accogliere, prima ancora che tu arrivi.",
+        "immagine": "img/studio-colori.jpg"
+      }
+    ]
+  }
+}

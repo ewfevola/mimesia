@@ -1,0 +1,80 @@
+{
+  "etichetta": "il cuore di MiMesia",
+  "titolo": "I laboratori",
+  "testo": "Il cerchio è il luogo dell'incontro: ci si siede insieme, si respira, ci si ascolta. Insieme è più facile lasciare andare i pesi che ci bloccano. Ogni laboratorio è una porta diversa verso lo stesso centro. Tocca un cerchio per scoprirlo.",
+  "centro": "ogni\npercorso\nha un centro",
+  "laboratori": [
+    {
+      "nome": "Meditazione",
+      "tipo": "Respiro e presenza",
+      "descrizione": "Meditare insieme è co-creare spazi e prospettive nuove ed uniche. Seguendo il ritmo del cuore e del respiro, ci si accorda all'armonia e si lascia andare ciò che pesa. Ogni incontro ha un tema diverso, spesso legato alla stagione.",
+      "cicli": [
+        "Imparo ad Ospitare · Vivere è ospitare",
+        "Mi sfoglio, mi slego · Tornare al respiro",
+        "Un tempo senza fine · Il respiro circolare",
+        "Verso una semplice Presenza · Pratica dell'essenza",
+        "4 direzioni, un solo centro · La Danza del Cuore"
+      ],
+      "conduttori": "",
+      "musica": "audio/meditazione.mp3",
+      "autore": "Siarhei Korbut, via Pixabay"
+    },
+    {
+      "nome": "Scrittura",
+      "tipo": "Laboratorio di scrittura",
+      "descrizione": "Mettersi in ascolto delle parole prima ancora di usarle. Scrivere con consapevolezza per scoprire da dove nascono le storie, a cominciare dalla propria. Non serve esperienza, solo il desiderio di ascoltarsi.",
+      "cicli": [
+        "Da dove nascono le Storie · Scrivere con consapevolezza",
+        "A Parole tue · L'ascolto delle parole, e del silenzio"
+      ],
+      "conduttori": "Conducono Fabrizia Sala, Vanessa Leone e Caterina Vitale",
+      "musica": "audio/scrittura.mp3",
+      "autore": "Rentisound, via Pixabay"
+    },
+    {
+      "nome": "Costellazioni Familiari",
+      "tipo": "Radici e legami",
+      "descrizione": "Guardare i legami della propria famiglia da una prospettiva nuova, per ritrovare il proprio posto e un radicamento vivo tra ciò che siamo stati e ciò che siamo.",
+      "cicli": [],
+      "conduttori": "Con Giovanni Limonta e M. Gabriella Crisci",
+      "musica": "audio/costellazioni.mp3",
+      "autore": "Patrizio Yoga · Olistik Sound Project, via Pixabay"
+    },
+    {
+      "nome": "Colore",
+      "tipo": "Laboratori espressivi",
+      "descrizione": "A volte le parole non bastano: restano solo colori e tanto movimento. Il colore diventa un modo per sentire, e per ritrovare un'appartenenza interiore, là dove ti vogliono così come sei.",
+      "cicli": [],
+      "conduttori": "",
+      "musica": "audio/colore.mp3",
+      "autore": "Ribhav Agrawal, via Pixabay"
+    },
+    {
+      "nome": "Mindfulness",
+      "tipo": "Consapevolezza",
+      "descrizione": "Una pratica della consapevolezza dell'essenziale. La vera libertà non nasce dall'essere eccezionali, ma dall'accettare con serenità la propria natura ordinaria: lì il cuore trova una calma che non dipende dai picchi né dagli abissi.",
+      "cicli": [],
+      "conduttori": "",
+      "musica": "audio/mindfulness.mp3",
+      "autore": "PsyAI, via Pixabay"
+    },
+    {
+      "nome": "Crescita personale",
+      "tipo": "Laboratori esperienziali",
+      "descrizione": "Esperienze di gruppo in cui mente, corpo, cuore e anima tornano a dialogare. Un processo di evoluzione da attraversare insieme, ciascuno con i propri tempi.",
+      "cicli": [],
+      "conduttori": "",
+      "musica": "audio/crescita.mp3",
+      "autore": "JumpingBunny, via Pixabay"
+    }
+  ],
+  "intermezzo": {
+    "frase": "Ogni stagione ha qualcosa di magico, una prospettiva unica.",
+    "firma": "Dal diario di MiMesia"
+  },
+  "incontri": {
+    "titolo": "I prossimi incontri",
+    "testo": "Gli incontri si tengono in studio, in serata. Si partecipa previa iscrizione: i posti sono pochi, per custodire l'intimità del cerchio.",
+    "pulsante": "Prenota su WhatsApp"
+  }
+}

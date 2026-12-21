@@ -1,0 +1,120 @@
+{
+  "etichetta": "cinque minuti per tornare a te",
+  "titolo": "Pratiche guidate",
+  "testo": "Piccoli rituali da portare nella giornata. Trova un posto tranquillo, metti le cuffie se puoi, e lasciati accompagnare dalle immagini, dalle parole e dalla musica.",
+  "respiro": {
+    "titolo": "Respiro",
+    "durata": "5 minuti",
+    "descrizione": "Inspira, trattieni, lascia andare: il ritmo lento che riporta al centro.",
+    "invito": "Segui il cerchio. Se ti perdi, torna semplicemente al prossimo respiro.",
+    "video": "video/respiro.mp4",
+    "musica": "audio/respiro.mp3",
+    "natura": "audio/acqua.mp3"
+  },
+  "radicamento": {
+    "titolo": "Radicamento",
+    "durata": "5 minuti",
+    "descrizione": "Sentire i piedi, il peso, la terra: tornare nel corpo e nel qui e ora.",
+    "video": "video/radicamento.mp4",
+    "musica": "audio/costellazioni.mp3",
+    "natura": "audio/pioggia.mp3",
+    "passi": [
+      {
+        "titolo": "Siediti comoda, comodo.",
+        "testo": "Appoggia bene i piedi a terra e lascia che le spalle scendano."
+      },
+      {
+        "titolo": "Senti il peso del corpo.",
+        "testo": "La sedia ti sostiene, il pavimento ti sostiene. Puoi lasciarti andare."
+      },
+      {
+        "titolo": "Porta l'attenzione ai piedi.",
+        "testo": "Il contatto con la terra, il calore, la pressione delle piante."
+      },
+      {
+        "titolo": "Immagina delle radici.",
+        "testo": "Scendono dai piedi, lente, sempre più in profondità nella terra."
+      },
+      {
+        "titolo": "Guarda intorno a te.",
+        "testo": "Nomina cinque cose che vedi."
+      },
+      {
+        "titolo": "Senti con le mani.",
+        "testo": "Nomina quattro cose che puoi toccare."
+      },
+      {
+        "titolo": "Ascolta.",
+        "testo": "Nomina tre suoni, vicini o lontani."
+      },
+      {
+        "titolo": "Respira l'aria.",
+        "testo": "Nomina due profumi, anche lievi."
+      },
+      {
+        "titolo": "Un ultimo respiro lento.",
+        "testo": "Sei qui. Radicata, radicato. Porta con te questa presenza."
+      }
+    ]
+  },
+  "rilassamento": {
+    "titolo": "Rilassamento",
+    "durata": "5 minuti",
+    "descrizione": "Un viaggio lento nel corpo, dalla testa ai piedi, per sciogliere ciò che è teso.",
+    "video": "video/bosco.mp4",
+    "musica": "audio/mindfulness.mp3",
+    "natura": "audio/acqua.mp3",
+    "passi": [
+      {
+        "titolo": "Chiudi gli occhi, se vuoi.",
+        "testo": "Fai tre respiri lenti e lascia che il corpo diventi pesante.",
+        "parte": "tutto"
+      },
+      {
+        "titolo": "Il viso.",
+        "testo": "Scioglie la fronte, gli occhi, la mascella. Lascia la lingua morbida.",
+        "parte": "testa"
+      },
+      {
+        "titolo": "Il collo e le spalle.",
+        "testo": "Lascia scendere le spalle, lontano dalle orecchie.",
+        "parte": "spalle"
+      },
+      {
+        "titolo": "Le braccia.",
+        "testo": "Pesanti, morbide, fino alla punta delle dita.",
+        "parte": "braccia"
+      },
+      {
+        "titolo": "Il petto.",
+        "testo": "Osserva il respiro che lo solleva e lo lascia andare.",
+        "parte": "petto"
+      },
+      {
+        "titolo": "La pancia.",
+        "testo": "Lascia che si gonfi e si sgonfi, senza trattenere.",
+        "parte": "pancia"
+      },
+      {
+        "titolo": "Il bacino.",
+        "testo": "Senti il peso che si appoggia, il sostegno sotto di te.",
+        "parte": "bacino"
+      },
+      {
+        "titolo": "Le gambe.",
+        "testo": "Le cosce, le ginocchia, i polpacci si sciolgono.",
+        "parte": "gambe"
+      },
+      {
+        "titolo": "I piedi.",
+        "testo": "Caldi, pesanti, in contatto con la terra.",
+        "parte": "piedi"
+      },
+      {
+        "titolo": "Tutto il corpo.",
+        "testo": "Intero, morbido, presente. Resta qui ancora un momento.",
+        "parte": "tutto"
+      }
+    ]
+  }
+}

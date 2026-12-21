@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1a1424">
 <meta name="color-scheme" content="dark">
+<script>document.documentElement.classList.add("cms-wait");setTimeout(()=>document.documentElement.classList.remove("cms-wait"),3000)</script>
 <script>/* sempre in versione scura */(()=>{const r=document.documentElement,f=()=>{if(r.getAttribute("data-theme")!=="dark")r.setAttribute("data-theme","dark")};f();new MutationObserver(f).observe(r,{attributes:true,attributeFilter:["data-theme"]})})()</script>
 <title>MiMesia Studio di Psicologia</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -102,10 +103,11 @@ nav a:hover{color:var(--candle)}
 <section class="open band" id="home"><canvas class="uni" id="uni" aria-hidden="true"></canvas>
 <div class="wrap">
   <div>
-    <div class="tag"><span class="lg"><img src="img/logo-brain.png" alt="Logo MiMesia" width="50" height="56"></span><span>Studio di Psicologia<br>e Psicoterapia</span></div>
-    <h1>Prima di tutto,<i>respira.</i></h1>
-    <p class="lead">Ogni incontro, qui, comincia dal respiro. Lascia che il cerchio si apra mentre inspiri e si raccolga mentre lasci andare. In quel vuoto che si crea c'è già uno spazio nuovo, di rinascita.</p>
-    <div class="cta"><button class="btn" id="bbtn">Respira con noi</button><a class="btn line" href="#cerca">Da dove vuoi iniziare?</a></div>
+    <div class="tag"><span class="lg"><img src="img/logo-brain.png" alt="Logo MiMesia" width="50" height="56"></span><span data-k="home.studio">Studio di Psicologia
+e Psicoterapia</span></div>
+    <h1><span data-k="home.titolo">Prima di tutto,</span><i data-k="home.titolo_corsivo">respira.</i></h1>
+    <p class="lead" data-k="home.testo">Ogni incontro, qui, comincia dal respiro. Lascia che il cerchio si apra mentre inspiri e si raccolga mentre lasci andare. In quel vuoto che si crea c'è già uno spazio nuovo, di rinascita.</p>
+    <div class="cta"><button class="btn" id="bbtn">Respira con noi</button><a class="btn line" href="#cerca" data-k="home.pulsante">Da dove vuoi iniziare?</a></div>
     <p style="margin-top:14px"><button id="mute" aria-pressed="false">Musica attiva</button></p>
   </div>
   <button class="breath" id="breath" aria-label="Tocca per iniziare a respirare, con musica"><i class="r1" id="bring"></i><i class="r2"></i><b id="bword">pronto?</b><span class="hint">clicca qui</span></button>
@@ -129,9 +131,9 @@ nav a:hover{color:var(--candle)}
 </style>
 <section class="band" id="ogni-mattina"><div class="rem">
   <div>
-    <p class="hand">un minuto per te</p>
-    <h2>Un respiro ogni mattina</h2>
-    <p>Scegli quando vuoi ricordartelo: ogni giorno il tuo telefono ti inviterà a fermarti, aprire MiMesia e tornare al cerchio del respiro.</p>
+    <p class="hand" data-k="home.mattina.etichetta">un minuto per te</p>
+    <h2 data-k="home.mattina.titolo">Un respiro ogni mattina</h2>
+    <p data-k="home.mattina.testo">Scegli quando vuoi ricordartelo: ogni giorno il tuo telefono ti inviterà a fermarti, aprire MiMesia e tornare al cerchio del respiro.</p>
   </div>
   <div>
     <div class="times" id="times" role="group" aria-label="Orario del promemoria">
@@ -142,7 +144,7 @@ nav a:hover{color:var(--candle)}
       <button class="btn" id="ics">Ricordamelo ogni mattina</button>
       <a class="btn line" id="gcal" href="#" target="_blank" rel="noopener">Google Calendar</a>
     </div>
-    <p class="soft" style="font-size:14px;margin-top:10px">Funziona con il calendario dell'iPhone, Google, Outlook, Samsung e gli altri calendari.</p>
+    <p class="soft" style="font-size:14px;margin-top:10px" data-k="home.mattina.nota">Funziona con il calendario dell'iPhone, Google, Outlook, Samsung e gli altri calendari.</p>
     <p class="ok" id="remok" aria-live="polite"></p>
   </div>
 </div></section>
@@ -157,14 +159,14 @@ nav a:hover{color:var(--candle)}
 @media(max-width:640px){.answer{grid-template-columns:1fr}.chips button{font-size:15px;padding:0 16px;flex:1 1 auto}}
 </style>
 <section class="band" id="cerca"><div class="wrap">
-  <p class="hand">prima tappa del viaggio</p>
-  <h2>Cosa cerchi, oggi?</h2>
-  <p class="soft">Anche la tua. Scegli le parole che oggi senti più vicine: ti indichiamo da dove cominciare.</p>
+  <p class="hand" data-k="home.cerca.etichetta">prima tappa del viaggio</p>
+  <h2 data-k="home.cerca.titolo">Cosa cerchi, oggi?</h2>
+  <p class="soft" data-k="home.cerca.testo">Anche la tua. Scegli le parole che oggi senti più vicine: ti indichiamo da dove cominciare.</p>
   <div class="chips" id="chips" role="group" aria-label="Cosa cerchi"></div>
   <div class="answer" id="answer" aria-live="polite"></div>
 </div></section>
 
-<section class="il il-alba"><div class="wrap"><blockquote><q>Insieme è più facile lasciare andare i pesi che ci bloccano. E insieme possiamo lasciarci andare alle emozioni del cuore.</q><cite>Dal diario di MiMesia</cite></blockquote></div></section>
+<section class="il il-alba"><div class="wrap"><blockquote><q data-k="home.intermezzo.frase">Insieme è più facile lasciare andare i pesi che ci bloccano. E insieme possiamo lasciarci andare alle emozioni del cuore.</q><cite data-k="home.intermezzo.firma">Dal diario di MiMesia</cite></blockquote></div></section>
 
 <style>
 #scopri{background:var(--lav)}
@@ -177,12 +179,12 @@ nav a:hover{color:var(--candle)}
 @media(max-width:860px){.doors{grid-template-columns:1fr}.door img{aspect-ratio:16/10}}
 </style>
 <section class="band" id="scopri"><div class="wrap">
-  <p class="hand">vivere è ospitare</p>
-  <h2>Scopri MiMesia</h2>
+  <p class="hand" data-k="home.scopri.etichetta">vivere è ospitare</p>
+  <h2 data-k="home.scopri.titolo">Scopri MiMesia</h2>
   <div class="doors">
-    <a class="door" href="#chi-sono"><img src="img/studio-libreria.jpg" alt="Lo studio dei colloqui" loading="lazy"><div><h3>Chi sono</h3><p>Una storia, una formazione, un modo di stare accanto.</p></div></a>
-    <a class="door" href="#laboratori"><img src="img/sala-lavanda.jpg" alt="La sala dei laboratori" loading="lazy"><div><h3>I laboratori</h3><p>Respiro, parole, colori, radici: spazi da co-creare insieme.</p></div></a>
-    <a class="door" href="#studio"><img src="img/studio-colori.jpg" alt="Una stanza dello studio" loading="lazy"><div><h3>Lo studio</h3><p>Stanze pensate per accogliere, prima ancora che tu arrivi.</p></div></a>
+    <a class="door" href="#chi-sono"><img src="img/studio-libreria.jpg" alt="Lo studio dei colloqui" loading="lazy" data-ki="home.scopri.porte.0.immagine"><div><h3 data-k="home.scopri.porte.0.titolo">Chi sono</h3><p data-k="home.scopri.porte.0.testo">Una storia, una formazione, un modo di stare accanto.</p></div></a>
+    <a class="door" href="#laboratori"><img src="img/sala-lavanda.jpg" alt="La sala dei laboratori" loading="lazy" data-ki="home.scopri.porte.1.immagine"><div><h3 data-k="home.scopri.porte.1.titolo">I laboratori</h3><p data-k="home.scopri.porte.1.testo">Respiro, parole, colori, radici: spazi da co-creare insieme.</p></div></a>
+    <a class="door" href="#studio"><img src="img/studio-colori.jpg" alt="Una stanza dello studio" loading="lazy" data-ki="home.scopri.porte.2.immagine"><div><h3 data-k="home.scopri.porte.2.titolo">Lo studio</h3><p data-k="home.scopri.porte.2.testo">Stanze pensate per accogliere, prima ancora che tu arrivi.</p></div></a>
   </div>
 </div></section>
 
@@ -200,13 +202,13 @@ nav a:hover{color:var(--candle)}
 @media(max-width:860px){.me{grid-template-columns:1fr}.me img{aspect-ratio:4/3;border-radius:28px}}
 </style>
 <section class="band" id="chi-sono"><div class="wrap me">
-  <img src="img/studio-libreria.jpg" alt="Lo studio dei colloqui, con libreria e poltroncine blu">
+  <img src="img/studio-libreria.jpg" alt="Ritratto o studio della dottoressa" data-ki="chisono.foto">
   <div>
-    <p class="hand">benvenuta, benvenuto</p>
-    <h1>Dott.ssa Caterina Vitale</h1>
-    <p style="font-weight:700">Psicologa e Psicoterapeuta</p>
-    <p>MiMesia è un processo di evoluzione: uno spazio dedicato alla cura dell'Anima, dove mente, corpo, cuore e anima possono tornare a essere un tutt'uno. Accompagno persone e gruppi unendo la valutazione psicologica e l'intervento clinico a pratiche integrate per la salute psicofisica.</p>
-    <div class="tags"><span>Psicoterapia della Gestalt</span><span>Approccio integrato</span><span>Individuale e di gruppo</span></div>
+    <p class="hand" data-k="chisono.etichetta">benvenuta, benvenuto</p>
+    <h1 data-k="chisono.nome">Dott.ssa Caterina Vitale</h1>
+    <p style="font-weight:700" data-k="chisono.ruolo">Psicologa e Psicoterapeuta</p>
+    <p data-k="chisono.testo">MiMesia è un processo di evoluzione: uno spazio dedicato alla cura dell'Anima, dove mente, corpo, cuore e anima possono tornare a essere un tutt'uno. Accompagno persone e gruppi unendo la valutazione psicologica e l'intervento clinico a pratiche integrate per la salute psicofisica.</p>
+    <div class="tags" data-kl="chisono.parole_chiave"><span>Psicoterapia della Gestalt</span><span>Approccio integrato</span><span>Individuale e di gruppo</span></div>
   </div>
 </div></section>
 
@@ -218,8 +220,8 @@ nav a:hover{color:var(--candle)}
 @media(max-width:860px){#storia .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band" id="storia"><div class="wrap">
-  <div><p class="hand">da dove vengo</p><h2>La mia storia</h2><p class="soft">Come nasce MiMesia, e perché.</p></div>
-  <div class="wait"><b>Testo in arrivo</b>Qui andrà il racconto della Dott.ssa Vitale: il percorso personale e professionale e la nascita di MiMesia.</div>
+  <div><p class="hand" data-k="chisono.storia.etichetta">da dove vengo</p><h2 data-k="chisono.storia.titolo">La mia storia</h2><p class="soft" data-k="chisono.storia.sottotitolo">Come nasce MiMesia, e perché.</p></div>
+  <div class="wait" data-kx="storia"><b>Testo in arrivo</b>Qui andrà il racconto della Dott.ssa Vitale: il percorso personale e professionale e la nascita di MiMesia.</div>
 </div></section>
 
 <style>
@@ -227,8 +229,8 @@ nav a:hover{color:var(--candle)}
 @media(max-width:860px){#formazione .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band" id="formazione"><div class="wrap">
-  <div><p class="hand">i miei studi</p><h2>Formazione</h2><p class="soft">Il percorso di studi e di specializzazione.</p></div>
-  <div class="wait"><b>Curriculum in arrivo</b>Qui andranno laurea, specializzazione in psicoterapia, iscrizione all'Albo e formazioni successive, disposti come una linea del tempo.</div>
+  <div><p class="hand" data-k="chisono.formazione.etichetta">i miei studi</p><h2 data-k="chisono.formazione.titolo">Formazione</h2><p class="soft" data-k="chisono.formazione.sottotitolo">Il percorso di studi e di specializzazione.</p></div>
+  <div class="wait" data-kx="formazione"><b>Curriculum in arrivo</b>Qui andranno laurea, specializzazione in psicoterapia, iscrizione all'Albo e formazioni successive, disposti come una linea del tempo.</div>
 </div></section>
 
 <style>
@@ -241,15 +243,15 @@ nav a:hover{color:var(--candle)}
 @media(max-width:860px){.steps{grid-template-columns:1fr}}
 </style>
 <section class="band" id="percorso"><div class="wrap">
-  <p class="hand">un passo alla volta</p>
-  <h2>Il percorso individuale</h2>
-  <p class="soft" style="max-width:40em">Colloqui psicologici e psicoterapia a orientamento integrato, con radici nella Gestalt. Un cammino per lasciare andare ciò che pesa, le paure, l'autocritica, i ruoli ingombranti, e ritrovare il proprio centro.</p>
-  <div class="steps">
+  <p class="hand" data-k="chisono.percorso.etichetta">un passo alla volta</p>
+  <h2 data-k="chisono.percorso.titolo">Il percorso individuale</h2>
+  <p class="soft" style="max-width:40em" data-k="chisono.percorso.testo">Colloqui psicologici e psicoterapia a orientamento integrato, con radici nella Gestalt. Un cammino per lasciare andare ciò che pesa, le paure, l'autocritica, i ruoli ingombranti, e ritrovare il proprio centro.</p>
+  <div class="steps" data-kx="passi">
     <div><span>i</span><h3>Il primo contatto</h3><p>Una telefonata o un messaggio: il primo passo è già un gesto di cura verso di sé.</p></div>
     <div><span>ii</span><h3>Il colloquio</h3><p>Uno spazio di ascolto, per dare parola a ciò che stai vivendo e a ciò che desideri.</p></div>
     <div><span>iii</span><h3>Il cammino</h3><p>Un percorso che si costruisce insieme, passo dopo passo, e che può intrecciarsi ai laboratori di gruppo.</p></div>
   </div>
-  <a class="btn" href="#contatti" style="margin-top:32px">Fissa un primo colloquio</a>
+  <a class="btn" href="#contatti" style="margin-top:32px" data-k="chisono.percorso.pulsante">Fissa un primo colloquio</a>
 </div></section>
 
 </div>
@@ -281,19 +283,21 @@ nav a:hover{color:var(--candle)}
 @media(max-width:600px){.node{font-size:12px;padding:6px}.core{font-size:15px}}
 </style>
 <section class="band" id="laboratori"><div class="wrap">
-  <p class="hand">il cuore di MiMesia</p>
-  <h1>I laboratori</h1>
-  <p class="soft" style="max-width:38em">Il cerchio è il luogo dell'incontro: ci si siede insieme, si respira, ci si ascolta. Insieme è più facile lasciare andare i pesi che ci bloccano. Ogni laboratorio è una porta diversa verso lo stesso centro. Tocca un cerchio per scoprirlo.</p>
+  <p class="hand" data-k="laboratori.etichetta">il cuore di MiMesia</p>
+  <h1 data-k="laboratori.titolo">I laboratori</h1>
+  <p class="soft" style="max-width:38em" data-k="laboratori.testo">Il cerchio è il luogo dell'incontro: ci si siede insieme, si respira, ci si ascolta. Insieme è più facile lasciare andare i pesi che ci bloccano. Ogni laboratorio è una porta diversa verso lo stesso centro. Tocca un cerchio per scoprirlo.</p>
   <div class="mus"><button class="btn line" id="m-handpan" aria-pressed="true"><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i><span id="m-lab">Musica</span></button></div>
   <audio id="a-handpan" loop preload="none" playsinline></audio>
   <p class="credit" id="credit"></p>
   <div class="labs">
-    <div class="ring" id="ring"><div class="core">ogni<br>percorso<br>ha un centro</div></div>
+    <div class="ring" id="ring"><div class="core" data-k="laboratori.centro">ogni
+percorso
+ha un centro</div></div>
     <article class="panel" id="panel" aria-live="polite"></article>
   </div>
 </div></section>
 
-<section class="il il-terra"><div class="wrap"><blockquote><q>Ogni stagione ha qualcosa di magico, una prospettiva unica.</q><cite>Dal diario di MiMesia</cite></blockquote></div></section>
+<section class="il il-terra"><div class="wrap"><blockquote><q data-k="laboratori.intermezzo.frase">Ogni stagione ha qualcosa di magico, una prospettiva unica.</q><cite data-k="laboratori.intermezzo.firma">Dal diario di MiMesia</cite></blockquote></div></section>
 
 <style>
 #incontri .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px)}
@@ -305,9 +309,9 @@ nav a:hover{color:var(--candle)}
 </style>
 <section class="band" id="incontri"><div class="wrap">
   <div>
-    <h2>I prossimi incontri</h2>
-    <p class="soft">Gli incontri si tengono in studio, in serata. Si partecipa previa iscrizione: i posti sono pochi, per custodire l'intimità del cerchio.</p>
-    <a class="btn" href="https://wa.me/393394245626">Prenota su WhatsApp</a>
+    <h2 data-k="laboratori.incontri.titolo">I prossimi incontri</h2>
+    <p class="soft" data-k="laboratori.incontri.testo">Gli incontri si tengono in studio, in serata. Si partecipa previa iscrizione: i posti sono pochi, per custodire l'intimità del cerchio.</p>
+    <a class="btn" href="https://wa.me/393394245626" data-c="wa" data-k="laboratori.incontri.pulsante">Prenota su WhatsApp</a>
   </div>
   <div id="evs"></div>
 </div></section>
@@ -339,9 +343,9 @@ nav a:hover{color:var(--candle)}
 @media(max-width:760px){.de.first{grid-template-columns:1fr}.de.first img{min-height:0;aspect-ratio:16/9}}
 </style>
 <section class="band" id="diario"><div class="wrap">
-  <p class="hand">pensieri lungo il cammino</p>
-  <h1>Diario</h1>
-  <p class="soft" style="max-width:38em">Riflessioni, stagioni, parole che accompagnano gli incontri. Uno spazio da leggere con calma, magari prima di una pratica.</p>
+  <p class="hand" data-k="diario.pagina.etichetta">pensieri lungo il cammino</p>
+  <h1 data-k="diario.pagina.titolo">Diario</h1>
+  <p class="soft" style="max-width:38em" data-k="diario.pagina.testo">Riflessioni, stagioni, parole che accompagnano gli incontri. Uno spazio da leggere con calma, magari prima di una pratica.</p>
   <div class="dl" id="dl"></div>
 </div></section>
 </div>
@@ -361,9 +365,9 @@ nav a:hover{color:var(--candle)}
 @media(max-width:480px){.grid{grid-template-columns:1fr}}
 </style>
 <section class="band" id="studio"><div class="wrap">
-  <p class="hand">vivere è ospitare</p>
-  <h1>Lo studio</h1>
-  <p style="max-width:36em">Ogni stanza è stata pensata per ospitare: luce, piante, colori caldi, e il tempo di sentirsi a casa.</p>
+  <p class="hand" data-k="studio.etichetta">vivere è ospitare</p>
+  <h1 data-k="studio.titolo">Lo studio</h1>
+  <p style="max-width:36em" data-k="studio.testo">Ogni stanza è stata pensata per ospitare: luce, piante, colori caldi, e il tempo di sentirsi a casa.</p>
   <div class="grid" id="gal"></div>
 </div></section>
 </div>
@@ -383,13 +387,13 @@ nav a:hover{color:var(--candle)}
 @media(max-width:860px){.prs{grid-template-columns:1fr}}
 </style>
 <section class="band" id="pratiche"><div class="wrap">
-  <p class="hand">cinque minuti per tornare a te</p>
-  <h1>Pratiche guidate</h1>
-  <p class="soft" style="max-width:38em">Piccoli rituali da portare nella giornata. Trova un posto tranquillo, metti le cuffie se puoi, e lasciati accompagnare dalle immagini, dalle parole e dalla musica.</p>
+  <p class="hand" data-k="pratiche.etichetta">cinque minuti per tornare a te</p>
+  <h1 data-k="pratiche.titolo">Pratiche guidate</h1>
+  <p class="soft" style="max-width:38em" data-k="pratiche.testo">Piccoli rituali da portare nella giornata. Trova un posto tranquillo, metti le cuffie se puoi, e lasciati accompagnare dalle immagini, dalle parole e dalla musica.</p>
   <div class="prs">
-    <button class="pr" data-p="respiro"><video src="video/respiro.mp4" poster="img/respiro.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="dur">5 minuti</span><h3>Respiro</h3><p>Inspira, trattieni, lascia andare: il ritmo lento che riporta al centro.</p></button>
-    <button class="pr" data-p="radicamento"><video src="video/radicamento.mp4" poster="img/radicamento.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="dur">5 minuti</span><h3>Radicamento</h3><p>Sentire i piedi, il peso, la terra: tornare nel corpo e nel qui e ora.</p></button>
-    <button class="pr" data-p="rilassamento"><video src="video/bosco.mp4" poster="img/bosco.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="dur">5 minuti</span><h3>Rilassamento</h3><p>Un viaggio lento nel corpo, dalla testa ai piedi, per sciogliere ciò che è teso.</p></button>
+    <button class="pr" data-p="respiro"><video data-kv="pratiche.respiro.video" src="video/respiro.mp4" poster="img/respiro.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="dur" data-k="pratiche.respiro.durata">5 minuti</span><h3 data-k="pratiche.respiro.titolo">Respiro</h3><p data-k="pratiche.respiro.descrizione">Inspira, trattieni, lascia andare: il ritmo lento che riporta al centro.</p></button>
+    <button class="pr" data-p="radicamento"><video data-kv="pratiche.radicamento.video" src="video/radicamento.mp4" poster="img/radicamento.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="dur" data-k="pratiche.radicamento.durata">5 minuti</span><h3 data-k="pratiche.radicamento.titolo">Radicamento</h3><p data-k="pratiche.radicamento.descrizione">Sentire i piedi, il peso, la terra: tornare nel corpo e nel qui e ora.</p></button>
+    <button class="pr" data-p="rilassamento"><video data-kv="pratiche.rilassamento.video" src="video/bosco.mp4" poster="img/bosco.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="dur" data-k="pratiche.rilassamento.durata">5 minuti</span><h3 data-k="pratiche.rilassamento.titolo">Rilassamento</h3><p data-k="pratiche.rilassamento.descrizione">Un viaggio lento nel corpo, dalla testa ai piedi, per sciogliere ciò che è teso.</p></button>
   </div>
 </div></section>
 </div>
@@ -398,8 +402,9 @@ nav a:hover{color:var(--candle)}
 <div data-view="privacy" hidden>
 <section class="band legal" id="privacy"><div class="wrap">
   <p class="hand">note legali</p>
-  <h1>Privacy policy</h1>
-  <p class="soft">Informativa ai sensi del Regolamento UE 2016/679 (GDPR) · ultimo aggiornamento: dicembre 2026</p>
+  <h1 data-k="legale.privacy.titolo">Privacy policy</h1>
+  <p class="soft" data-k="legale.privacy.sottotitolo">Informativa ai sensi del Regolamento UE 2016/679 (GDPR) · ultimo aggiornamento: dicembre 2026</p>
+  <div class="lbody" data-kmd="legale.privacy.testo">
   <h2>Titolare del trattamento</h2>
   <p>Dott.ssa Caterina Vitale, Studio MiMesia, Via Roma 230, 90045 Cinisi (PA). Email: caterinavitale@hotmail.it · Telefono: 339 424 5626.</p>
   <h2>Quali dati raccogliamo</h2>
@@ -413,6 +418,7 @@ nav a:hover{color:var(--candle)}
   <p>I dati forniti contattando lo studio sono trattati per rispondere alle tue richieste (art. 6.1.b GDPR) e conservati solo per il tempo necessario. Se diventi paziente, il trattamento dei dati sanitari segue le regole del segreto professionale e del Codice Deontologico degli Psicologi italiani, e ti viene fornita un'informativa specifica in studio.</p>
   <h2>I tuoi diritti</h2>
   <p>Puoi chiedere in ogni momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne il trattamento od opporti (artt. 15–22 GDPR), scrivendo a caterinavitale@hotmail.it. Hai anche il diritto di presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
+</div>
 </div></section>
 </div>
 
@@ -420,14 +426,16 @@ nav a:hover{color:var(--candle)}
 <div data-view="cookie" hidden>
 <section class="band legal" id="cookie"><div class="wrap">
   <p class="hand">note legali</p>
-  <h1>Cookie policy</h1>
-  <p class="soft">Ultimo aggiornamento: dicembre 2026</p>
+  <h1 data-k="legale.cookie.titolo">Cookie policy</h1>
+  <p class="soft" data-k="legale.cookie.sottotitolo">Ultimo aggiornamento: dicembre 2026</p>
+  <div class="lbody" data-kmd="legale.cookie.testo">
   <h2>Questo sito usa cookie?</h2>
   <p>No. Il sito dello Studio MiMesia non installa cookie di profilazione, di marketing o di statistica, e non usa strumenti di tracciamento. Per questo non ti chiediamo alcun consenso all'ingresso.</p>
   <h2>Servizi esterni</h2>
   <p>I caratteri tipografici sono caricati da Google Fonts: il servizio non installa cookie, ma il tuo browser contatta i server di Google per scaricarli. I pulsanti verso WhatsApp, Google Maps e Google Calendar ti portano sui rispettivi servizi, che applicano le proprie regole sui cookie una volta che li apri.</p>
   <h2>Come gestire i cookie</h2>
   <p>Puoi sempre controllare o cancellare i cookie dalle impostazioni del tuo browser. Per qualsiasi domanda puoi scrivere a caterinavitale@hotmail.it.</p>
+</div>
 </div></section>
 </div>
 
@@ -450,24 +458,24 @@ nav a:hover{color:var(--candle)}
 </style>
 <section class="band" id="contatti"><div class="wrap contact">
   <div>
-    <p class="hand">quando vuoi</p>
-    <h1>Vieni a trovarci</h1>
-    <p class="soft">Quando senti che è il momento, chiama o scrivi: per un primo colloquio o per entrare in uno dei cerchi. Lo studio riceve su appuntamento.</p>
+    <p class="hand" data-k="contatti.etichetta">quando vuoi</p>
+    <h1 data-k="contatti.titolo">Vieni a trovarci</h1>
+    <p class="soft" data-k="contatti.testo">Quando senti che è il momento, chiama o scrivi: per un primo colloquio o per entrare in uno dei cerchi. Lo studio riceve su appuntamento.</p>
     <div class="rows">
-      <a href="https://www.google.com/maps/search/?api=1&query=Via+Roma+230+90045+Cinisi+PA"><small>Indirizzo</small>Via Roma 230, 90045 Cinisi (PA)</a>
-      <a href="tel:+393394245626"><small>Telefono e WhatsApp</small>339 424 5626</a>
-      <a href="mailto:caterinavitale@hotmail.it"><small>Email</small>caterinavitale@hotmail.it</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Via+Roma+230+90045+Cinisi+PA" data-c="maps"><small>Indirizzo</small><span data-c="addr">Via Roma 230, 90045 Cinisi (PA)</span></a>
+      <a href="tel:+393394245626" data-c="tel"><small>Telefono e WhatsApp</small><span data-c="teltxt">339 424 5626</span></a>
+      <a href="mailto:caterinavitale@hotmail.it" data-c="mail"><small>Email</small><span data-c="mailtxt">caterinavitale@hotmail.it</span></a>
     </div>
     <div class="acts">
-      <a class="btn" href="https://wa.me/393394245626">Scrivi su WhatsApp</a>
-      <a class="btn line" href="tel:+393394245626">Chiama</a>
-      <a class="btn line" href="https://www.google.com/maps/search/?api=1&query=Via+Roma+230+90045+Cinisi+PA">Indicazioni</a>
+      <a class="btn" href="https://wa.me/393394245626" data-c="wa">Scrivi su WhatsApp</a>
+      <a class="btn line" href="tel:+393394245626" data-c="tel">Chiama</a>
+      <a class="btn line" href="https://www.google.com/maps/search/?api=1&query=Via+Roma+230+90045+Cinisi+PA" data-c="maps">Indicazioni</a>
     </div>
   </div>
   <div class="hours">
     <h3>Orari</h3>
-    <table><tr data-d="1,2,3,4,5"><td>Lunedì – Venerdì</td><td>9:00 – 20:00</td></tr><tr data-d="6"><td>Sabato</td><td>15:00 – 18:00</td></tr><tr data-d="0"><td>Domenica</td><td>Chiuso</td></tr></table>
-    <p style="margin:16px 0 0;font-size:15px" class="soft">Solo su appuntamento.</p>
+    <table id="orari"><tr data-d="1,2,3,4,5"><td>Lunedì – Venerdì</td><td>9:00 – 20:00</td></tr><tr data-d="6"><td>Sabato</td><td>15:00 – 18:00</td></tr><tr data-d="0"><td>Domenica</td><td>Chiuso</td></tr></table>
+    <p style="margin:16px 0 0;font-size:15px" class="soft" data-k="contatti.nota_orari">Solo su appuntamento.</p>
   </div>
 </div></section>
 </div>
@@ -530,11 +538,11 @@ footer p{margin:4px 0}
 .todo{color:#ffb27a}
 </style>
 <footer class="band" style="padding-block:40px"><div class="wrap">
-  <div class="id"><span class="badge"><img src="img/logo.png" alt="Logo MiMesia"></span><div><b>MiMesia</b><p>Studio di Psicologia e Psicoterapia</p><p>Via Roma 230, 90045 Cinisi (PA) · 339 424 5626</p></div></div>
+  <div class="id"><span class="badge"><img src="img/logo.png" alt="Logo MiMesia"></span><div><b>MiMesia</b><p>Studio di Psicologia e Psicoterapia</p><p><span data-c="addr">Via Roma 230, 90045 Cinisi (PA)</span> · <span data-c="teltxt">339 424 5626</span></p></div></div>
   <div>
-    <p>Dott.ssa Caterina Vitale · Psicologa Psicoterapeuta</p>
-    <p class="todo">Iscrizione all'Ordine degli Psicologi della Regione Siciliana n. ____ (da inserire)</p>
-    <p class="todo">P.IVA ____ (da inserire)</p>
+    <p data-k="contatti.professione">Dott.ssa Caterina Vitale · Psicologa Psicoterapeuta</p>
+    <p class="todo" data-kf="albo">Iscrizione all'Ordine degli Psicologi della Regione Siciliana n. ____ (da inserire)</p>
+    <p class="todo" data-kf="piva">P.IVA ____ (da inserire)</p>
   </div>
 </div>
 <div class="wrap fbar"><p>© <span id="anno">2026</span> Studio MiMesia · Dott.ssa Caterina Vitale</p><div class="flinks"><a href="#privacy">Privacy policy</a><a href="#cookie">Cookie policy</a></div></div>
@@ -635,7 +643,57 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom,0px))!important}
 @media(max-width:860px){header.hide{transform:translateY(-100%)}}
 </style>
 <style id="sempre-scuro">:root,:root[data-theme]{color-scheme:dark!important}</style>
+<style id="barra-mobile">
+@media(max-width:860px){
+ header{position:fixed!important;left:0;right:0;top:0;background:transparent!important;border-bottom:1px solid transparent!important;transition:transform .35s ease,background .35s ease,border-color .35s ease}
+ header.solid{background:rgba(26,20,36,.9)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:rgba(255,255,255,.08)!important}
+ header .logo b,header .logo{color:#fff}
+ #menu i{background:#fff!important}
+ [data-view]>section:first-of-type{padding-top:calc(env(safe-area-inset-top,0px) + 92px)!important}
+ nav.show{background:#1a1424!important}
+}
+</style>
+<style id="cms">
+[data-k]{white-space:pre-line}
+.cms-wait main,.cms-wait footer{opacity:0}
+main,footer{transition:opacity .35s ease}
+.ctext p{margin:0 0 1em;color:var(--ink)}
+.tl{display:grid;gap:18px;border-left:2px solid var(--candle);padding-left:22px}
+.tli{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;position:relative}
+.tli::before{content:"";position:absolute;left:-29px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--candle);box-shadow:0 0 10px rgba(224,125,74,.6)}
+.tli b{font:italic 400 18px "Fraunces",Georgia,serif;color:var(--candle)}
+.tli h3{font-size:22px;margin:0 0 4px}.tli p{margin:0;color:var(--soft)}
+@media(max-width:600px){.tli{grid-template-columns:1fr;gap:2px}}
+</style>
 <script>
+/* ===== Contenuti modificabili da Pages CMS (cartella data/) ===== */
+const SITE={};
+const escH=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const getK=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const paras=t=>String(t||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${escH(x)}</p>`).join('');
+const applyCMS=()=>{
+  document.querySelectorAll('[data-k]').forEach(el=>{const v=getK(SITE,el.dataset.k);if(typeof v==='string')el.textContent=v});
+  document.querySelectorAll('[data-ki]').forEach(el=>{const v=getK(SITE,el.dataset.ki);if(typeof v==='string'&&v.trim())el.src=v.trim().replace(/^\//,'')});
+  document.querySelectorAll('[data-kv]').forEach(el=>{const v=getK(SITE,el.dataset.kv);if(typeof v==='string'&&v.trim()&&el.getAttribute('src')!==v.trim()){el.removeAttribute('poster');el.src=v.trim().replace(/^\//,'')}});
+  document.querySelectorAll('[data-kl]').forEach(el=>{const v=getK(SITE,el.dataset.kl);if(Array.isArray(v))el.innerHTML=v.filter(Boolean).map(t=>`<span>${escH(t)}</span>`).join('')});
+  document.querySelectorAll('[data-kmd]').forEach(el=>{const v=getK(SITE,el.dataset.kmd);if(typeof v==='string'&&v.trim())el.innerHTML=v.split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(b=>b.startsWith('## ')?`<h2>${escH(b.slice(3))}</h2>`:`<p>${escH(b)}</p>`).join('')});
+  const C=SITE.chisono||{};
+  const st=document.querySelector('[data-kx=storia]');if(st&&C.storia&&String(C.storia.testo||'').trim()){st.className='ctext';st.innerHTML=paras(C.storia.testo)}
+  const fo=document.querySelector('[data-kx=formazione]');if(fo&&C.formazione&&Array.isArray(C.formazione.voci)&&C.formazione.voci.length){fo.className='tl';fo.innerHTML=C.formazione.voci.map(v=>`<div class="tli"><b>${escH(v.anno||'')}</b><div><h3>${escH(v.titolo||'')}</h3>${v.dettaglio?`<p>${escH(v.dettaglio)}</p>`:''}</div></div>`).join('')}
+  const ps=document.querySelector('[data-kx=passi]');const R=['i','ii','iii','iv','v','vi','vii','viii','ix','x'];if(ps&&C.percorso&&Array.isArray(C.percorso.passi)&&C.percorso.passi.length)ps.innerHTML=C.percorso.passi.map((p,i)=>`<div><span>${R[i]||i+1}</span><h3>${escH(p.titolo||'')}</h3><p>${escH(p.testo||'')}</p></div>`).join('');
+  const K=SITE.contatti||{};
+  if(K.telefono){const d=String(K.telefono).replace(/[^\d+]/g,''),intl=d.startsWith('+')?d:'+39'+d;document.querySelectorAll('[data-c=tel]').forEach(a=>a.href='tel:'+intl);document.querySelectorAll('[data-c=wa]').forEach(a=>a.href='https://wa.me/'+intl.replace('+',''));document.querySelectorAll('[data-c=teltxt]').forEach(e=>e.textContent=K.telefono)}
+  if(K.email){document.querySelectorAll('[data-c=mail]').forEach(a=>a.href='mailto:'+K.email);document.querySelectorAll('[data-c=mailtxt]').forEach(e=>e.textContent=K.email)}
+  if(K.indirizzo){document.querySelectorAll('[data-c=addr]').forEach(e=>e.textContent=K.indirizzo);document.querySelectorAll('[data-c=maps]').forEach(a=>a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(K.indirizzo))}
+  if(Array.isArray(K.orari)&&K.orari.length){const N=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],dd=g=>{g=String(g).toLowerCase();const f=N.map((n,i)=>[g.indexOf(n.slice(0,3)),i]).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);if(f.length===2&&/[–-]|\bal\b/.test(g)){const o=[];for(let i=f[0];;i=(i+1)%7){o.push(i);if(i===f[1]||o.length>7)break}return o}return f};
+    const t=document.getElementById('orari');if(t)t.innerHTML=K.orari.map(o=>`<tr data-d="${dd(o.giorni).join(',')}"><td>${escH(o.giorni||'')}</td><td>${escH(o.orario||'')}</td></tr>`).join('')}
+  const fa=document.querySelector('[data-kf=albo]');if(fa&&String(K.albo||'').trim()){fa.textContent=K.albo;fa.classList.remove('todo')}
+  const fp=document.querySelector('[data-kf=piva]');if(fp&&String(K.piva||'').trim()){fp.textContent=/^p\.?\s?iva/i.test(K.piva)?K.piva:'P.IVA '+K.piva;fp.classList.remove('todo')}
+  const S=SITE.sito||{};if(S.titolo)document.title=S.titolo;if(S.descrizione){const m=document.querySelector('meta[name=description]');if(m)m.content=S.descrizione}
+};
+const CMS_FILES=['sito','home','chisono','laboratori','pratiche','studio','contatti','legale','diario'];
+const CMS_READY=Promise.race([Promise.all(CMS_FILES.map(f=>fetch('data/'+f+'.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object')SITE[f]=j}).catch(()=>{}))),new Promise(r=>setTimeout(r,2500))]).then(()=>{try{applyCMS()}catch(e){}}).then(()=>{document.documentElement.classList.remove('cms-wait')});
+CMS_READY.then(()=>{
 {
 /* Pagine */
 const views=[...document.querySelectorAll('[data-view]')],links=[...document.querySelectorAll('nav a')],nav=document.getElementById('nav'),menu=document.getElementById('menu');
@@ -653,6 +711,9 @@ const route=()=>{
 };
 menu.addEventListener('click',()=>{const o=nav.classList.toggle("show");menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Chiudi il menu':'Apri il menu');document.body.classList.toggle('lock',o);document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')});
 
+/* Musica modificabile da Pages CMS: data/musica.json */
+const AP=x=>{x=String(x||'').trim().replace(/^\//,'');return !x?'':(/[\/.]/.test(x)?x:'audio/'+x+'.mp3')};
+const MUSICA=Promise.resolve(null);
 /* Motore audio */
 let unlock=null,ac=null,master=null;const oscs=[];
 const silentWav=()=>{const n=8000,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
@@ -780,14 +841,14 @@ br.addEventListener('click',toggle);bb.addEventListener('click',toggle);
 mu.addEventListener('click',()=>{muted=!muted;mu.setAttribute('aria-pressed',muted);mu.textContent=muted?'Musica spenta':'Musica attiva';if(bt){if(muted)vol(0,1);else{audio();chord('breath',.5);vol(.35,1)}}});
 
 /* Laboratori */
-const L=[
+const L=(()=>{const c=SITE.laboratori&&SITE.laboratori.laboratori;if(Array.isArray(c)&&c.length)return c.filter(x=>x&&x.nome).map((x,i)=>({id:'lab'+i,n:escH(x.nome),k:escH(x.tipo||''),d:escH(x.descrizione||''),l:(Array.isArray(x.cicli)?x.cicli:[]).filter(Boolean).map(escH),w:escH(x.conduttori||''),m:x.musica||'',au:x.autore||''}));return [
  {id:'med',n:'Meditazione',k:'Respiro e presenza',d:'Meditare insieme è co-creare spazi e prospettive nuove ed uniche. Seguendo il ritmo del cuore e del respiro, ci si accorda all\'armonia e si lascia andare ciò che pesa. Ogni incontro ha un tema diverso, spesso legato alla stagione.',l:['Imparo ad Ospitare · Vivere è ospitare','Mi sfoglio, mi slego · Tornare al respiro','Un tempo senza fine · Il respiro circolare','Verso una semplice Presenza · Pratica dell\'essenza','4 direzioni, un solo centro · La Danza del Cuore']},
  {id:'scr',n:'Scrittura',k:'Laboratorio di scrittura',d:'Mettersi in ascolto delle parole prima ancora di usarle. Scrivere con consapevolezza per scoprire da dove nascono le storie, a cominciare dalla propria. Non serve esperienza, solo il desiderio di ascoltarsi.',l:['Da dove nascono le Storie · Scrivere con consapevolezza','A Parole tue · L\'ascolto delle parole, e del silenzio'],w:'Conducono Fabrizia Sala, Vanessa Leone e Caterina Vitale'},
  {id:'cos',n:'Costellazioni Familiari',k:'Radici e legami',d:'Guardare i legami della propria famiglia da una prospettiva nuova, per ritrovare il proprio posto e un radicamento vivo tra ciò che siamo stati e ciò che siamo.',w:'Con Giovanni Limonta e M. Gabriella Crisci'},
  {id:'col',n:'Colore',k:'Laboratori espressivi',d:'A volte le parole non bastano: restano solo colori e tanto movimento. Il colore diventa un modo per sentire, e per ritrovare un\'appartenenza interiore, là dove ti vogliono così come sei.'},
  {id:'mind',n:'Mindfulness',k:'Consapevolezza',d:'Una pratica della consapevolezza dell\'essenziale. La vera libertà non nasce dall\'essere eccezionali, ma dall\'accettare con serenità la propria natura ordinaria: lì il cuore trova una calma che non dipende dai picchi né dagli abissi.'},
  {id:'cre',n:'Crescita personale',k:'Laboratori esperienziali',d:'Esperienze di gruppo in cui mente, corpo, cuore e anima tornano a dialogare. Un processo di evoluzione da attraversare insieme, ciascuno con i propri tempi.'}
-];
+]})();
 const ring=document.getElementById('ring'),panel=document.getElementById('panel');
 ring.insertAdjacentHTML('beforeend',L.map((x,i)=>`<button class="node" data-i="${i}" aria-pressed="false">${x.n}</button>`).join(''));
 const nodes=[...ring.querySelectorAll('.node')];
@@ -803,9 +864,12 @@ const show=i=>{const x=L[i];nodes.forEach((b,j)=>b.setAttribute('aria-pressed',j
 let cur=0;
 const ta=document.getElementById('a-handpan'),mb=document.getElementById('m-handpan'),ml=document.getElementById('m-lab');
 let wantLabs=true;
-const TR={med:['meditazione','Siarhei Korbut'],scr:['scrittura','Rentisound'],cos:['costellazioni','Patrizio Yoga · Olistik Sound Project'],col:['colore','Ribhav Agrawal'],mind:['mindfulness','PsyAI'],cre:['crescita','JumpingBunny']};
+const TR={med:['meditazione','Siarhei Korbut, via Pixabay'],scr:['scrittura','Rentisound, via Pixabay'],cos:['costellazioni','Patrizio Yoga · Olistik Sound Project, via Pixabay'],col:['colore','Ribhav Agrawal, via Pixabay'],mind:['mindfulness','PsyAI, via Pixabay'],cre:['crescita','JumpingBunny, via Pixabay']};
 const cr=document.getElementById('credit');
-const load=()=>{const[f,a]=TR[L[cur].id],src='audio/'+f+'.mp3';if(!ta.src.endsWith(src)){ta.src=src}cr.textContent=a?'Musica: '+a+', via Pixabay':''};
+L.forEach(x=>{if(x.m)TR[x.id]=[x.m,x.au]});
+const load=()=>{const[f,a]=TR[L[cur].id]||['',''],src=AP(f);if(!src){ta.removeAttribute('src');cr.textContent='';return}if(!ta.src.endsWith(src)){ta.src=src}cr.textContent=a?'Musica: '+a:''};
+MUSICA.then(m=>{const l=m&&m.laboratori;if(!l)return;const K={meditazione:'med',scrittura:'scr',costellazioni:'cos',colore:'col',mindfulness:'mind',crescita:'cre'};
+ Object.entries(K).forEach(([n,id])=>{const v=l[n];if(v&&v.file)TR[id]=[v.file,v.autore||'']});if(!labsOn)load()});
 const inLabs=()=>!document.querySelector('[data-view=laboratori]').hidden;
 const labSound=()=>{if(!wantLabs)return;if(labsOn){const was=ta.src;load();if(ta.src!==was)ta.play().catch(()=>{labsOn=false;paint()})}else if(inLabs())startLabs()};
 const paint=()=>{mb.setAttribute('aria-pressed',wantLabs);mb.classList.toggle('playing',labsOn);ml.textContent=!wantLabs?'Musica spenta':labsOn?'Musica':'Musica'};
@@ -827,18 +891,18 @@ const ro=new ResizeObserver(place);ro.observe(ring);
 show(0);
 
 /* Cosa cerchi */
-const Q=[
+const Q=(()=>{const c=SITE.home&&SITE.home.cerca&&SITE.home.cerca.frasi;if(Array.isArray(c)&&c.length)return c.filter(f=>f&&f.frase).map(f=>{const nm=String(f.porta_a||'').toLowerCase().trim();const lab=L.find(x=>x.n.toLowerCase()===nm)||L.find(x=>nm&&(x.n.toLowerCase().includes(nm)||nm.includes(x.n.toLowerCase())));return [escH(f.frase),(!lab||/individ/.test(nm))?'ind':lab.id,escH(f.risposta||'')]});return [
  ['Voglio rallentare','med','Comincia dal respiro. Le serate di meditazione sono il modo più dolce per entrare nel cerchio e lasciare andare.'],
  ['Ho bisogno di essere ascoltata/o','ind','Un primo colloquio individuale è uno spazio tutto tuo, per raccontarti con i tuoi tempi.'],
  ['Voglio esprimermi','scr','Mettiti in ascolto delle tue parole, o lascia parlare i colori: la scrittura e il colore ti aspettano.'],
  ['Voglio capire le mie radici','cos','Le Costellazioni Familiari aprono una prospettiva nuova sui legami da cui veniamo.'],
  ['Voglio stare in gruppo','cre','Insieme è più facile lasciare andare i pesi che ci bloccano. I laboratori esperienziali sono fatti per questo.'],
  ['Sono solo curiosa/o','mind','La curiosità è già un inizio. Scrivici: ti raccontiamo i prossimi cerchi.']
-];
+]})();
 const chips=document.getElementById('chips'),ans=document.getElementById('answer');
 chips.innerHTML=Q.map((q,i)=>`<button data-i="${i}" aria-pressed="false">${q[0]}</button>`).join('');
 const pick=i=>{const[t,id,txt]=Q[i];[...chips.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- const li=L.findIndex(x=>x.id===id);
+ let li=L.findIndex(x=>x.id===id);if(li<0)li=0;
  ans.innerHTML=id==='ind'?`<div><h3>Il percorso individuale</h3><p>${txt}</p></div><a class="btn" href="#percorso">Scopri come funziona</a>`:`<div><h3>${L[li].n}</h3><p>${txt}</p></div><a class="btn" href="#laboratori" data-li="${li}">Scopri il laboratorio</a>`};
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
 ans.addEventListener('click',e=>{const a=e.target.closest('[data-li]');if(a){cur=+a.dataset.li;show(cur)}});
@@ -872,8 +936,8 @@ drawEvs(E0);
 fetch('data/incontri.json?t='+Date.now()).then(r=>r.ok?r.json():Promise.reject()).then(j=>{const l=(j&&j.incontri)||[];if(Array.isArray(l))drawEvs(l)}).catch(()=>{if(SHEET_URL){fetch(SHEET_URL+(SHEET_URL.includes('?')?'&':'?')+'t='+Date.now()).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const l=csv(t);if(l.length)drawEvs(l)}).catch(()=>{})}});
 
 /* Galleria */
-const G=[["sala-lavanda","la sala del cerchio"],["studio-libreria","lo studio dei colloqui"],["studio-colori","colori caldi per parlare"],["sala-gruppo","dove si medita"],["attesa","un'attesa morbida"],["ingresso","benvenuti"]];
-document.getElementById('gal').innerHTML=G.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c}" loading="lazy"></figure>`).join('');
+const G=(()=>{const c=SITE.studio&&SITE.studio.foto;if(Array.isArray(c)&&c.length)return c.filter(f=>f&&f.immagine).map(f=>[escH(String(f.immagine).replace(/^\//,'')),escH(f.descrizione||'')]);return [["sala-lavanda","la sala del cerchio"],["studio-libreria","lo studio dei colloqui"],["studio-colori","colori caldi per parlare"],["sala-gruppo","dove si medita"],["attesa","un'attesa morbida"],["ingresso","benvenuti"]]})();
+document.getElementById('gal').innerHTML=G.map(([f,c])=>`<figure><img src="${/[\/.]/.test(f)?f:'img/'+f+'.jpg'}" alt="${c}" loading="lazy"></figure>`).join('');
 
 /* Orario di oggi */
 const wd=String(new Date().getDay());
@@ -890,7 +954,7 @@ const VB={},VP={};
 const vfetch=p=>VP[p]||(VP[p]=fetch(p).then(r=>r.ok?r.blob():Promise.reject()).then(b=>(VB[p]=URL.createObjectURL(b))).catch(()=>{delete VP[p];return p}));
 const vurl=p=>VB[p]||p;
 const cards=()=>[...document.querySelectorAll('.pr video')];
-const prefetch=()=>{['video/respiro.mp4','video/radicamento.mp4','video/bosco.mp4'].reduce((pr,p)=>pr.then(()=>vfetch(p)),Promise.resolve())};
+const prefetch=()=>{[...new Set(Object.values(P).flatMap(x=>x.vids||[]))].reduce((pr,p)=>pr.then(()=>vfetch(p)),Promise.resolve())};
 const P={
  respiro:{t:'Respiro',a:'respiro',amb:'acqua',vids:['video/respiro.mp4'],dur:300,sub:'Segui il cerchio. Se ti perdi, torna semplicemente al prossimo respiro.'},
  radicamento:{t:'Radicamento',a:'costellazioni',amb:'pioggia',vids:['video/radicamento.mp4'],pos:'62% 50%',noGuide:true,dur:297,steps:[
@@ -915,6 +979,9 @@ const P={
   ['I piedi.','Caldi, pesanti, in contatto con la terra.','piedi'],
   ['Tutto il corpo.','Intero, morbido, presente. Resta qui ancora un momento.','all']]}
 };
+{const C=SITE.pratiche||{};['respiro','radicamento','rilassamento'].forEach(k=>{const v=C[k];if(!v||!P[k])return;if(v.titolo)P[k].t=v.titolo;if(v.invito)P[k].sub=v.invito;if(v.video)P[k].vids=[String(v.video).replace(/^\//,'')];if(v.musica)P[k].a=v.musica;if(typeof v.natura==='string')P[k].amb=v.natura;
+  if(Array.isArray(v.passi)&&v.passi.length&&P[k].steps)P[k].steps=v.passi.filter(x=>x&&x.titolo).map(x=>[x.titolo,x.testo||'',(x.parte==='tutto'||!x.parte)?'all':x.parte])})}
+MUSICA.then(m=>{const p=m&&m.pratiche;if(!p)return;['respiro','radicamento','rilassamento'].forEach(k=>{const v=p[k];if(!v)return;if(v.musica)P[k].a=v.musica;if(v.natura!==undefined&&v.natura!==null)P[k].amb=v.natura})});
 const pl=document.getElementById('player'),vis=document.getElementById('pvis'),st=document.getElementById('pstep'),sb=document.getElementById('psub'),bar=document.getElementById('pbar'),tt=document.getElementById('ptime'),pp=document.getElementById('pplay'),pa=document.getElementById('paud'),pb=document.getElementById('pamb'),pv=document.getElementById('pvid'),vm=document.getElementById('vmus'),va=document.getElementById('vamb'),sp=document.getElementById('pspot'),ti=document.getElementById('ptitle');
 let cur=null,el=0,run=false,tk=null,musicOn=true;
 const fmt=n=>{n=Math.max(0,Math.ceil(n));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
@@ -950,8 +1017,8 @@ const open=k=>{
   const e=embed(SPOTIFY[k]);sp.innerHTML=e?`<iframe src="${e}" title="Musica da Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`:'';sp.style.display=e?'block':'none';vm.parentElement.style.display=e?'none':'';
   try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(x){}
   audio();route2(pa,'m');route2(pb,'n');
-  if(!e)pa.src='audio/'+P[k].a+'.mp3';
-  if(P[k].amb){pb.src='audio/'+P[k].amb+'.mp3'}else pb.removeAttribute('src');va.parentElement.style.display=P[k].amb?'':'none';
+  if(!e)pa.src=AP(P[k].a);
+  if(P[k].amb){pb.src=AP(P[k].amb)}else pb.removeAttribute('src');va.parentElement.style.display=P[k].amb?'':'none';
   vi=0;pv.style.transform='';pv.style.objectPosition=P[k].pos||'';const V=P[k].vids||[];pl.classList.toggle('vid',V.length>0);vis.style.visibility=(V.length&&P[k].noGuide)?'hidden':'';cards().forEach(v=>v.pause());if(V.length){pv.playbackRate=1;pv.defaultPlaybackRate=1;pv.loop=V.length===1;pv.preload='auto';pv.poster=V[0].replace('video/','img/').replace('.mp4','.jpg');pv.src=vurl(V[0]);if(!VB[V[0]]){const want=V[0],kk=k;vfetch(want).then(u=>{if(cur===kk&&pl.classList.contains('show')&&pv.src!==u&&VB[want]){const t=pv.currentTime;pv.src=u;pv.currentTime=t||0;if(run)pv.play().catch(()=>{})}})}}else pv.removeAttribute('src');vol();
   pl.classList.add('show');document.body.classList.add('lock');render();play();pp.focus();
 };
@@ -1017,12 +1084,14 @@ const gl=()=>{gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;gc.style.transform=`translate(${gx
 /* Barra in alto: sparisce scorrendo verso il basso, ricompare verso l'alto (cellulare) */
 {const hd=document.querySelector('header'),nv=document.getElementById('nav');let ly=Math.max(0,scrollY),acc=0,lock=0,tick=false;
  const set=h=>{if(hd.classList.contains('hide')!==h)hd.classList.toggle('hide',h)};
- const run=()=>{tick=false;const max=document.documentElement.scrollHeight-innerHeight,y=Math.min(Math.max(0,scrollY),Math.max(0,max)),d=y-ly;ly=y;
+ const solid=()=>hd.classList.toggle('solid',scrollY>24||nv.classList.contains('show'));
+ const run=()=>{tick=false;solid();const max=document.documentElement.scrollHeight-innerHeight,y=Math.min(Math.max(0,scrollY),Math.max(0,max)),d=y-ly;ly=y;
    if(innerWidth>860||nv.classList.contains('show')||y<120||performance.now()<lock){acc=0;set(false);return}
    if(Math.sign(d)!==Math.sign(acc))acc=0;acc+=d;
    if(acc>48)set(true);else if(acc<-36)set(false)};
  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});
- addEventListener('hashchange',()=>{lock=performance.now()+700;acc=0;set(false)});
+ addEventListener('hashchange',()=>{lock=performance.now()+700;acc=0;set(false);setTimeout(solid,50)});
+ document.getElementById('menu').addEventListener('click',()=>setTimeout(solid,0));solid();
  addEventListener('resize',()=>{acc=0})}
 
 
@@ -1084,6 +1153,8 @@ ics.addEventListener('click',()=>{
 sel('07:30');
 }
 
+
+});
 </script>
 </body>
 </html>

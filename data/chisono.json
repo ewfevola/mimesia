@@ -1,0 +1,44 @@
+{
+  "foto": "img/studio-libreria.jpg",
+  "etichetta": "benvenuta, benvenuto",
+  "nome": "Dott.ssa Caterina Vitale",
+  "ruolo": "Psicologa e Psicoterapeuta",
+  "testo": "MiMesia è un processo di evoluzione: uno spazio dedicato alla cura dell'Anima, dove mente, corpo, cuore e anima possono tornare a essere un tutt'uno. Accompagno persone e gruppi unendo la valutazione psicologica e l'intervento clinico a pratiche integrate per la salute psicofisica.",
+  "parole_chiave": [
+    "Psicoterapia della Gestalt",
+    "Approccio integrato",
+    "Individuale e di gruppo"
+  ],
+  "storia": {
+    "etichetta": "da dove vengo",
+    "titolo": "La mia storia",
+    "sottotitolo": "Come nasce MiMesia, e perché.",
+    "testo": ""
+  },
+  "formazione": {
+    "etichetta": "i miei studi",
+    "titolo": "Formazione",
+    "sottotitolo": "Il percorso di studi e di specializzazione.",
+    "voci": []
+  },
+  "percorso": {
+    "etichetta": "un passo alla volta",
+    "titolo": "Il percorso individuale",
+    "testo": "Colloqui psicologici e psicoterapia a orientamento integrato, con radici nella Gestalt. Un cammino per lasciare andare ciò che pesa, le paure, l'autocritica, i ruoli ingombranti, e ritrovare il proprio centro.",
+    "passi": [
+      {
+        "titolo": "Il primo contatto",
+        "testo": "Una telefonata o un messaggio: il primo passo è già un gesto di cura verso di sé."
+      },
+      {
+        "titolo": "Il colloquio",
+        "testo": "Uno spazio di ascolto, per dare parola a ciò che stai vivendo e a ciò che desideri."
+      },
+      {
+        "titolo": "Il cammino",
+        "testo": "Un percorso che si costruisce insieme, passo dopo passo, e che può intrecciarsi ai laboratori di gruppo."
+      }
+    ],
+    "pulsante": "Fissa un primo colloquio"
+  }
+}
