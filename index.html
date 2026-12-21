@@ -784,13 +784,14 @@ const AP=x=>{x=String(x||'').trim().replace(/^\//,'');return !x?'':(/[\/.]/.test
 const MUSICA=Promise.resolve(null);
 /* Motore audio */
 let unlock=null,ac=null,master=null;const oscs=[];
+const relUnlock=()=>{if(unlock){try{unlock.pause();unlock.removeAttribute('src');unlock.load()}catch(e){}unlock=null}try{if(navigator.mediaSession){navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}}catch(e){}};
 const silentWav=()=>{const n=8000,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
   w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
   return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))};
 const CH={breath:[110,164.81,220,277.18,329.63],med:[110,164.81,220,277.18,329.63],scr:[146.83,220,293.66,369.99,440],cos:[87.31,130.81,174.61,220,261.63],col:[196,293.66,392,493.88,587.33],mind:[82.41,123.47,164.81,207.65,246.94],cre:[130.81,196,261.63,329.63,392]};
 const audio=()=>{
   try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-  try{if(!unlock){unlock=new Audio(silentWav());unlock.loop=true;unlock.setAttribute('playsinline','')}unlock.play().catch(()=>{})}catch(e){}
+  try{if(!navigator.audioSession){if(!unlock){unlock=new Audio(silentWav());unlock.loop=true;unlock.setAttribute('playsinline','')}unlock.play().catch(()=>{})}}catch(e){}
   if(ac){ac.resume().catch(()=>{});return}
   try{
     ac=new (window.AudioContext||window.webkitAudioContext)();
@@ -810,7 +811,7 @@ const audio=()=>{
 const chord=(k,sec)=>{if(!ac)return;const t=ac.currentTime;oscs.forEach((o,i)=>{o.frequency.cancelScheduledValues(t);o.frequency.setValueAtTime(o.frequency.value,t);o.frequency.exponentialRampToValueAtTime(CH[k][i],t+sec)})};
 const bell=f=>{if(!ac)return;const t=ac.currentTime;[1,2.76].forEach((m,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(i?.03:.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+(i?2:4.5));o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+4.7)})};
 const vol=(v,sec)=>{if(!ac)return;const t=ac.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(v,t+sec)};
-const quiet=()=>{vol(0,1.5);setTimeout(()=>{if(!bt&&!labsOn)try{unlock&&unlock.pause()}catch(e){}},1600)};
+const quiet=()=>{vol(0,1.5);setTimeout(()=>{if(!bt&&!labsOn)relUnlock();},1600)};
 
 /* Stelline */
 
@@ -948,7 +949,7 @@ function startLabs(){
   load();labsOn=true;paint();
   ta.play().then(paint).catch(()=>{labsOn=false;paint()});
 }
-function labsOff(){labsOn=false;ta.pause();paint();if(!bt)try{unlock&&unlock.pause()}catch(e){}}
+function labsOff(){labsOn=false;ta.pause();try{ta.removeAttribute('src');ta.load()}catch(e){}paint();if(!bt)relUnlock();}
 mb.addEventListener('click',e=>{e.stopPropagation();wantLabs=!(wantLabs&&labsOn);if(wantLabs)startLabs();else labsOff();paint()});
 /* musica attiva di default: parte al tocco che porta ai laboratori, o al primo tocco nella pagina */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#laboratori"],a[href="#incontri"],[data-li]');if(a){if(a.dataset.li)cur=+a.dataset.li;startLabs()}},true);
@@ -1087,7 +1088,7 @@ const vol=()=>{const m=vm.value/100,n=va.value/100;
 const say=()=>{},hush=()=>{};
 const music=on=>{musicOn=on;vol();if(on&&run){if(!SPOTIFY[cur])pa.play().catch(()=>{});if(pb.src)pb.play().catch(()=>{});if(pv.src)pv.play().catch(()=>{})}else{pa.pause();pb.pause();pv.pause()}};
 const tick=()=>{if(!run)return;el++;render();if(el>=P[cur].dur){run=false;clearInterval(tk);st.textContent='Grazie per questo tempo dedicato a te.';sb.textContent='Quando vuoi, apri gli occhi e torna piano alla tua giornata.';say('Grazie per questo tempo dedicato a te ... Quando vuoi, apri gli occhi, e torna piano alla tua giornata.');pp.textContent='Ricomincia';pa.pause();pb.pause()}};
-const play=()=>{route2();if(el>=P[cur].dur){el=0;lastStep=-1;sb.textContent='';render()}run=true;pp.textContent='Pausa';clearInterval(tk);tk=setInterval(tick,1000);pT0=performance.now()-el*1000;if(cur==='respiro'){if(el<2)say(P.respiro.sub)}else if(lastStep>=0){const q=P[cur].steps[lastStep];say(q[0]+' ... '+q[1],lastStep)}music(musicOn)};
+const play=()=>{unpark();route2();if(el>=P[cur].dur){el=0;lastStep=-1;sb.textContent='';render()}run=true;pp.textContent='Pausa';clearInterval(tk);tk=setInterval(tick,1000);pT0=performance.now()-el*1000;if(cur==='respiro'){if(el<2)say(P.respiro.sub)}else if(lastStep>=0){const q=P[cur].steps[lastStep];say(q[0]+' ... '+q[1],lastStep)}music(musicOn)};
 const fadeOut=cb=>{if(gm&&gn&&pac&&pac.state==='running'){const t=pac.currentTime;[gm,gn].forEach(g=>{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.3)});setTimeout(cb,360)}else cb()};
 const pause=()=>{run=false;clearInterval(tk);pp.textContent='Riprendi';pv.pause();hush();fadeOut(()=>{if(!run){pa.pause();pb.pause()}})};
 const open=k=>{
@@ -1095,8 +1096,8 @@ const open=k=>{
   cur=k;el=0;lastStep=-1;ti.textContent=P[k].t;vis.innerHTML=svgs[k];st.textContent='';sb.textContent='';
   const e=embed(SPOTIFY[k]);sp.innerHTML=e?`<iframe src="${e}" title="Musica da Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`:'';sp.style.display=e?'block':'none';vm.parentElement.style.display=e?'none':'';
   try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(x){}
-  try{if(!unlock){unlock=new Audio(silentWav());unlock.loop=true;unlock.setAttribute('playsinline','')}}catch(x){}if(ac&&ac.state==='running')ac.suspend().catch(()=>{});
-  if(!e)pa.src=AP(P[k].a);
+if(ac&&ac.state==='running')ac.suspend().catch(()=>{});
+  [pa,pb].forEach(x=>{delete x.dataset.s;delete x.dataset.t});if(!e)pa.src=AP(P[k].a);
   if(P[k].amb){pb.src=AP(P[k].amb)}else pb.removeAttribute('src');va.parentElement.style.display=P[k].amb?'':'none';
   vi=0;pv.style.transform='';pv.style.objectPosition=P[k].pos||'';const V=P[k].vids||[];pl.classList.toggle('vid',V.length>0);vis.style.visibility=(V.length&&P[k].noGuide)?'hidden':'';cards().forEach(v=>v.pause());if(V.length){pv.playbackRate=1;pv.defaultPlaybackRate=1;pv.loop=V.length===1;pv.preload='auto';pv.poster=V[0].replace('video/','img/').replace('.mp4','.jpg');pv.src=vurl(V[0]);if(!VB[V[0]]){const want=V[0],kk=k;vfetch(want).then(u=>{if(cur===kk&&pl.classList.contains('show')&&pv.src!==u&&VB[want]){const t=pv.currentTime;pv.src=u;pv.currentTime=t||0;if(run)pv.play().catch(()=>{})}})}}else pv.removeAttribute('src');vol();
   pl.classList.add('show');document.body.classList.add('lock');render();play();pp.focus();
@@ -1124,13 +1125,16 @@ document.getElementById('pshare').addEventListener('click',()=>shareP(cur));
 {const q=new URLSearchParams(location.search).get('pratica');if(q&&P[q])setTimeout(()=>{try{open(q);pause();pp.textContent='Inizia';pv.play().catch(()=>{})}catch(e){}},450)}
 pp.addEventListener('click',()=>run?pause():play());
 document.getElementById('pclose').addEventListener('click',close);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&pl.classList.contains('show')&&run)pause()});
+const park=()=>{[pa,pb].forEach(x=>{const u=x.getAttribute('src');if(u){x.dataset.s=u;x.dataset.t=x.currentTime||0;x.pause();x.removeAttribute('src');x.load()}});relUnlock()};
+const unpark=()=>{[pa,pb].forEach(x=>{if(!x.getAttribute('src')&&x.dataset.s){const t=+x.dataset.t||0;x.src=x.dataset.s;delete x.dataset.s;x.addEventListener('loadedmetadata',()=>{try{x.currentTime=t}catch(e){}},{once:true})}})};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(pl.classList.contains('show')&&run)pause();setTimeout(park,400)}});
+addEventListener('pagehide',()=>park());
 addEventListener('pagehide',()=>{if(run)pause()});
 addEventListener('keydown',e=>{if(pl.classList.contains('show')){if(e.key==='Escape')close();if(e.key===' '&&e.target===document.body){e.preventDefault();run?pause():play()}}});
 addEventListener('hashchange',()=>{if(pl.classList.contains('show'))close()});
 }
 /* telefono bloccato o pagina nascosta: tutto l'audio si ferma */
-const silenceAll=()=>{try{if(bt)stop();if(labsOn)labsOff();try{unlock&&unlock.pause()}catch(e){}if(ac&&ac.state==='running')ac.suspend().catch(()=>{})}catch(e){}};
+const silenceAll=()=>{try{if(bt)stop();if(labsOn)labsOff();relUnlock();if(ac&&ac.state==='running')ac.suspend().catch(()=>{})}catch(e){}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)silenceAll()});
 addEventListener('pagehide',silenceAll);
 try{history.scrollRestoration='manual'}catch(e){}
