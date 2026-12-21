@@ -1,25 +1,168 @@
 media:
-  input: img
-  output: img
+  - name: immagini
+    label: Immagini
+    input: img
+    output: img
+    categories: [ image ]
+  - name: audio
+    label: Audio
+    input: audio
+    output: audio
+    categories: [ audio ]
+  - name: video
+    label: Video
+    input: video
+    output: video
+    categories: [ video ]
+
 content:
-  - name: diario
-    label: Diario
+  # ---------------- HOME ----------------
+  - name: home
+    label: "1 · Home"
     type: file
-    path: data/diario.json
+    path: data/home.json
     format: json
     fields:
-      - name: voci
-        label: Voci del diario
+      - { name: studio, label: "Nome accanto al logo (vai a capo con Invio)", type: text }
+      - { name: titolo, label: "Titolo (prima parte)", type: string }
+      - { name: titolo_corsivo, label: "Titolo (parte in corsivo arancio)", type: string }
+      - { name: testo, label: "Testo dell'apertura", type: text }
+      - { name: pulsante, label: "Pulsante secondario", type: string }
+      - name: mattina
+        label: "Un respiro ogni mattina"
+        type: object
+        fields:
+          - { name: etichetta, label: "Scritta piccola in corsivo", type: string }
+          - { name: titolo, label: Titolo, type: string }
+          - { name: testo, label: Testo, type: text }
+          - { name: nota, label: "Nota sotto i pulsanti", type: string }
+      - name: cerca
+        label: "Cosa cerchi, oggi?"
+        type: object
+        fields:
+          - { name: etichetta, label: "Scritta piccola in corsivo", type: string }
+          - { name: titolo, label: Titolo, type: string }
+          - { name: testo, label: Testo, type: text }
+          - name: frasi
+            label: Frasi da scegliere
+            type: object
+            list: true
+            fields:
+              - { name: frase, label: "Frase (es. Voglio rallentare)", type: string }
+              - { name: porta_a, label: "Porta a… (nome esatto di un laboratorio, oppure: Percorso individuale)", type: string }
+              - { name: risposta, label: "Risposta che compare", type: text }
+      - name: intermezzo
+        label: "Frase d'intermezzo"
+        type: object
+        fields:
+          - { name: frase, label: Frase, type: text }
+          - { name: firma, label: Firma, type: string }
+      - name: scopri
+        label: "Scopri MiMesia (le tre porte)"
+        type: object
+        fields:
+          - { name: etichetta, label: "Scritta piccola in corsivo", type: string }
+          - { name: titolo, label: Titolo, type: string }
+          - name: porte
+            label: "Porte (Chi sono, Laboratori, Lo studio — in quest'ordine)"
+            type: object
+            list: true
+            fields:
+              - { name: titolo, label: Titolo, type: string }
+              - { name: testo, label: Testo, type: string }
+              - { name: immagine, label: Immagine, type: image, options: { media: immagini } }
+
+  # ---------------- CHI SONO ----------------
+  - name: chisono
+    label: "2 · Chi sono"
+    type: file
+    path: data/chisono.json
+    format: json
+    fields:
+      - { name: foto, label: "Foto (meglio un ritratto)", type: image, options: { media: immagini } }
+      - { name: etichetta, label: "Scritta piccola in corsivo", type: string }
+      - { name: nome, label: Nome, type: string }
+      - { name: ruolo, label: Ruolo, type: string }
+      - { name: testo, label: Presentazione, type: text }
+      - { name: parole_chiave, label: "Parole chiave (etichette)", type: string, list: true }
+      - name: storia
+        label: La mia storia
+        type: object
+        fields:
+          - { name: etichetta, label: "Scritta piccola in corsivo", type: string }
+          - { name: titolo, label: Titolo, type: string }
+          - { name: sottotitolo, label: Sottotitolo, type: string }
+          - { name: testo, label: "Racconto (lascia una riga vuota tra un paragrafo e l'altro)", type: text }
+      - name: formazione
+        label: Formazione
+        type: object
+        fields:
+          - { name: etichetta, label: "Scritta piccola in corsivo", type: string }
+          - { name: titolo, label: Titolo, type: string }
+          - { name: sottotitolo, label: Sottotitolo, type: string }
+          - name: voci
+            label: "Tappe del percorso (linea del tempo)"
+            type: object
+            list: true
+            fields:
+              - { name: anno, label: "Anno (es. 2008 oppure 2010–2014)", type: string }
+              - { name: titolo, label: "Titolo (es. Laurea in Psicologia)", type: string }
+              - { name: dettaglio, label: "Dettaglio (università, scuola, città…)", type: string }
+      - name: percorso
+        label: Il percorso individuale
+        type: object
+        fields:
+          - { name: etichetta, label: "Scritta piccola in corsivo", type: string }
+          - { name: titolo, label: Titolo, type: string }
+          - { name: testo, label: Testo, type: text }
+          - name: passi
+            label: Passi
+            type: object
+            list: true
+            fields:
+              - { name: titolo, label: Titolo, type: string }
+              - { name: testo, label: Testo, type: text }
+          - { name: pulsante, label: Pulsante, type: string }
+
+  # ---------------- LABORATORI ----------------
+  - name: laboratori
+    label: "3 · Laboratori e incontri"
+    type: file
+    path: data/laboratori.json
+    format: json
+    fields:
+      - { name: etichetta, label: "Scritta piccola in corsivo", type: string }
+      - { name: titolo, label: Titolo, type: string }
+      - { name: testo, label: Testo, type: text }
+      - { name: centro, label: "Scritta nel sole centrale (vai a capo con Invio)", type: text }
+      - name: laboratori
+        label: "Laboratori (i pianeti)"
         type: object
         list: true
         fields:
-          - { name: data, label: Data, type: date }
+          - { name: nome, label: Nome, type: string }
+          - { name: tipo, label: "Sottotitolo (es. Respiro e presenza)", type: string }
+          - { name: descrizione, label: Descrizione, type: text }
+          - { name: cicli, label: "Cicli o temi (uno per riga)", type: string, list: true }
+          - { name: conduttori, label: "Conduttori (facoltativo)", type: string }
+          - { name: musica, label: "Musica (mp3)", type: file, options: { media: audio } }
+          - { name: autore, label: "Autore della musica (es. Nome, via Pixabay)", type: string }
+      - name: intermezzo
+        label: "Frase d'intermezzo"
+        type: object
+        fields:
+          - { name: frase, label: Frase, type: text }
+          - { name: firma, label: Firma, type: string }
+      - name: incontri
+        label: "Sezione Prossimi incontri (le date si gestiscono in 'Incontri')"
+        type: object
+        fields:
           - { name: titolo, label: Titolo, type: string }
           - { name: testo, label: Testo, type: text }
-          - { name: firma, label: "Firma (solo per le citazioni, es. il nome dell'autore)", type: string }
-          - { name: immagine, label: Immagine (facoltativa), type: image }
+          - { name: pulsante, label: Pulsante WhatsApp, type: string }
+
   - name: incontri
-    label: Incontri
+    label: "4 · Incontri (date)"
     type: file
     path: data/incontri.json
     format: json
@@ -35,3 +178,160 @@ content:
           - { name: tipo, label: "Tipo (es. Meditazione)", type: string }
           - { name: descrizione, label: Descrizione, type: text }
           - { name: iscrizione, label: Iscrizioni entro il, type: date }
+
+  # ---------------- PRATICHE ----------------
+  - name: pratiche
+    label: "5 · Pratiche guidate"
+    type: file
+    path: data/pratiche.json
+    format: json
+    fields:
+      - { name: etichetta, label: "Scritta piccola in corsivo", type: string }
+      - { name: titolo, label: Titolo, type: string }
+      - { name: testo, label: Testo, type: text }
+      - name: respiro
+        label: Pratica Respiro
+        type: object
+        fields:
+          - { name: titolo, label: Titolo, type: string }
+          - { name: durata, label: "Durata (testo)", type: string }
+          - { name: descrizione, label: "Descrizione nella scheda", type: text }
+          - { name: invito, label: "Frase sotto la galassia", type: text }
+          - { name: video, label: "Video di sfondo (mp4)", type: file, options: { media: video } }
+          - { name: musica, label: "Musica (mp3)", type: file, options: { media: audio } }
+          - { name: natura, label: "Suono della natura (mp3, facoltativo)", type: file, options: { media: audio } }
+      - name: radicamento
+        label: Pratica Radicamento
+        type: object
+        fields:
+          - { name: titolo, label: Titolo, type: string }
+          - { name: durata, label: "Durata (testo)", type: string }
+          - { name: descrizione, label: "Descrizione nella scheda", type: text }
+          - { name: video, label: "Video di sfondo (mp4)", type: file, options: { media: video } }
+          - { name: musica, label: "Musica (mp3)", type: file, options: { media: audio } }
+          - { name: natura, label: "Suono della natura (mp3, facoltativo)", type: file, options: { media: audio } }
+          - name: passi
+            label: "Passaggi (si dividono i 5 minuti in parti uguali)"
+            type: object
+            list: true
+            fields:
+              - { name: titolo, label: "Frase grande", type: string }
+              - { name: testo, label: "Frase piccola", type: text }
+      - name: rilassamento
+        label: Pratica Rilassamento
+        type: object
+        fields:
+          - { name: titolo, label: Titolo, type: string }
+          - { name: durata, label: "Durata (testo)", type: string }
+          - { name: descrizione, label: "Descrizione nella scheda", type: text }
+          - { name: video, label: "Video di sfondo (mp4)", type: file, options: { media: video } }
+          - { name: musica, label: "Musica (mp3)", type: file, options: { media: audio } }
+          - { name: natura, label: "Suono della natura (mp3, facoltativo)", type: file, options: { media: audio } }
+          - name: passi
+            label: "Passaggi (si dividono i 5 minuti in parti uguali)"
+            type: object
+            list: true
+            fields:
+              - { name: titolo, label: "Frase grande", type: string }
+              - { name: testo, label: "Frase piccola", type: text }
+              - { name: parte, label: "Parte del corpo che si illumina", type: select, options: { values: [ tutto, testa, spalle, braccia, petto, pancia, bacino, gambe, piedi ] } }
+
+  # ---------------- DIARIO ----------------
+  - name: diario
+    label: "6 · Diario"
+    type: file
+    path: data/diario.json
+    format: json
+    fields:
+      - name: pagina
+        label: Testi della pagina
+        type: object
+        fields:
+          - { name: etichetta, label: "Scritta piccola in corsivo", type: string }
+          - { name: titolo, label: Titolo, type: string }
+          - { name: testo, label: Testo, type: text }
+      - name: voci
+        label: Voci del diario
+        type: object
+        list: true
+        fields:
+          - { name: data, label: Data, type: date }
+          - { name: titolo, label: Titolo, type: string }
+          - { name: testo, label: Testo, type: text }
+          - { name: firma, label: "Firma (solo per le citazioni, es. il nome dell'autore)", type: string }
+          - { name: immagine, label: "Immagine (facoltativa)", type: image, options: { media: immagini } }
+
+  # ---------------- STUDIO ----------------
+  - name: studio
+    label: "7 · Lo studio (foto)"
+    type: file
+    path: data/studio.json
+    format: json
+    fields:
+      - { name: etichetta, label: "Scritta piccola in corsivo", type: string }
+      - { name: titolo, label: Titolo, type: string }
+      - { name: testo, label: Testo, type: text }
+      - name: foto
+        label: Galleria
+        type: object
+        list: true
+        fields:
+          - { name: immagine, label: Foto, type: image, options: { media: immagini } }
+          - { name: descrizione, label: "Descrizione (per chi non vede la foto)", type: string }
+
+  # ---------------- CONTATTI ----------------
+  - name: contatti
+    label: "8 · Contatti, orari e dati dello studio"
+    type: file
+    path: data/contatti.json
+    format: json
+    fields:
+      - { name: etichetta, label: "Scritta piccola in corsivo", type: string }
+      - { name: titolo, label: Titolo, type: string }
+      - { name: testo, label: Testo, type: text }
+      - { name: indirizzo, label: "Indirizzo (aggiorna anche mappa e footer)", type: string }
+      - { name: telefono, label: "Telefono (aggiorna anche chiamate e WhatsApp)", type: string }
+      - { name: email, label: Email, type: string }
+      - name: orari
+        label: Orari
+        type: object
+        list: true
+        fields:
+          - { name: giorni, label: "Giorni (es. Lunedì – Venerdì)", type: string }
+          - { name: orario, label: "Orario (es. 9:00 – 20:00 oppure Chiuso)", type: string }
+      - { name: nota_orari, label: "Nota sotto gli orari", type: string }
+      - { name: professione, label: "Riga nel footer (nome e professione)", type: string }
+      - { name: albo, label: "Iscrizione all'Albo (es. Iscritta all'Ordine degli Psicologi della Regione Siciliana n. 1234)", type: string }
+      - { name: piva, label: "Partita IVA", type: string }
+
+  # ---------------- NOTE LEGALI ----------------
+  - name: legale
+    label: "9 · Privacy e Cookie"
+    type: file
+    path: data/legale.json
+    format: json
+    fields:
+      - name: privacy
+        label: Privacy policy
+        type: object
+        fields:
+          - { name: titolo, label: Titolo, type: string }
+          - { name: sottotitolo, label: Sottotitolo, type: string }
+          - { name: testo, label: "Testo (titoletti con ## davanti, riga vuota tra i paragrafi)", type: text }
+      - name: cookie
+        label: Cookie policy
+        type: object
+        fields:
+          - { name: titolo, label: Titolo, type: string }
+          - { name: sottotitolo, label: Sottotitolo, type: string }
+          - { name: testo, label: "Testo (titoletti con ## davanti, riga vuota tra i paragrafi)", type: text }
+
+  # ---------------- IMPOSTAZIONI ----------------
+  - name: sito
+    label: "10 · Impostazioni (Google)"
+    type: file
+    path: data/sito.json
+    format: json
+    fields:
+      - { name: titolo, label: "Titolo della scheda del browser e su Google", type: string }
+      - { name: descrizione, label: "Descrizione per Google (max 160 caratteri)", type: text }
