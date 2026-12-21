@@ -56,7 +56,7 @@ nav a:hover{color:var(--candle)}
 @media(max-width:860px){#menu{display:flex}nav{display:none;position:fixed;left:0;right:0;top:var(--hh,64px);bottom:0;flex-direction:column;justify-content:center;align-items:center;gap:8px;background:var(--bg);padding:24px}nav.show{display:flex}nav a{font:500 34px/1.1 "Fraunces",serif;padding:10px 26px;white-space:nowrap}nav a[aria-current=page]{background:none;color:var(--candle)}body.lock{overflow:hidden}}
 </style>
 <header><div class="wrap">
-  <a class="logo" href="#home" aria-label="MiMesia, home"><img src="img/logo-brain.png" alt="" width="36" height="40"><b>MiMesia</b></a>
+  <a class="logo" href="#home" aria-label="Studio MiMesia, home"><img src="img/logo-brain.png" alt="" width="36" height="40"><b>Studio MiMesia</b></a>
   <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu"><i></i><i></i><i></i></button>
   <nav id="nav"><a href="#home">Home</a><a href="#chi-sono">Chi sono</a><a href="#laboratori">Laboratori</a><a href="#pratiche">Pratiche</a><a href="#diario">Diario</a><a href="#studio">Lo studio</a><a href="#contatti">Contatti</a></nav>
 </div></header>
@@ -479,7 +479,6 @@ ha un centro</div></div>
 </div></section>
 </div>
 </main>
-<button id="fab" aria-label="Apri il menu" aria-expanded="false"><i></i><i></i><i></i></button>
 <canvas id="fireflies" aria-hidden="true"></canvas><div id="glowc" aria-hidden="true"></div>
 
 <style>
@@ -667,16 +666,12 @@ main,footer{transition:opacity .35s ease}
 </style>
 <style id="barra-mobile-2">
 @media(max-width:860px){
- header{position:absolute!important;transform:none!important;background:transparent!important;border-bottom-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
- header.hide,header.solid{transform:none!important;background:transparent!important}
- nav.show{position:fixed!important;inset:0!important;top:0!important;padding-top:calc(env(safe-area-inset-top,0px) + 70px)!important;z-index:60!important}
- #menu{position:relative;z-index:61}
- #fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 86px);z-index:62;width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(42,33,53,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .3s,transform .3s}
- #fab.on{opacity:1;pointer-events:auto;transform:none}
- #fab i{display:block;width:22px;height:2px;border-radius:2px;background:#fff;transition:transform .3s,opacity .3s}
- #fab[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}#fab[aria-expanded=true] i:nth-child(2){opacity:0}#fab[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+ header{position:fixed!important;left:0;right:0;top:0;z-index:50;transform:none!important;transition:none!important;background:#1a1424!important;border-bottom:1px solid rgba(255,255,255,.08)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ header.hide,header.solid{transform:none!important;background:#1a1424!important}
+ header .logo b{font-size:21px;letter-spacing:.01em}
+ nav.show{position:fixed!important;inset:0!important;top:0!important;padding-top:calc(env(safe-area-inset-top,0px) + 80px)!important;z-index:49!important}
+ #menu,header .logo{position:relative;z-index:51}
 }
-@media(min-width:861px){#fab{display:none}}
 .chips button[aria-pressed=true]{background:#8c74a8!important;border-color:#8c74a8!important;color:#fff!important}
 </style>
 <script>
@@ -1096,15 +1091,10 @@ const gl=()=>{gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;gc.style.transform=`translate(${gx
 
 
 /* Barra in alto: sparisce scorrendo verso il basso, ricompare verso l'alto (cellulare) */
-{const hd=document.querySelector('header'),nv=document.getElementById('nav'),fab=document.getElementById('fab'),mb_=document.getElementById('menu');
- const fabSet=o=>{fab.setAttribute('aria-expanded',o);fab.setAttribute('aria-label',o?'Chiudi il menu':'Apri il menu')};
- fab.addEventListener('click',()=>{const o=!nv.classList.contains('show');nv.classList.toggle('show',o);mb_.setAttribute('aria-expanded',o);document.body.classList.toggle('lock',o);fabSet(o);if(o)fab.classList.add('on')});
- nv.addEventListener('click',e=>{if(e.target.closest('a'))fabSet(false)});
- addEventListener('hashchange',()=>fabSet(false));let ly=Math.max(0,scrollY),acc=0,lock=0,tick=false;
+{const hd=document.querySelector('header'),nv=document.getElementById('nav');let ly=Math.max(0,scrollY),acc=0,lock=0,tick=false;
  const set=h=>{if(hd.classList.contains('hide')!==h)hd.classList.toggle('hide',h)};
  const solid=()=>hd.classList.toggle('solid',scrollY>24||nv.classList.contains('show'));
  const run=()=>{tick=false;solid();const max=document.documentElement.scrollHeight-innerHeight,y=Math.min(Math.max(0,scrollY),Math.max(0,max)),d=y-ly;ly=y;
-   fab.classList.toggle('on',innerWidth<=860&&y>420);
    if(innerWidth<=860||nv.classList.contains('show')||y<120||performance.now()<lock){acc=0;set(false);return}
    if(Math.sign(d)!==Math.sign(acc))acc=0;acc+=d;
    if(acc>48)set(true);else if(acc<-36)set(false)};
