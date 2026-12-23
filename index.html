@@ -775,7 +775,12 @@ CMS_READY.then(()=>{
 /* Statistiche visite (GoatCounter, senza cookie). Si attivano solo se in Pages CMS → Impostazioni c'è il codice. */
 try{const ST=SITE.sito||{},GC=String(ST.goatcounter||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\.goatcounter\.com.*$/,'').replace(/[^a-z0-9-]/g,'');
   const Q=[],ARR=new URLSearchParams(location.search).get('pratica');
-  window.gcHit=(path,title,ev)=>{if(!GC)return;const o={path:path,title:title||path,event:!!ev};if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count(o);else Q.push(o)};
+  const say=m=>setTimeout(()=>{const t=document.getElementById('toast');if(t){t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),4000)}},600);
+  const togg=()=>{const H=location.hash;try{if(H==='#non-contarmi'||H==='#toggle-goatcounter'){localStorage.setItem('skipgc','t');say('Ok: le tue visite da questo browser non vengono più contate')}
+    else if(H==='#contami'){localStorage.removeItem('skipgc');say('Le tue visite da questo browser ora vengono contate')}}catch(e){}};
+  togg();addEventListener('hashchange',togg);
+  const SKIP=()=>{try{return localStorage.getItem('skipgc')==='t'}catch(e){return false}};
+  window.gcHit=(path,title,ev)=>{if(!GC||SKIP())return;const o={path:path,title:title||path,event:!!ev};if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count(o);else Q.push(o)};
   if(GC&&!/^(localhost|127\.|192\.168\.)/.test(location.hostname)){
     window.goatcounter={no_onload:true};
     const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';
