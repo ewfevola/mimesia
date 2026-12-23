@@ -330,11 +330,13 @@ content:
  
   # ---------------- IMPOSTAZIONI ----------------
   - name: sito
-    label: "10 · Impostazioni (Google)"
+    label: "10 · Impostazioni (Google e statistiche)"
     type: file
     path: data/sito.json
     format: json
     fields:
       - { name: titolo, label: "Titolo della scheda del browser e su Google", type: string }
       - { name: descrizione, label: "Descrizione per Google (max 160 caratteri)", type: text }
+      - { name: goatcounter, label: "Statistiche: codice GoatCounter (es. mimesia). Lascia vuoto per disattivarle", type: string }
+      - { name: contatore_pubblico, label: "Mostra il numero di visite nel footer", type: boolean }
  
