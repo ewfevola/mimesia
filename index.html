@@ -780,11 +780,14 @@ try{const ST=SITE.sito||{},GC=String(ST.goatcounter||'').trim().toLowerCase().re
     else if(H==='#contami'){localStorage.removeItem('skipgc');say('Le tue visite da questo browser ora vengono contate')}}catch(e){}};
   togg();addEventListener('hashchange',togg);
   const SKIP=()=>{try{return localStorage.getItem('skipgc')==='t'}catch(e){return false}};
-  window.gcHit=(path,title,ev)=>{if(!GC||SKIP())return;const o={path:path,title:title||path,event:!!ev};if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count(o);else Q.push(o)};
+  /* invio diretto a GoatCounter (senza caricare script esterni): funziona su tutti i dispositivi, iPhone compreso */
+  let REF=document.referrer&&!document.referrer.startsWith(location.origin)?document.referrer:'';
+  const send=o=>{try{const u=new URL('https://'+GC+'.goatcounter.com/count');const p=u.searchParams;
+      p.set('p',o.path);p.set('t',o.title||o.path);if(o.event)p.set('e','true');if(REF&&!o.event){p.set('r',REF);REF=''}
+      p.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));p.set('rnd',Math.random().toString(36).slice(2));
+      if(!(navigator.sendBeacon&&navigator.sendBeacon(u.toString()))){const i=new Image();i.referrerPolicy='no-referrer-when-downgrade';i.src=u.toString()}}catch(e){}};
+  window.gcHit=(path,title,ev)=>{if(!GC||SKIP())return;send({path:path,title:title||path,event:!!ev})};
   if(GC&&!/^(localhost|127\.|192\.168\.)/.test(location.hostname)){
-    window.goatcounter={no_onload:true};
-    const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';
-    sc.onload=()=>{while(Q.length)window.goatcounter.count(Q.shift())};document.head.appendChild(sc);
     const pg=()=>{const h=(window.__h!=null?window.__h:location.hash).slice(1)||'home';const v=document.getElementById(h)?.closest('[data-view]')?.dataset.view||h;gcHit('/'+v,v)};
     if(ARR)gcHit('arrivo-da-link-'+ARR,'Arrivo da link condiviso: '+ARR,true);
     setTimeout(pg,0);let lastV='';addEventListener('hashchange',()=>setTimeout(()=>{const h=(window.__h!=null?window.__h:location.hash).slice(1)||'home';if(h!==lastV){lastV=h;pg()}},0));
