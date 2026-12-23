@@ -547,7 +547,7 @@ footer p{margin:4px 0}
   </div>
 </div>
 <div class="wrap fsoc"><div class="social" id="soc-footer"><a data-soc="instagram" href="https://www.instagram.com/studio.di.psicoterapia.mimesia/" target="_blank" rel="noopener" aria-label="Instagram dello Studio MiMesia"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a data-soc="facebook" href="#" target="_blank" rel="noopener" aria-label="Facebook dello Studio MiMesia" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg><span>Facebook</span></a></div></div>
-<div class="wrap fbar"><p>© <span id="anno">2026</span> Studio MiMesia · Dott.ssa Caterina Vitale</p><div class="flinks"><a href="#privacy">Privacy policy</a><a href="#cookie">Cookie policy</a></div></div>
+<div class="wrap fbar"><p>© <span id="anno">2026</span> Studio MiMesia · Dott.ssa Caterina Vitale <span id="visite" class="visite" hidden></span></p><div class="flinks"><a href="#privacy">Privacy policy</a><a href="#cookie">Cookie policy</a></div></div>
 </footer>
 
 <style id="raffinamento">
@@ -742,6 +742,7 @@ main,footer{transition:opacity .35s ease}
 .social a[hidden]{display:none}
 .fsoc .social{margin:0 0 14px}
 </style>
+<style id="visite-css">.visite{margin-left:.6em;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.1);font-size:.9em;white-space:nowrap}</style>
 <script>
 /* ===== Contenuti modificabili da Pages CMS (cartella data/) ===== */
 const SITE={};
@@ -771,6 +772,24 @@ const applyCMS=()=>{
 const CMS_FILES=['sito','home','chisono','laboratori','pratiche','studio','contatti','legale','diario'];
 const CMS_READY=Promise.race([Promise.all(CMS_FILES.map(f=>fetch('data/'+f+'.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object')SITE[f]=j}).catch(()=>{}))),new Promise(r=>setTimeout(r,2500))]).then(()=>{try{applyCMS()}catch(e){}}).then(()=>{document.documentElement.classList.remove('cms-wait')});
 CMS_READY.then(()=>{
+/* Statistiche visite (GoatCounter, senza cookie). Si attivano solo se in Pages CMS → Impostazioni c'è il codice. */
+try{const ST=SITE.sito||{},GC=String(ST.goatcounter||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\.goatcounter\.com.*$/,'').replace(/[^a-z0-9-]/g,'');
+  const Q=[],ARR=new URLSearchParams(location.search).get('pratica');
+  window.gcHit=(path,title,ev)=>{if(!GC)return;const o={path:path,title:title||path,event:!!ev};if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count(o);else Q.push(o)};
+  if(GC&&!/^(localhost|127\.|192\.168\.)/.test(location.hostname)){
+    window.goatcounter={no_onload:true};
+    const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';
+    sc.onload=()=>{while(Q.length)window.goatcounter.count(Q.shift())};document.head.appendChild(sc);
+    const pg=()=>{const h=(window.__h!=null?window.__h:location.hash).slice(1)||'home';const v=document.getElementById(h)?.closest('[data-view]')?.dataset.view||h;gcHit('/'+v,v)};
+    if(ARR)gcHit('arrivo-da-link-'+ARR,'Arrivo da link condiviso: '+ARR,true);
+    setTimeout(pg,0);let lastV='';addEventListener('hashchange',()=>setTimeout(()=>{const h=(window.__h!=null?window.__h:location.hash).slice(1)||'home';if(h!==lastV){lastV=h;pg()}},0));
+    document.addEventListener('click',e=>{const t=e.target.closest('#breath,.pr,.prsh,#pshare,[data-c=wa],[data-c=tel],[data-c=mail],[data-c=maps],[data-soc],#ics,#gcal,#m-handpan');if(!t)return;
+      const k=t.matches('#breath')?'respiro-home':t.matches('.prsh')?'condividi-'+(t.previousElementSibling?.dataset.p||''):t.matches('#pshare')?'condividi-pratica':t.matches('.pr')?'pratica-'+t.dataset.p:
+        t.dataset.c?'contatto-'+t.dataset.c:t.dataset.soc?'social-'+t.dataset.soc:t.id==='ics'||t.id==='gcal'?'promemoria-'+t.id:'musica-laboratori';
+      if(k==='respiro-home'){if(window.__gcB)return;window.__gcB=1}gcHit(k,k,true)},true);
+    if(ST.contatore_pubblico===true){fetch('https://'+GC+'.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.count)return;const el=document.getElementById('visite');if(el){el.textContent=d.count+' visite';el.hidden=false}}).catch(()=>{})}
+  }
+}catch(e){}
 /* Social da Pages CMS (Contatti): se il campo è vuoto Instagram resta quello attuale, Facebook si nasconde */
 try{const C=SITE.contatti||{},fix=u=>{u=String(u||'').trim();if(!u)return'';if(!/^https?:\/\//i.test(u))u='https://'+u.replace(/^@/,'');return u};
   const ig=fix(C.instagram),fb=fix(C.facebook);
